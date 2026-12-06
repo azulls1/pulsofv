@@ -3,8 +3,10 @@
 Lo usan scripts/servidor_local.py (prueba del portal en local) y las pruebas de backend/tests (conftest.py)."""
 import re
 import uuid
-from datetime import datetime, timezone
+from contextlib import contextmanager
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from threading import RLock
 
 
 def ahora():
@@ -39,15 +41,51 @@ def instalar(consultas, contenido: dict, raiz: Path) -> dict:
     consultas.entregables = catalogo
     consultas.entregable_por_ruta = lambda ruta: next((a for a in catalogo() if a["ruta"] == ruta), None)
     P = est["paquetes"]
-    consultas.crear_paquete = lambda: P.setdefault(i := str(uuid.uuid4()), {
-        "id": i, "estado": "pendiente", "archivo": None, "n_archivos": None, "bytes": None, "sha256": None, "error": None,
-        "creado_en": ahora(), "completado_en": None})
+    bloqueo = RLock()
+
+    def paquete_en_curso():
+        with bloqueo:
+            limite = ahora() - timedelta(minutes=2)
+            return next((p for p in P.values() if p["estado"] == "pendiente" and p["creado_en"] > limite), None)
+
+    def reservar_paquete():
+        with bloqueo:
+            if p := paquete_en_curso():
+                return p, False
+            for p in P.values():
+                if p["estado"] == "pendiente":
+                    p.update(estado="error", error="La reserva del paquete expiró.", completado_en=ahora())
+            i = str(uuid.uuid4())
+            p = {"id": i, "estado": "pendiente", "archivo": None, "n_archivos": None,
+                 "bytes": None, "sha256": None, "error": None, "creado_en": ahora(), "completado_en": None}
+            P[i] = p
+            return p, True
+
+    @contextmanager
+    def bloquear_paquete(pid):
+        with bloqueo:
+            p = P.get(pid)
+            if not p or p["estado"] != "pendiente":
+                yield None
+                return
+
+            def completar(archivo, n, bytes_, sha):
+                p.update(estado="completada", archivo=archivo, n_archivos=n, bytes=bytes_, sha256=sha, completado_en=ahora())
+
+            yield completar
+
+    def archivos_paquetes():
+        with bloqueo:
+            return [p.copy() for p in P.values() if p["archivo"] or p["estado"] == "pendiente"]
+
+    consultas.reservar_paquete = reservar_paquete
+    consultas.bloquear_paquete = bloquear_paquete
     consultas.asignar_tarea_paquete = lambda pid, t: None
-    consultas.completar_paquete = lambda pid, a, n, b, s: P[pid].update(estado="completada", archivo=a, n_archivos=n, bytes=b, sha256=s, completado_en=ahora())
     consultas.fallar_paquete = lambda pid, e: P[pid].update(estado="error", error=e)
     consultas.paquete = lambda pid: P.get(pid)
-    consultas.paquete_en_curso = lambda: None
+    consultas.paquete_en_curso = paquete_en_curso
     consultas.ultimo_paquete = lambda: next((p for p in reversed(P.values()) if p["estado"] == "completada"), None)
     consultas.paquetes_recientes = lambda n=5: list(reversed(P.values()))[:n]
+    consultas.archivos_paquetes = archivos_paquetes
     consultas.purgar_paquetes = lambda conservar: None
     return est

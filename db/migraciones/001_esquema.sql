@@ -66,6 +66,20 @@ create table if not exists pulsofv.paquetes (
     completado_en  timestamptz
 );
 
+-- Migra instalaciones que ya tenían más de un paquete pendiente.
+lock table pulsofv.paquetes in share row exclusive mode;
+with anteriores as (
+    select id from pulsofv.paquetes
+    where estado = 'pendiente'
+    order by creado_en desc, id
+    offset 1
+)
+update pulsofv.paquetes
+set estado = 'error', error = 'Otro paquete tomó la reserva.', completado_en = now()
+where id in (select id from anteriores);
+create unique index if not exists paquetes_un_pendiente
+    on pulsofv.paquetes ((true)) where estado = 'pendiente';
+
 -- Las tablas quedan protegidas desde su creación, incluso si falla una migración posterior.
 alter table pulsofv.contenido enable row level security;
 alter table pulsofv.analisis enable row level security;

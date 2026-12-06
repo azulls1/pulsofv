@@ -234,7 +234,9 @@ def entregables_generar():
             ultimo["completado_en"].timestamp() > _version_catalogo():
         return {"paquete_id": ultimo["id"], "reutilizado": True}
 
-    p = consultas.crear_paquete()
+    p, reservado = consultas.reservar_paquete()
+    if not reservado:
+        return {"paquete_id": p["id"], "reutilizado": True}
     try:
         r = generar_entregable.apply_async(args=[p["id"]], task_id=p["id"])
     except Exception as e:

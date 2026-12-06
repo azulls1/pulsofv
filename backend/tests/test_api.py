@@ -1,9 +1,14 @@
 """Contrato HTTP: validación, cabecera anti-CSRF, el texto no se guarda, casos de muestra y entregables."""
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+from datetime import timedelta
+from threading import Barrier
+from types import SimpleNamespace
 
 import pytest
 
-from app import config
+from app import config, tareas
 
 TEXTO = ("Soy el Dr. Luis Prado, correo l.prado@clinicaejemplo.mx. Mi paciente, mujer de 40 años, empezó metformina de 850 mg "
          "el 1 de diciembre de 2026 y el 3 de diciembre de 2026 presentó diarrea. Fue hospitalizada.")
@@ -140,6 +145,73 @@ def test_paquete_zip_con_manifiesto(cliente, tmp_path, monkeypatch):
     with zipfile.ZipFile(archivo) as zz:
         assert zz.testzip() is None and any(n.endswith("MANIFIESTO_SHA256.txt") for n in zz.namelist())
     config.config.cache_clear()
+
+
+def test_solicitudes_simultaneas_reservan_un_solo_paquete(cliente, memoria, monkeypatch):
+    inicio = Barrier(2)
+    encolados = []
+
+    def encolar(*, args, task_id):
+        encolados.append(task_id)
+        return SimpleNamespace(id=task_id)
+
+    def solicitar():
+        inicio.wait(timeout=5)
+        return cliente.post("/api/entregables/generar")
+
+    monkeypatch.setattr(tareas.generar_entregable, "apply_async", encolar)
+    with ThreadPoolExecutor(max_workers=2) as grupo:
+        solicitudes = [grupo.submit(solicitar) for _ in range(2)]
+        respuestas = [s.result(timeout=5) for s in solicitudes]
+    assert [r.status_code for r in respuestas] == [202, 202]
+    assert len(encolados) == len(memoria["paquetes"]) == 1
+    assert {r.json()["paquete_id"] for r in respuestas} == set(encolados)
+    assert sum(r.json().get("reutilizado", False) for r in respuestas) == 1
+
+
+def test_zip_se_publica_completo_y_la_purga_ignora_archivos_parciales(cliente, tmp_path, monkeypatch):
+    from app.celery_app import celery
+
+    monkeypatch.setenv("PAQUETES_DIR", str(tmp_path))
+    config.config.cache_clear()
+    monkeypatch.setitem(celery.conf, "task_always_eager", True)
+    abrir_zip = zipfile.ZipFile
+    reemplazar = tareas.os.replace
+
+    @contextmanager
+    def abrir(ruta, modo, *args, **kwargs):
+        with abrir_zip(ruta, modo, *args, **kwargs) as z:
+            assert ruta.name.endswith(".zip.part")
+            tareas._purgar(tmp_path)
+            assert ruta.is_file()
+            assert not list(tmp_path.glob("*.zip"))
+            yield z
+
+    def publicar(origen, destino):
+        with abrir_zip(origen) as z:
+            assert z.testzip() is None
+        reemplazar(origen, destino)
+        tareas._purgar(tmp_path)
+        assert destino.is_file()
+
+    monkeypatch.setattr(tareas.zipfile, "ZipFile", abrir)
+    monkeypatch.setattr(tareas.os, "replace", publicar)
+    r = cliente.post("/api/entregables/generar")
+    pid = r.json()["paquete_id"]
+    assert cliente.get(f"/api/entregables/paquete/{pid}").json()["estado"] == "completada"
+    assert len(list(tmp_path.glob("*.zip"))) == 1
+    assert not list(tmp_path.glob("*.part"))
+
+
+def test_una_reserva_expirada_se_reemplaza_y_su_tarea_tardia_no_publica(cliente, memoria, monkeypatch):
+    monkeypatch.setattr(tareas.generar_entregable, "apply_async", lambda *, args, task_id: SimpleNamespace(id=task_id))
+    anterior = cliente.post("/api/entregables/generar").json()["paquete_id"]
+    memoria["paquetes"][anterior]["creado_en"] -= timedelta(minutes=3)
+    nuevo = cliente.post("/api/entregables/generar").json()["paquete_id"]
+    assert anterior != nuevo
+    assert memoria["paquetes"][anterior]["estado"] == "error"
+    assert tareas.generar_entregable.run(anterior) == {}
+    assert memoria["paquetes"][nuevo]["estado"] == "pendiente"
 
 
 def test_la_api_no_publica_su_documentacion(cliente):

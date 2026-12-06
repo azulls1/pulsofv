@@ -1,5 +1,7 @@
 """Consultas SQL a las tablas del esquema pulsofv de Supabase maestría."""
-from .db import todos, uno
+from contextlib import contextmanager
+
+from .db import cursor, todos, uno
 
 
 # ── Contenido académico (una fila con todo lo que sale de fuente/contenido.py y fuente/casos_muestra.py) ──
@@ -70,22 +72,50 @@ def entregable_por_ruta(ruta: str) -> dict | None:
     return uno("select ruta from pulsofv.entregables where ruta = %s", (ruta,))
 
 
-def crear_paquete() -> dict:
-    return uno("insert into pulsofv.paquetes default values returning id::text, estado")
+def reservar_paquete() -> tuple[dict, bool]:
+    """Devuelve el paquete pendiente y si esta petición obtuvo la reserva."""
+    with cursor() as cur, cur.connection.transaction():
+        cur.execute("""update pulsofv.paquetes set estado = 'error', completado_en = now(),
+                       error = 'La reserva del paquete expiró.'
+                       where id in (
+                           select id from pulsofv.paquetes
+                           where estado = 'pendiente' and creado_en <= now() - interval '2 minutes'
+                           for update skip locked
+                       )""")
+        while True:
+            cur.execute("""insert into pulsofv.paquetes default values
+                           on conflict ((true)) where estado = 'pendiente' do nothing
+                           returning id::text, estado""")
+            if p := cur.fetchone():
+                return p, True
+            cur.execute("select id::text, estado from pulsofv.paquetes where estado = 'pendiente'")
+            if p := cur.fetchone():
+                return p, False
 
 
 def asignar_tarea_paquete(pid: str, task_id: str) -> None:
     uno("update pulsofv.paquetes set task_id = %s where id = %s returning id", (task_id, pid))
 
 
-def completar_paquete(pid: str, archivo: str, n: int, bytes_: int, sha: str) -> None:
-    uno("""update pulsofv.paquetes set estado = 'completada', archivo = %s, n_archivos = %s, bytes = %s,
-           sha256 = %s, completado_en = now() where id = %s returning id""", (archivo, n, bytes_, sha, pid))
+@contextmanager
+def bloquear_paquete(pid: str):
+    """Mantiene la reserva durante la generación y permite completar la fila en la misma transacción."""
+    with cursor() as cur, cur.connection.transaction():
+        cur.execute("select id from pulsofv.paquetes where id = %s and estado = 'pendiente' for update skip locked", (pid,))
+        if cur.fetchone() is None:
+            yield None
+            return
+
+        def completar(archivo: str, n: int, bytes_: int, sha: str) -> None:
+            cur.execute("""update pulsofv.paquetes set estado = 'completada', archivo = %s, n_archivos = %s, bytes = %s,
+                           sha256 = %s, completado_en = now() where id = %s""", (archivo, n, bytes_, sha, pid))
+
+        yield completar
 
 
 def fallar_paquete(pid: str, error: str) -> None:
     uno("""update pulsofv.paquetes set estado = 'error', error = %s, completado_en = now()
-           where id = %s returning id""", (error, pid))
+           where id = %s and estado = 'pendiente' returning id""", (error, pid))
 
 
 _COLS_PAQUETE = "id::text, estado, archivo, n_archivos, bytes, sha256, error, creado_en, completado_en"
@@ -110,6 +140,10 @@ def paquetes_recientes(n: int = 5) -> list[dict]:
     return todos(f"select {_COLS_PAQUETE} from pulsofv.paquetes order by creado_en desc limit %s", (n,))
 
 
+def archivos_paquetes() -> list[dict]:
+    return todos("select archivo, estado from pulsofv.paquetes where archivo is not null or estado = 'pendiente'")
+
+
 def purgar_paquetes(conservar: int) -> None:
-    uno("""with viejos as (select id from pulsofv.paquetes order by creado_en desc offset %s)
+    uno("""with viejos as (select id from pulsofv.paquetes where estado <> 'pendiente' order by creado_en desc, id offset %s)
            delete from pulsofv.paquetes where id in (select id from viejos) returning 1""", (conservar,))
