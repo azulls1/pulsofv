@@ -275,8 +275,8 @@ Spec Kit y BMad.
 - **FR-014**: El paso 4.3 MUST evaluar los criterios de gravedad (muerte, amenaza para la vida,
   hospitalización, discapacidad persistente, anomalía congénita, evento médicamente importante) respetando
   la negación y mostrando los criterios descartados.
-- **FR-015**: El paso 4.4 MUST comparar con los casos de la base de demostración recibidos antes (medicamento,
-  reacción, edad, sexo, iniciales y fecha de inicio), con umbral 0,75, y mostrar hasta tres coincidencias.
+- **FR-015**: El paso 4.4 MUST comparar con los casos de la base de demostración recibidos hasta la fecha
+  de recepción, con umbral 0,75, y mostrar hasta tres coincidencias con los posibles duplicados al inicio.
 - **FR-016**: El paso 4.5 MUST calcular el plazo de un caso grave en días naturales desde la recepción y
   MUST rotular el valor (15 días) como **parámetro de demostración** que confirma el responsable sanitario;
   un caso no grave MUST indicar que no tiene plazo individual en el simulador.

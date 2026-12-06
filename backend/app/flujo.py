@@ -457,8 +457,8 @@ def duplicado(campos: dict, base: list[dict], parametros: dict) -> dict:
         es_dup = sim >= parametros["umbral_duplicado"] and len(partes) >= 3 and jf > 0 and jr > 0
         coincidencias.append({"id": b["id"], "titulo": b.get("titulo", ""), "similitud": sim, "posible_duplicado": es_dup,
                               "coinciden": [p[0] for p in partes if p[2] >= 0.99], "comparados": [p[0] for p in partes]})
-    coincidencias.sort(key=lambda c: (-c["similitud"], c["id"]))
-    return {"posible_duplicado": any(c["posible_duplicado"] for c in coincidencias),
+    coincidencias.sort(key=lambda c: (not c["posible_duplicado"], -c["similitud"], c["id"]))
+    return {"posible_duplicado": bool(coincidencias and coincidencias[0]["posible_duplicado"]),
             "coincidencias": coincidencias[:3], "comparados": len(base), "umbral": parametros["umbral_duplicado"]}
 
 
@@ -536,7 +536,8 @@ def analizar(texto: str, canal: str = "correo", fecha_recepcion: date | None = N
     seudo = pii["texto"]
     campos = extraer(seudo, pii, recepcion)
     tri = triage(seudo, campos, P)
-    dup = duplicado(campos, base or [], P)
+    comparables = [caso for caso in (base or []) if caso.get("fecha_recepcion", recepcion) <= recepcion]
+    dup = duplicado(campos, comparables, P)
     campos["farmacos"] = [
         f if f["catalogado"] else {**f, "nombre": "[Fármaco fuera de catálogo]"} for f in campos["farmacos"]
     ]
@@ -759,8 +760,7 @@ def _paso_mejora(omitido):
 
 # ══════════════════════════ base de demostración ══════════════════════════
 def preparar_base(casos: list[dict], hasta_orden: int | None = None, parametros: dict | None = None) -> list[dict]:
-    """Convierte casos de muestra en elementos comparables (con su huella). Si `hasta_orden` se indica, solo entran los
-    casos recibidos antes (así un caso no se compara consigo mismo ni con otros posteriores)."""
+    """Prepara la huella y fecha de cada muestra. El orden excluye la muestra actual y las que le siguen."""
     base = []
     for c in sorted(casos, key=lambda x: x["orden"]):
         if hasta_orden is not None and c["orden"] >= hasta_orden:
@@ -768,5 +768,5 @@ def preparar_base(casos: list[dict], hasta_orden: int | None = None, parametros:
         recepcion = date.fromisoformat(c["fecha_recepcion"])
         pii = seudonimizar(normalizar(c["texto"]))
         campos = extraer(pii["texto"], pii, recepcion)
-        base.append({"id": c["id"], "titulo": c["titulo"], "huella": huella_caso(campos)})
+        base.append({"id": c["id"], "titulo": c["titulo"], "fecha_recepcion": recepcion, "huella": huella_caso(campos)})
     return base

@@ -116,7 +116,7 @@ class PeticionFlujo(BaseModel):
     texto: str = Field(min_length=10, max_length=4000)
     canal: Literal["llamada", "correo", "formulario", "visita"] = "correo"
     fecha_recepcion: date | None = None
-    caso_id: str | None = Field(None, pattern=r"^C\d{2}$")   # solo si el texto es el de un caso de muestra sin editar
+    caso_id: str | None = Field(None, pattern=r"^C\d{2}$")
 
 
 @app.post("/api/flujo/analizar", dependencies=[Depends(desde_el_portal)])
@@ -127,7 +127,12 @@ def analizar(p: PeticionFlujo):
     recepcion = p.fecha_recepcion or hoy
     if recepcion > hoy:
         raise HTTPException(422, "La fecha de recepción no puede ser futura")
-    orden = next((x["orden"] for x in c["casos"] if x["id"] == p.caso_id), None)
+    muestra = next((x for x in c["casos"] if x["id"] == p.caso_id), None)
+    orden = None
+    if muestra and (flujo.normalizar(p.texto), p.canal, recepcion.isoformat()) == (
+        flujo.normalizar(muestra["texto"]), muestra["canal"], muestra["fecha_recepcion"]
+    ):
+        orden = muestra["orden"]
     base = flujo.preparar_base(c["casos"], orden)
     r = flujo.analizar(p.texto, p.canal, recepcion, base, hoy=hoy, parametros=c.get("parametros"))
     r["pasos"] = _con_documento(r["pasos"], c)

@@ -1,6 +1,8 @@
 """Contrato HTTP: validación, cabecera anti-CSRF, el texto no se guarda, casos de muestra y entregables."""
 import zipfile
 
+import pytest
+
 from app import config
 
 TEXTO = ("Soy el Dr. Luis Prado, correo l.prado@clinicaejemplo.mx. Mi paciente, mujer de 40 años, empezó metformina de 850 mg "
@@ -62,6 +64,32 @@ def test_un_caso_de_muestra_no_se_compara_consigo_mismo(cliente, caso):
     a = cliente.post("/api/flujo/analizar", json={"texto": c01["texto"], "canal": c01["canal"], "caso_id": "C01", "fecha_recepcion": c01["fecha_recepcion"]}).json()
     b = cliente.post("/api/flujo/analizar", json={"texto": c06["texto"], "canal": c06["canal"], "caso_id": "C06", "fecha_recepcion": c06["fecha_recepcion"]}).json()
     assert a["resumen"]["posible_duplicado"] is False and b["resumen"]["posible_duplicado"] is True
+
+
+@pytest.mark.parametrize("cambio", [
+    {"texto": "Se agrega una nota al reporte."},
+    {"canal": "visita"},
+    {"fecha_recepcion": "2026-11-25"},
+])
+def test_caso_id_solo_identifica_una_muestra_sin_cambios(cliente, caso, cambio):
+    c = caso("C01")
+    datos = {k: c[k] for k in ("texto", "canal", "fecha_recepcion")} | cambio
+    if "texto" in cambio:
+        datos["texto"] = c["texto"] + " " + cambio["texto"]
+    editado = cliente.post("/api/flujo/analizar", json={**datos, "caso_id": c["id"]})
+    sin_id = cliente.post("/api/flujo/analizar", json=datos)
+    assert editado.status_code == sin_id.status_code == 200
+    assert editado.json() == sin_id.json()
+    assert editado.json()["resumen"]["posible_duplicado"]
+
+
+def test_analisis_excluye_un_caso_con_recepcion_posterior(cliente, caso):
+    c = caso("C06")
+    r = cliente.post("/api/flujo/analizar", json={**c, "fecha_recepcion": "2026-11-23"})
+    assert r.status_code == 200
+    assert not r.json()["resumen"]["posible_duplicado"]
+    duplicado = next(p for p in r.json()["pasos"] if p["id"] == "duplicado")
+    assert duplicado["resumen"] == "Sin duplicados entre 0 caso(s) de la base de demostración."
 
 
 def test_los_casos_publicos_no_traen_la_etiqueta_esperada(cliente):

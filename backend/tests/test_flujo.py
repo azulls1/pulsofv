@@ -145,6 +145,20 @@ def test_la_base_de_un_caso_solo_incluye_los_anteriores(casos):
     assert len(flujo.preparar_base(casos)) == len(casos)
 
 
+def test_el_resumen_destaca_la_primera_coincidencia_que_si_es_duplicado(analizar):
+    texto = "Soy mujer de 40 años. Tomé losartán y después tuve mareo."
+    base = [
+        {"id": f"C{i:02d}", "titulo": "", "huella": flujo.huella_caso(_campos("Mujer de 40 años."))}
+        for i in range(1, 4)
+    ]
+    base.append({"id": "C04", "titulo": "", "huella": flujo.huella_caso(_campos(texto.replace("40", "41")))})
+    r = analizar(texto, base=base)
+    d = paso(r, "duplicado")
+    assert d["resumen"] == "Posible duplicado de C04."
+    assert d["items"][0]["etiqueta"].startswith("C04")
+    assert any("duplicado de C04" in p for p in r["resumen"]["puntos_a_confirmar"])
+
+
 # ── Plazo de notificación ────────────────────────────────────────────────────────────────────────────────
 GRAVE = "Soy el Dr. Luis Prado. Mi paciente, mujer de 40 años, tomó metformina de 850 mg y presentó diarrea. Fue hospitalizada. Tel 55 1111 2222."
 

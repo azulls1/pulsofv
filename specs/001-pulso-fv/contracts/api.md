@@ -109,7 +109,10 @@ Cuerpo (`PeticionFlujo`):
 | `texto` | string | obligatorio, 10 a 4000 caracteres |
 | `canal` | string | `llamada` · `correo` (por defecto) · `formulario` · `visita` |
 | `fecha_recepcion` | fecha ISO | opcional; por defecto hoy; **futura → 422** «La fecha de recepción no puede ser futura» |
-| `caso_id` | string | opcional, `^C\d{2}$`; solo si el texto es el de un caso de muestra sin editar: la base de duplicados incluye únicamente los casos recibidos antes |
+| `caso_id` | string | opcional, `^C\d{2}$`; la muestra se identifica cuando coinciden texto, canal y fecha de recepción |
+
+Los duplicados se comparan contra casos recibidos hasta la fecha de recepción. Para una muestra identificada,
+la comparación usa las muestras anteriores en orden.
 
 Respuesta 200: el modelo de salida de `data-model.md` (`huella`, `entrada`, `campos`,
 `resumen`, `pasos[10]`). Ejemplo abreviado:

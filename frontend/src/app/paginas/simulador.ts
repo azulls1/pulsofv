@@ -53,12 +53,12 @@ const NOMBRE_CAMPO: Record<string, string> = {
         </label>
         <div class="grid gap-3 sm:grid-cols-2">
           <label class="grid gap-1 text-sm text-evergreen">Canal de entrada
-            <select class="campo" [value]="canal()" (change)="canal.set($any($event.target).value)">
+            <select class="campo" [value]="canal()" (change)="canal.set($any($event.target).value); casoId.set(null)">
               @for (c of canales(); track c[0]) { <option [value]="c[0]">{{ c[1] }}</option> }
             </select>
           </label>
           <label class="grid gap-1 text-sm text-evergreen">Fecha de recepción (corre el plazo)
-            <input type="date" class="campo" [max]="hoy" [value]="fecha()" (change)="fecha.set($any($event.target).value)" />
+            <input type="date" class="campo" [max]="hoy" [value]="fecha()" (change)="fecha.set($any($event.target).value); casoId.set(null)" />
           </label>
         </div>
         <div class="flex flex-wrap items-center gap-3">
