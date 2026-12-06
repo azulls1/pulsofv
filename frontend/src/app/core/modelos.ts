@@ -70,7 +70,7 @@ export interface ResumenAnalisis {
 export interface Analisis {
   huella: string; version_reglas: string; aviso: string;
   entrada: { canal: string; canal_nombre: string; fecha_recepcion: string; caracteres: number; palabras: number };
-  texto_seudonimizado: string; resumen: ResumenAnalisis; pasos: Paso[];
+  resumen: ResumenAnalisis; pasos: Paso[];
 }
 
 export interface FilaEvaluacion {

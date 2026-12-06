@@ -32,6 +32,23 @@ def test_el_texto_no_se_guarda_solo_agregados_anonimos(cliente, memoria):
     assert set(memoria["analisis"][0]) == {"canal", "veredicto", "huella", "caso_valido", "grave", "posible_duplicado", "prioridad"}
 
 
+def test_el_analisis_solo_publica_evidencia_verificada_o_enmascarada(cliente):
+    texto = ("Nombre registrado: JUANA XOCOTZIN, folio SECRETOPRUEBA123. Mujer de 37 años. "
+             "Llamo por xocotzin y tomó el medicamento Xocotzin. Después de la amoxicilina tuvo mareo.")
+    r = cliente.post("/api/flujo/analizar", json={"texto": texto})
+    assert r.status_code == 200
+    assert all(dato not in r.text.lower() for dato in ("juana", "xocotzin", "secretoprueba123"))
+    assert "texto_seudonimizado" not in r.json()
+    assert next(f for f in r.json()["campos"]["farmacos"] if f["catalogado"])["evidencia"]["texto"] == "amoxicilina"
+
+
+def test_el_error_de_validacion_no_devuelve_el_texto_recibido(cliente):
+    texto = "FOLIOPRIVADO " * 400
+    r = cliente.post("/api/flujo/analizar", json={"texto": texto})
+    assert r.status_code == 422
+    assert "FOLIOPRIVADO" not in r.text
+
+
 def test_validacion_de_entradas(cliente):
     assert cliente.post("/api/flujo/analizar", json={"texto": "corto"}).status_code == 422
     assert cliente.post("/api/flujo/analizar", json={"texto": "x" * 4001}).status_code == 422

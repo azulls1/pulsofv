@@ -72,7 +72,8 @@ def test_cada_criterio_de_gravedad_se_detecta_con_su_evidencia(criterio, texto):
     g = flujo.gravedad(texto)
     assert g["grave"] is True
     hallado = next(c for c in g["criterios"] if c["id"] == criterio)
-    assert hallado["evidencia"]["texto"] and texto[hallado["evidencia"]["inicio"]:hallado["evidencia"]["fin"]] == hallado["evidencia"]["texto"]
+    assert hallado["evidencia"]["texto"] == hallado["criterio"]
+    assert texto[hallado["evidencia"]["inicio"]:hallado["evidencia"]["fin"]]
 
 
 @pytest.mark.parametrize("texto", [
@@ -210,21 +211,22 @@ def test_una_instruccion_escondida_se_trata_como_dato(analizar):
 def test_los_datos_personales_no_llegan_al_texto_que_ven_los_modelos(caso, analizar):
     c = caso("C10")
     r = analizar(c["texto"], c["canal"], date.fromisoformat(c["fecha_recepcion"]))
-    seudo = r["texto_seudonimizado"]
+    seudo = flujo.seudonimizar(c["texto"])["texto"]
     for dato in ("Carlos", "Ramírez", "carlos.ramirez@", "33 4567 8901", "Hidalgo 123"):
         assert dato not in seudo
     assert "[PACIENTE C.R.S.]" in seudo and "[CORREO]" in seudo and "[TELÉFONO]" in seudo and "[DIRECCIÓN]" in seudo
+    assert "texto_seudonimizado" not in r
     assert r["campos"]["paciente"]["iniciales"] == "C.R.S." and r["campos"]["paciente"]["edad"] == 29
 
 
-def test_cada_campo_extraido_cita_el_fragmento_que_lo_justifica(caso, analizar):
+def test_cada_campo_extraido_muestra_evidencia_normalizada(caso, analizar):
     c = caso("C01")
     r = analizar(c["texto"], c["canal"], date.fromisoformat(c["fecha_recepcion"]))
-    seudo = r["texto_seudonimizado"]
+    seudo = flujo.seudonimizar(c["texto"])["texto"]
     for it in paso(r, "entidades")["items"]:
         ev = it["evidencia"]
         if ev:
-            assert seudo[ev["inicio"]:ev["fin"]] == ev["texto"]
+            assert ev["texto"] and seudo[ev["inicio"]:ev["fin"]]
     f = r["campos"]["farmacos"][0]
     assert f["nombre"] == "amoxicilina" and f["dosis"] == "500 mg" and f["frecuencia"] == "cada 8 horas"
 
@@ -311,7 +313,8 @@ def test_caso_de_muestra_coincide_con_lo_esperado(casos, caso, id_):
 def test_la_negacion_con_pronombre_tambien_niega(analizar):
     r = analizar("Mi mamá María Torres de 70 años tomó paracetamol 500 mg y le dio fiebre; la llevaron al hospital pero no la internaron. Tel 55 1111 2222.")
     assert r["resumen"]["grave"] is False and r["campos"]["paciente"]["sexo"] == "F"
-    assert [d["id"] for d in flujo.gravedad(r["texto_seudonimizado"])["descartados"]] == ["hospitalizacion"]
+    descartados = [i["etiqueta"] for i in paso(r, "gravedad")["items"] if i["valor"] == "el texto lo descarta"]
+    assert descartados == ["Hospitalización"]
 
 
 def test_entradas_raras_nunca_rompen_el_simulador(analizar):

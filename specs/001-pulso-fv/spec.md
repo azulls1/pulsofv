@@ -31,11 +31,11 @@ que todo coincida antes de entregar) y **el visitante** (consulta el portal sin 
 ### User Story 1 - Probar el flujo en el simulador (Priority: P1)
 
 El visitante abre *Probar el flujo*, elige uno de los 12 casos de muestra sintéticos o pega un reporte de
-sospecha de reacción adversa, indica el canal y la fecha de recepción y pulsa *Analizar*. Ve el texto ya
-seudonimizado y los diez pasos del flujo (1 recepción, 2 privacidad, 3 triage, 4.1 entidades, 4.2 criterios
+sospecha de reacción adversa, indica el canal y la fecha de recepción y pulsa *Analizar*. Ve los diez pasos
+del flujo (1 recepción, 2 privacidad, 3 triage, 4.1 entidades, 4.2 criterios
 mínimos, 4.3 gravedad, 4.4 duplicado, 4.5 plazo, 5 revisión humana, 6 mejora continua). Cada paso muestra la
 herramienta de mercado que propone el documento, el texto del documento para esa fase, lo que hizo la
-simulación y los fragmentos del texto que justifican cada sugerencia.
+simulación y los valores verificados o enmascarados que justifican cada sugerencia.
 
 **Why this priority**: es lo que hace del portal algo más que un documento en HTML: deja comprobar que el
 flujo del diseño es plausible (C2) y concreto (C4), con la decisión humana siempre al final.
@@ -262,12 +262,13 @@ Spec Kit y BMad.
   resumen, filas de resultado, notas y el texto del documento para su fase.
 - **FR-010**: El paso 2 MUST ocultar correos, teléfonos, direcciones, direcciones web, CURP, fechas de
   nacimiento y nombres, conservando solo iniciales, edad y sexo del paciente, y MUST detectar instrucciones
-  incrustadas y tratarlas como dato.
+  incrustadas y tratarlas como dato. La respuesta del análisis se limita a campos estructurados y evidencia
+  verificada o enmascarada.
 - **FR-011**: El paso 3 MUST clasificar en `posible_evento`, `duda` o `sin_evento` con un puntaje y los
   umbrales de demostración 0,70 y 0,40, de modo que la duda vaya a la bandeja.
 - **FR-012**: El paso 4.1 MUST extraer paciente (iniciales, edad, sexo), notificador, medicamentos (con
   dosis y frecuencia), reacciones (afirmadas, dudosas o negadas, con término sugerido de ejemplo), fechas
-  (con su tipo y si son explícitas o relativas) y desenlace, cada una con su fragmento de evidencia.
+  (con su tipo y si son explícitas o relativas) y desenlace, con evidencia verificada o enmascarada.
 - **FR-013**: El paso 4.2 MUST evaluar los cuatro criterios mínimos (paciente identificable, notificador
   identificable, al menos un medicamento sospechoso, al menos un evento adverso) y, si falta alguno, indicar
   el seguimiento que se pediría.
@@ -324,7 +325,7 @@ Spec Kit y BMad.
   esperada (evento, válido, grave, duplicado de otro caso y campos).
 - **Análisis**: resultado del simulador para un texto; no se guarda, salvo su agregado anónimo.
 - **Paso del flujo**: etapa numerada con herramienta, estado, resumen, filas de resultado y notas.
-- **Evidencia**: fragmento del texto (texto, inicio, fin) que justifica una sugerencia.
+- **Evidencia**: valor verificado o enmascarado (texto, inicio, fin) que justifica una sugerencia.
 - **Requisito de cumplimiento**: comprobación con criterio, evidencia, estado y ruta (calculado).
 - **Evaluación**: corrida en lote del simulador sobre los casos de muestra, con métricas y casos.
 - **Entregable**: archivo descargable con su huella SHA-256.

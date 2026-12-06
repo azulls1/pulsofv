@@ -16,8 +16,6 @@ const NOMBRE_CAMPO: Record<string, string> = {
   evento: 'Evento', valido: 'Caso válido', grave: 'Grave', duplicado: 'Duplicado', edad: 'Edad', sexo: 'Sexo', farmacos: 'Fármacos', reacciones: 'Reacciones',
 };
 
-interface Trozo { texto: string; marcador: boolean; resaltado: boolean }
-
 /**
  * Probar el flujo: el usuario pega o elige un reporte SINTÉTICO y el simulador (determinista y local, en el servidor)
  * recorre los pasos de la propuesta mostrando lo que haría la herramienta de mercado en cada uno.
@@ -77,12 +75,12 @@ interface Trozo { texto: string; marcador: boolean; resaltado: boolean }
       <aside class="panel grid content-start gap-3 text-sm text-evergreen" aria-label="Cómo leer el resultado">
         <h2 class="seccion !mb-0">Cómo leerlo</h2>
         <ul class="grid gap-2 text-xs leading-relaxed text-tenue">
-          <li class="flex gap-2"><app-icono nombre="check" clase="h-4 w-4 shrink-0 text-bien" /> Dato encontrado, con su fragmento</li>
+          <li class="flex gap-2"><app-icono nombre="check" clase="h-4 w-4 shrink-0 text-bien" /> Dato encontrado, con su evidencia</li>
           <li class="flex gap-2"><app-icono nombre="x" clase="h-4 w-4 shrink-0 text-mal" /> Dato que falta: exige seguimiento</li>
           <li class="flex gap-2"><app-icono nombre="alerta" clase="h-4 w-4 shrink-0 text-aviso" /> Requiere atención del especialista</li>
           <li class="flex gap-2"><app-icono nombre="flecha" clase="h-4 w-4 shrink-0 text-moss" /> Información</li>
         </ul>
-        <p class="text-xs leading-relaxed text-tenue">Pulsa <strong class="text-forest">ver en el texto</strong> junto a un dato para resaltar el fragmento que lo justifica. La misma entrada produce siempre el mismo resultado.</p>
+        <p class="text-xs leading-relaxed text-tenue">Pulsa <strong class="text-forest">Ver evidencia</strong> junto a un dato para revisar el valor verificado o enmascarado.</p>
         @if (c.value(); as k) {
           <p class="rounded-lg bg-acento-suave p-3 font-mono text-[11px] leading-relaxed text-pine">Plazo de demostración: {{ k.parametros['plazo_grave_dias'] }} días naturales
             para casos graves, contados desde la recepción. Es un parámetro: el documento solo dice «días naturales desde que la empresa conoce el caso».</p>
@@ -135,9 +133,13 @@ interface Trozo { texto: string; marcador: boolean; resaltado: boolean }
                         <app-icono [nombre]="iconoItem[it.estado]" clase="mt-0.5 h-4 w-4 {{ colorItem[it.estado] }}" />
                         <span class="font-mono text-[11px] leading-5 text-moss">{{ it.etiqueta }}</span>
                         <span class="min-w-0 break-words text-evergreen">{{ it.valor }}</span>
-                        @if (it.evidencia) {
+                        @if (it.evidencia; as evidencia) {
                           <button type="button" class="whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[10px] text-forest underline underline-offset-2 hover:bg-acento-suave"
-                                  (click)="resaltar(it.evidencia)" [attr.aria-label]="'Ver en el texto: ' + it.evidencia.texto">ver en el texto</button>
+                                  (click)="resaltar(evidencia)" [attr.aria-label]="'Ver evidencia de ' + it.etiqueta"
+                                  [attr.aria-expanded]="esResaltado(evidencia)">Ver evidencia</button>
+                          @if (esResaltado(evidencia)) {
+                            <p class="col-start-2 col-span-3 mt-1 break-words text-xs text-evergreen">{{ evidencia.texto }}</p>
+                          }
                         }
                       </li>
                     }
@@ -155,10 +157,9 @@ interface Trozo { texto: string; marcador: boolean; resaltado: boolean }
           }
         </ol>
 
-        <aside class="panel grid content-start gap-3 xl:sticky xl:top-4" aria-label="Texto que ven los modelos">
-          <h2 class="seccion !mb-0">Texto que ven los modelos</h2>
-          <p class="text-xs text-tenue">Ya seudonimizado: los datos personales se sustituyen por marcadores. Entrada por {{ a.entrada.canal_nombre.toLowerCase() }} el {{ a.entrada.fecha_recepcion }}.</p>
-          <div class="max-h-[28rem] overflow-auto whitespace-pre-wrap rounded-lg bg-acento-suave p-3 text-[13px] leading-relaxed text-evergreen" tabindex="0">@for (t of trozos(); track $index) {@if (t.marcador) {<span class="rounded bg-forest px-1 font-mono text-[11px] text-white">{{ t.texto }}</span>} @else if (t.resaltado) {<mark class="rounded bg-amber-200 px-0.5 text-forest">{{ t.texto }}</mark>} @else {<span>{{ t.texto }}</span>}}</div>
+        <aside class="panel grid content-start gap-3 xl:sticky xl:top-4" aria-label="Resumen de la revisión">
+          <h2 class="seccion !mb-0">Resumen de la revisión</h2>
+          <p class="text-xs text-tenue">Entrada por {{ a.entrada.canal_nombre.toLowerCase() }} el {{ a.entrada.fecha_recepcion }}.</p>
           @if (a.resumen.puntos_a_confirmar.length) {
             <div class="rounded-lg border border-aviso/40 bg-aviso-suave p-3">
               <p class="mb-1 font-mono text-[10px] uppercase tracking-wider text-aviso">Lo que el especialista debe confirmar</p>
@@ -246,24 +247,6 @@ export class SimuladorPagina {
   protected readonly nombreCampo = NOMBRE_CAMPO;
   protected readonly campos = Object.keys(NOMBRE_CAMPO);
 
-  /** El texto seudonimizado partido en trozos: marcadores de datos ocultos y el fragmento resaltado. */
-  protected readonly trozos = computed<Trozo[]>(() => {
-    const a = this.analisis();
-    if (!a) return [];
-    const t = a.texto_seudonimizado;
-    const r = this.resaltado();
-    const cortes = r ? [0, r.inicio, r.fin, t.length] : [0, t.length];
-    const salida: Trozo[] = [];
-    for (let i = 0; i < cortes.length - 1; i++) {
-      const tramo = t.slice(cortes[i], cortes[i + 1]);
-      const resaltado = !!r && i === 1;
-      for (const parte of tramo.split(/(\[[^\]]+\])/)) {
-        if (parte) salida.push({ texto: parte, marcador: /^\[[^\]]+\]$/.test(parte), resaltado });
-      }
-    }
-    return salida;
-  });
-
   constructor() {
     inject(DestroyRef).onDestroy(() => { clearTimeout(this.temporizador); clearTimeout(this.sondeo); });
     // Al recibir un análisis, los pasos aparecen uno por uno (todos de golpe con movimiento reducido)
@@ -324,8 +307,8 @@ export class SimuladorPagina {
     this.temporizador = setTimeout(paso, 420);
   }
 
-  protected resaltar(e: Evidencia) { this.resaltado.set(e); }
-  protected esResaltado(e: Evidencia | null) { const r = this.resaltado(); return !!e && !!r && e.inicio === r.inicio && e.fin === r.fin; }
+  protected resaltar(e: Evidencia) { this.resaltado.set(this.esResaltado(e) ? null : e); }
+  protected esResaltado(e: Evidencia | null) { return !!e && e === this.resaltado(); }
 
   protected burbuja(p: Paso) {
     return { ok: 'bg-forest text-white', alerta: 'bg-aviso text-white', omitido: 'bg-fog text-moss', info: 'bg-moss text-white' }[p.estado];

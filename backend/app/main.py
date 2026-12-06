@@ -7,6 +7,8 @@ from typing import Literal
 
 import redis
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
@@ -30,6 +32,14 @@ app.add_middleware(CORSMiddleware, allow_origins=config().cors, allow_methods=["
                    allow_headers=["content-type", "x-requested-with"])
 
 CABECERA_PORTAL = "portal-pulsofv"
+
+
+@app.exception_handler(RequestValidationError)
+async def error_de_validacion(request: Request, exc: RequestValidationError):
+    if request.url.path == "/api/flujo/analizar":
+        detalle = [{k: error[k] for k in ("type", "loc", "msg")} for error in exc.errors()]
+        return JSONResponse({"detail": detalle}, status_code=422)
+    return await request_validation_exception_handler(request, exc)
 
 
 def desde_el_portal(request: Request) -> None:

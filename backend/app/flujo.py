@@ -54,8 +54,9 @@ def aplanar(texto: str) -> str:
     return "".join(salida)
 
 
-def _ev(texto: str, ini: int, fin: int) -> dict:
-    return {"texto": texto[ini:fin], "inicio": ini, "fin": fin}
+def _ev(etiqueta: str, ini: int, fin: int) -> dict:
+    """Ubica la evidencia internamente y expone una etiqueta del léxico o un valor enmascarado."""
+    return {"texto": etiqueta, "inicio": ini, "fin": fin}
 
 
 def _item(etiqueta: str, valor: str, estado: str = "info", evidencia: dict | None = None) -> dict:
@@ -179,12 +180,12 @@ def _farmacos(seudo: str, plano: str) -> list[dict]:
             "dosis": f"{dosis.group(1)} {dosis.group(2)}" if dosis else None,
             "frecuencia": frec.group(0) if frec else None,
             "negado": catalogado and _negado(plano, inicio),
-            "evidencia": _ev(seudo, inicio, fin),
+            "evidencia": _ev(nombre if catalogado else "[Fármaco fuera de catálogo]", inicio, fin),
         })
     return [f for f in encontrados if not f["negado"]]
 
 
-def _reacciones(seudo: str, plano: str) -> tuple[list[dict], list[dict]]:
+def _reacciones(plano: str) -> tuple[list[dict], list[dict]]:
     """(afirmadas o dudosas, negadas). Un término queda absorbido por otro más largo que lo contiene."""
     crudas = []
     for patron, termino, ingles in L.REACCIONES:
@@ -198,7 +199,7 @@ def _reacciones(seudo: str, plano: str) -> tuple[list[dict], list[dict]]:
         limpias.append(c)
     afirmadas, negadas, vistos = [], [], set()
     for ini, fin, termino, ingles in limpias:
-        base = {"termino": termino, "termino_sugerido": ingles, "evidencia": _ev(seudo, ini, fin)}
+        base = {"termino": termino, "termino_sugerido": ingles, "evidencia": _ev(termino, ini, fin)}
         if _negado(plano, ini):
             negadas.append({**base, "aserto": "negada"})
         elif (termino, "a") not in vistos:
@@ -213,7 +214,8 @@ def _paciente(seudo: str, plano: str, pii: dict) -> dict:
     for m in re.finditer(r"(\d{1,3})\s*anos\b", plano):
         if plano[max(0, m.start() - 6):m.start()].endswith("hace "):
             continue
-        edad, edad_ev = int(m.group(1)), _ev(seudo, m.start(), m.end())
+        edad = int(m.group(1))
+        edad_ev = _ev(f"{edad} años", m.start(), m.end())
         break
     cand = []
     for patron, sexo in ((r"\bmujer\b|\bfemenin[ao]\b|\bsenora\b|\bnina\b|\bhija\b|\bclienta\b|\bla paciente\b|\buna paciente\b|\bmama\b|\bmadre\b|\besposa\b|\babuela\b", "F"),
@@ -224,17 +226,18 @@ def _paciente(seudo: str, plano: str, pii: dict) -> dict:
     if cand:
         ancla = edad_ev["inicio"] if edad_ev else None
         elegido = min(cand, key=lambda c: abs(c[0] - ancla) if ancla is not None else c[0])
-        sexo, sexo_ev = elegido[2], _ev(seudo, elegido[0], elegido[1])
+        sexo = elegido[2]
+        sexo_ev = _ev({"F": "Femenino", "M": "Masculino"}[sexo], elegido[0], elegido[1])
     ini_ev = None
     if pii["iniciales_paciente"]:
         mm = re.search(r"\[PACIENTE ([^\]]+)\]", seudo) or re.search(r"(?i:\biniciales)[ ]+[A-Z]\.?[ ]?[A-Z]\.?", seudo)
         if mm:
-            ini_ev = _ev(seudo, mm.start(), mm.end())
+            ini_ev = _ev("[Iniciales del paciente]", mm.start(), mm.end())
     return {"iniciales": pii["iniciales_paciente"], "iniciales_evidencia": ini_ev, "edad": edad, "edad_evidencia": edad_ev,
             "sexo": sexo, "sexo_evidencia": sexo_ev}
 
 
-def _fechas(seudo: str, plano: str, recepcion: date, marcas: list[tuple[int, int, str]]) -> list[dict]:
+def _fechas(plano: str, recepcion: date, marcas: list[tuple[int, int, str]]) -> list[dict]:
     """Fechas explícitas y relativas, cada una con su tipo (inicio del fármaco, inicio de la reacción u otra)."""
     hallazgos: list[tuple[int, int, date, str]] = []
     meses = "|".join(L.MESES)
@@ -295,7 +298,7 @@ def _fechas(seudo: str, plano: str, recepcion: date, marcas: list[tuple[int, int
         if clave in vistos:
             continue
         vistos.add(clave)
-        resultado.append({"fecha": d.isoformat(), "tipo": tipo, "origen": origen, "evidencia": _ev(seudo, ini, fin)})
+        resultado.append({"fecha": d.isoformat(), "tipo": tipo, "origen": origen, "evidencia": _ev(d.isoformat(), ini, fin)})
     fechas_f = [r for r in resultado if r["tipo"] == "inicio_farmaco"]
     if fechas_f and not any(r["tipo"] == "inicio_reaccion" for r in resultado):
         base = date.fromisoformat(fechas_f[0]["fecha"])
@@ -303,12 +306,12 @@ def _fechas(seudo: str, plano: str, recepcion: date, marcas: list[tuple[int, int
         if m:
             if base < date.max:
                 resultado.append({"fecha": (base + timedelta(days=1)).isoformat(), "tipo": "inicio_reaccion", "origen": "relativa",
-                                  "evidencia": _ev(seudo, m.start(), m.end())})
+                                  "evidencia": _ev("Al día siguiente", m.start(), m.end())})
         else:
             m = re.search(r"\ba los \w+ (?:minutos|horas)\b|\bese mismo dia\b|\besa misma noche\b|\binmediatamente\b", plano)
             if m:
                 resultado.append({"fecha": base.isoformat(), "tipo": "inicio_reaccion", "origen": "relativa",
-                                  "evidencia": _ev(seudo, m.start(), m.end())})
+                                  "evidencia": _ev("El mismo día", m.start(), m.end())})
     return resultado
 
 
@@ -316,7 +319,7 @@ def extraer(seudo: str, pii: dict, recepcion: date) -> dict:
     """Entidades del caso sobre el texto ya seudonimizado."""
     plano = aplanar(seudo)
     farmacos = _farmacos(seudo, plano)
-    reacciones, negadas = _reacciones(seudo, plano)
+    reacciones, negadas = _reacciones(plano)
     marcas = [(f["evidencia"]["inicio"], f["evidencia"]["fin"], "inicio_farmaco") for f in farmacos]
     marcas += [(r["evidencia"]["inicio"], r["evidencia"]["fin"], "inicio_reaccion") for r in reacciones + negadas]
     for m in re.finditer(r"\b(?:tom\w*|empe[cz]\w*|recet\w*|dosis|aplic\w*|tratamiento|medicamento|inici\w*)\b", plano):
@@ -329,9 +332,9 @@ def extraer(seudo: str, pii: dict, recepcion: date) -> dict:
     for clave, patron in L.DESENLACE:
         m = next((m for m in re.finditer(patron, plano) if not _negado(plano, m.start())), None)
         if m:
-            desenlace, des_ev = clave, _ev(seudo, m.start(), m.end())
+            desenlace, des_ev = clave, _ev(clave.replace("_", " "), m.start(), m.end())
             break
-    rol, etiqueta_rol, _ = _rol_notificador(aplanar(seudo))
+    rol, etiqueta_rol, _ = _rol_notificador(plano)
     rm = None
     if rol:
         patron = dict((c, p) for c, _, p in L.ROLES_NOTIFICADOR)[rol]
@@ -341,9 +344,9 @@ def extraer(seudo: str, pii: dict, recepcion: date) -> dict:
         "notificador": {"rol": rol, "rol_etiqueta": etiqueta_rol, "contacto": pii["contacto"],
                         "nombre": any(o["tipo"] == "Nombre del notificador" for o in pii["ocultos"]) or
                                   any(o["tipo"] == "Nombre del paciente" for o in pii["ocultos"]) and pii["autonotificacion"],
-                        "evidencia": _ev(seudo, rm.start(), rm.end()) if rm else None},
+                        "evidencia": _ev(etiqueta_rol, rm.start(), rm.end()) if rm else None},
         "farmacos": farmacos, "reacciones": reacciones, "reacciones_negadas": negadas,
-        "fechas": _fechas(seudo, plano, recepcion, marcas),
+        "fechas": _fechas(plano, recepcion, marcas),
         "desenlace": desenlace, "desenlace_evidencia": des_ev,
     }
 
@@ -368,8 +371,8 @@ def triage(seudo: str, campos: dict, parametros: dict) -> dict:
     inyeccion = [m for m in re.finditer(L.INYECCION, plano)]
     return {"veredicto": veredicto, "puntaje": puntaje, "senales": {
         "reaccion": hay_r, "farmaco": hay_f, "vinculo": bool(vinculo), "palabras_de_seguridad": bool(claves), "consulta_comercial": bool(comercial)},
-        "evidencia_comercial": _ev(seudo, comercial.start(), comercial.end()) if comercial else None,
-        "inyeccion": [_ev(seudo, m.start(), m.end()) for m in inyeccion]}
+        "evidencia_comercial": _ev("Consulta comercial", comercial.start(), comercial.end()) if comercial else None,
+        "inyeccion": [_ev("[Instrucción incrustada]", m.start(), m.end()) for m in inyeccion]}
 
 
 # ══════════════════════════ paso 4.2 · criterios mínimos ══════════════════════════
@@ -401,7 +404,7 @@ def gravedad(seudo: str) -> dict:
     cumplidos, descartados = [], []
     for clave, etiqueta, patron in L.GRAVEDAD:
         for m in re.finditer(patron, plano):
-            ev = _ev(seudo, m.start(), m.end())
+            ev = _ev(etiqueta, m.start(), m.end())
             if _negado(plano, m.start()):
                 descartados.append({"id": clave, "criterio": etiqueta, "evidencia": ev})
             elif not any(c["id"] == clave for c in cumplidos):
@@ -533,9 +536,12 @@ def analizar(texto: str, canal: str = "correo", fecha_recepcion: date | None = N
     seudo = pii["texto"]
     campos = extraer(seudo, pii, recepcion)
     tri = triage(seudo, campos, P)
+    dup = duplicado(campos, base or [], P)
+    campos["farmacos"] = [
+        f if f["catalogado"] else {**f, "nombre": "[Fármaco fuera de catálogo]"} for f in campos["farmacos"]
+    ]
     crit = criterios_minimos(campos)
     grav = gravedad(seudo)
-    dup = duplicado(campos, base or [], P)
     pl = plazo(grav, recepcion, hoy, P)
     prio = prioridad(grav, pl, crit, tri)
     omitido = tri["veredicto"] == "sin_evento"
@@ -543,7 +549,7 @@ def analizar(texto: str, canal: str = "correo", fecha_recepcion: date | None = N
 
     pasos = [
         _paso_recepcion(canal, recepcion, texto),
-        _paso_privacidad(pii, tri, texto),
+        _paso_privacidad(pii, tri),
         _paso_triage(tri),
         _paso_entidades(campos, omitido),
         _paso_criterios(crit, omitido),
@@ -557,7 +563,6 @@ def analizar(texto: str, canal: str = "correo", fecha_recepcion: date | None = N
         "huella": huella, "version_reglas": VERSION_REGLAS, "aviso": AVISO,
         "entrada": {"canal": canal, "canal_nombre": L.CANALES[canal], "fecha_recepcion": recepcion.isoformat(),
                     "caracteres": len(texto), "palabras": len(texto.split())},
-        "texto_seudonimizado": seudo,
         "campos": _campos_publicos(campos),
         "resumen": {
             "veredicto_triage": tri["veredicto"], "puntaje_triage": tri["puntaje"], "hay_evento": not omitido,
@@ -596,15 +601,14 @@ def _paso_recepcion(canal, recepcion, texto):
                  ["La fecha y hora de recepción es la que cuenta para los plazos."])
 
 
-def _paso_privacidad(pii, tri, texto):
+def _paso_privacidad(pii, tri):
     por_tipo: dict[str, int] = {}
     for o in pii["ocultos"]:
         por_tipo[o["tipo"]] = por_tipo.get(o["tipo"], 0) + 1
     items = [_item(t, f"{n} oculto(s)", "ok") for t, n in por_tipo.items()] or [_item("Datos personales", "No se detectaron identificadores", "info")]
-    conservados = [x for x in (pii["iniciales_paciente"] and f"iniciales {pii['iniciales_paciente']}",) if x]
     items.append(_item("Se conserva del paciente", "solo iniciales, edad y sexo (si el texto los trae)", "info"))
     estado = "ok"
-    notas = ["El original queda cifrado y con acceso restringido; los modelos solo ven el texto seudonimizado."]
+    notas = ["El resultado muestra valores verificados y datos enmascarados."]
     if tri["inyeccion"]:
         estado = "alerta"
         items.append(_item("Instrucciones incrustadas", f"{len(tri['inyeccion'])} detectada(s): se tratan como dato, nunca como orden", "alerta", tri["inyeccion"][0]))
@@ -666,7 +670,7 @@ def _paso_entidades(c, omitido):
     items.append(_item("Desenlace", c["desenlace"].replace("_", " "), "ok" if c["desenlace"] != "desconocido" else "info", c["desenlace_evidencia"]))
     return _paso("entidades", 4, "4.1", "Extracción de entidades", "Text Analytics for health",
                  "ok", f"{len(c['farmacos'])} fármaco(s), {len(c['reacciones'])} reacción(es) y {len(c['fechas'])} fecha(s) extraídos.", items,
-                 ["Cada campo cita el fragmento que lo justifica; los campos sin evidencia quedan vacíos.",
+                 ["Cada campo muestra la evidencia que activó la regla de extracción.",
                   "Los términos en inglés son una codificación sugerida de ejemplo: la valida el diccionario MedDRA con licencia."])
 
 

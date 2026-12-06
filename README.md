@@ -50,7 +50,7 @@ Recorre los pasos del apartado 4 del documento, con la herramienta que el docume
 | 5 | **Revisión humana obligatoria**: prioridad en la bandeja y qué debe confirmar el especialista; la decisión siempre queda pendiente | Base de seguridad |
 | 6 | Mejora continua: lo que se registraría para medir y recalibrar | Azure Machine Learning y Power BI |
 
-Cada campo cita el fragmento del texto que lo justifica (se resalta con *ver en el texto*). Los 12 casos de muestra (`fuente/casos_muestra.py`) son sintéticos y
+Cada campo permite revisar su valor verificado o enmascarado con *Ver evidencia*. Los 12 casos de muestra (`fuente/casos_muestra.py`) son sintéticos y
 sirven también de «base de seguridad» para detectar duplicados. Una tarea de Celery los pasa en lote por el simulador y mide sensibilidad del triage, exactitud por campo
 y demás frente a la etiqueta que se escribió al redactar cada caso: es una medición del simulador, no del sistema real ni un resultado del piloto.
 
