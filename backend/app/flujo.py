@@ -158,27 +158,29 @@ def seudonimizar(texto: str) -> dict:
 def _farmacos(seudo: str, plano: str) -> list[dict]:
     encontrados, vistos = [], set()
     patron = r"\b(?:" + "|".join(sorted((re.escape(f) for f in L.FARMACOS), key=len, reverse=True)) + r")\b"
-    for m in re.finditer(patron, plano):
-        nombre = m.group(0)
+    menciones = [(m.start(), m.end(), m.group(), True) for m in re.finditer(patron, plano)]
+    for m in re.finditer(r"(?:medicamento|pastillas?|tabletas?|jarabe|inyecci[oó]n de|marca)[ ]+(?:de[ ]+)?([A-ZÁÉÍÓÚ][\wáéíóúñ]{3,})", seudo):
+        nombre = m.group(1).lower()
+        if aplanar(nombre) not in L.FARMACOS and not nombre.startswith(("paciente", "notificador")):
+            menciones.append((m.start(1), m.end(1), nombre, False))
+    menciones.sort()
+    for i, (inicio, fin, nombre, catalogado) in enumerate(menciones):
         if nombre in vistos:
             continue
         vistos.add(nombre)
-        despues = plano[m.end():m.end() + 28]
-        dosis = re.search(r"(\d+(?:[.,]\d+)?)\s*(mg|g|mcg|ml|ui)\b", despues)
-        frec = re.search(r"cada (\d{1,2}) horas|(\d{1,2}) veces al dia|una vez al dia|dosis unica", plano[m.end():m.end() + 60])
+        siguiente = menciones[i + 1][0] if i + 1 < len(menciones) else len(plano)
+        tramo = plano[fin:siguiente] if catalogado else ""
+        clausula = re.split(r"(?<!\d)[.,]|[.,](?!\d)|[;:!?\n]|\b(?:pero|aunque|sin embargo|y(?!\s+cada\b))\b",
+                            tramo, maxsplit=1)[0]
+        dosis = re.search(r"\b(\d+(?:[.,]\d+)?)\s*(mg|g|mcg|ml|ui)\b", clausula)
+        frec = re.search(r"\b(?:cada \d{1,2} horas|\d{1,2} veces al dia|una vez al dia|dosis unica)\b", clausula)
         encontrados.append({
-            "nombre": nombre, "catalogado": True,
+            "nombre": nombre, "catalogado": catalogado,
             "dosis": f"{dosis.group(1)} {dosis.group(2)}" if dosis else None,
             "frecuencia": frec.group(0) if frec else None,
-            "negado": _negado(plano, m.start()),
-            "evidencia": _ev(seudo, m.start(), m.end()),
+            "negado": catalogado and _negado(plano, inicio),
+            "evidencia": _ev(seudo, inicio, fin),
         })
-    for m in re.finditer(r"(?:medicamento|pastillas?|tabletas?|jarabe|inyecci[oó]n de|marca)[ ]+(?:de[ ]+)?([A-ZÁÉÍÓÚ][\wáéíóúñ]{3,})", seudo):
-        nombre = m.group(1).lower()
-        if aplanar(nombre) not in vistos and not nombre.startswith(("paciente", "notificador")):
-            vistos.add(aplanar(nombre))
-            encontrados.append({"nombre": nombre, "catalogado": False, "dosis": None, "frecuencia": None, "negado": False,
-                                "evidencia": _ev(seudo, m.start(1), m.end(1))})
     return [f for f in encontrados if not f["negado"]]
 
 
@@ -237,14 +239,21 @@ def _fechas(seudo: str, plano: str, recepcion: date, marcas: list[tuple[int, int
     hallazgos: list[tuple[int, int, date, str]] = []
     meses = "|".join(L.MESES)
     for m in re.finditer(rf"\b(\d{{1,2}})\s+de\s+({meses})(?:\s+de(?:l)?\s+(\d{{4}}))?", plano):
-        anio = int(m.group(3)) if m.group(3) else recepcion.year
-        try:
-            d = date(anio, L.MESES[m.group(2)], int(m.group(1)))
-        except ValueError:
-            continue
-        if not m.group(3) and d > recepcion:
-            d = d.replace(year=d.year - 1)
-        hallazgos.append((m.start(), m.end(), d, "explicita"))
+        dia, mes = int(m.group(1)), L.MESES[m.group(2)]
+        anio_explicito = m.group(3)
+        if anio_explicito:
+            anios = (int(anio_explicito),)
+        else:
+            # Un 29 de febrero puede tardar ocho años en repetirse si cruza un siglo no bisiesto.
+            anios = range(recepcion.year, max(0, recepcion.year - 9), -1)
+        for anio in anios:
+            try:
+                d = date(anio, mes, dia)
+            except ValueError:
+                continue
+            if anio_explicito or d <= recepcion:
+                hallazgos.append((m.start(), m.end(), d, "explicita"))
+                break
     for m in re.finditer(r"\b(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})\b", plano):
         a = int(m.group(3)) + (2000 if int(m.group(3)) < 100 else 0)
         try:
@@ -259,10 +268,13 @@ def _fechas(seudo: str, plano: str, recepcion: date, marcas: list[tuple[int, int
     numeros = {"un": 1, "una": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7}
     for m in re.finditer(r"\bhace (\d{1,2}|un|una|dos|tres|cuatro|cinco|seis|siete) (dias?|semanas?)\b", plano):
         n = int(m.group(1)) if m.group(1).isdigit() else numeros[m.group(1)]
-        hallazgos.append((m.start(), m.end(), recepcion - timedelta(days=n * (7 if m.group(2).startswith("semana") else 1)), "relativa"))
+        delta = n * (7 if m.group(2).startswith("semana") else 1)
+        if delta < recepcion.toordinal():
+            hallazgos.append((m.start(), m.end(), recepcion - timedelta(days=delta), "relativa"))
     for m in re.finditer(r"\b(anteayer|antier|ayer|anoche|hoy)\b", plano):
         delta = {"anteayer": 2, "antier": 2, "ayer": 1, "anoche": 1, "hoy": 0}[m.group(1)]
-        hallazgos.append((m.start(), m.end(), recepcion - timedelta(days=delta), "relativa"))
+        if delta < recepcion.toordinal():
+            hallazgos.append((m.start(), m.end(), recepcion - timedelta(days=delta), "relativa"))
 
     limites = [0] + [m.end() for m in re.finditer(r"[.;,\n]| y | pero | aunque ", plano)] + [len(plano)]
     fuertes = [0] + [m.end() for m in re.finditer(r"[.;\n]", plano)] + [len(plano)]
@@ -289,8 +301,9 @@ def _fechas(seudo: str, plano: str, recepcion: date, marcas: list[tuple[int, int
         base = date.fromisoformat(fechas_f[0]["fecha"])
         m = re.search(r"\bal dia siguiente\b|\bal otro dia\b", plano)
         if m:
-            resultado.append({"fecha": (base + timedelta(days=1)).isoformat(), "tipo": "inicio_reaccion", "origen": "relativa",
-                              "evidencia": _ev(seudo, m.start(), m.end())})
+            if base < date.max:
+                resultado.append({"fecha": (base + timedelta(days=1)).isoformat(), "tipo": "inicio_reaccion", "origen": "relativa",
+                                  "evidencia": _ev(seudo, m.start(), m.end())})
         else:
             m = re.search(r"\ba los \w+ (?:minutos|horas)\b|\bese mismo dia\b|\besa misma noche\b|\binmediatamente\b", plano)
             if m:
@@ -314,7 +327,7 @@ def extraer(seudo: str, pii: dict, recepcion: date) -> dict:
         marcas.append((m.start(), m.end(), "hospitalizacion"))
     desenlace, des_ev = "desconocido", None
     for clave, patron in L.DESENLACE:
-        m = re.search(patron, plano)
+        m = next((m for m in re.finditer(patron, plano) if not _negado(plano, m.start())), None)
         if m:
             desenlace, des_ev = clave, _ev(seudo, m.start(), m.end())
             break

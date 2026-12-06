@@ -94,6 +94,16 @@ def test_el_gravedad_aparece_negada_en_la_lista_de_descartados():
     assert [d["id"] for d in g["descartados"]] == ["hospitalizacion"]
 
 
+@pytest.mark.parametrize("final, esperado", [
+    ("No murió.", "desconocido"),
+    ("No murió. Más tarde falleció.", "mortal"),
+    ("No murió. Ya se recuperó.", "recuperado"),
+])
+def test_el_desenlace_respeta_la_negacion(analizar, final, esperado):
+    r = analizar(f"Tomó losartán y presentó mareo. {final}")
+    assert r["campos"]["desenlace"] == esperado
+
+
 # ── Posible duplicado ────────────────────────────────────────────────────────────────────────────────────
 def test_el_mismo_caso_reportado_dos_veces_es_posible_duplicado(casos, caso):
     base = flujo.preparar_base(casos, hasta_orden=caso("C06")["orden"])
@@ -223,6 +233,35 @@ def test_fechas_relativas_se_cuentan_desde_la_recepcion(analizar):
     r = analizar("Soy la Dra. Ana Soto, tel 55 1234 5678. Mi paciente de 50 años tomó losartán de 50 mg y desde ayer tiene mareo.", recepcion=date(2026, 12, 5), hoy=date(2026, 12, 5))
     fechas = {f["tipo"]: f["fecha"] for f in r["campos"]["fechas"]}
     assert fechas["inicio_reaccion"] == "2026-12-04"
+
+
+@pytest.mark.parametrize("recepcion, esperado", [
+    (date(2024, 2, 1), "2020-02-29"),
+    (date(2023, 5, 1), "2020-02-29"),
+    (date(2024, 2, 29), "2024-02-29"),
+    (date(2103, 3, 1), "2096-02-29"),
+    (date.min, None),
+])
+def test_29_de_febrero_sin_anio_usa_el_ultimo_dia_valido(analizar, recepcion, esperado):
+    r = analizar("Tomó losartán y presentó mareo el 29 de febrero.", recepcion=recepcion)
+    assert [f["fecha"] for f in r["campos"]["fechas"]] == ([esperado] if esperado else [])
+
+
+@pytest.mark.parametrize("texto", [
+    "Tomó amoxicilina y losartán 50 mg cada 8 horas.",
+    "Tomó amoxicilina. Luego losartán 50 mg cada 8 horas.",
+])
+def test_la_unica_dosis_y_frecuencia_solo_corresponden_al_losartan(analizar, texto):
+    r = analizar(texto)
+    farmacos = {f["nombre"]: (f["dosis"], f["frecuencia"]) for f in r["campos"]["farmacos"]}
+    assert farmacos == {"amoxicilina": (None, None), "losartan": ("50 mg", "cada 8 horas")}
+
+
+def test_la_dosis_respeta_el_fin_de_clausula_y_el_decimal(analizar):
+    r = analizar("Tomó losartán de 12,5 mg; por separado, menciona 500 mg cada 8 horas.")
+    f = r["campos"]["farmacos"][0]
+    assert f["dosis"] == "12,5 mg"
+    assert f["frecuencia"] is None
 
 
 def test_la_duda_se_marca_en_la_reaccion(analizar):
