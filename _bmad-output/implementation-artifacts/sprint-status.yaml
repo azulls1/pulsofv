@@ -1,0 +1,67 @@
+# generated: 12-06-2026 20:00
+# project: Pulso FV · farmacovigilancia asistida por IA
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+#
+# Estado del desarrollo del PORTAL (capa B). No es el documento académico (capa A):
+# sus apartados son contenido, no trabajo.
+# Planificación: specs/001-pulso-fv/ (Spec Kit) · Épicas: _bmad-output/planning-artifacts/epics.md
+#
+# STATUS DEFINITIONS:
+# Epic: backlog | in-progress | done
+# Story: backlog | ready-for-dev | in-progress | review | done
+# Retrospective: optional | done
+
+generated: 12-06-2026 20:00
+last_updated: 12-06-2026 22:00
+project: Pulso FV · farmacovigilancia asistida por IA
+project_key: NOKEY
+tracking_system: file-system
+story_location: "_bmad-output/implementation-artifacts"
+
+development_status:
+  epic-1: done
+  1-1-esquema-y-seguridad: done
+  1-2-semilla-desde-la-fuente-unica: done
+  1-3-api-base-y-shell: done
+  epic-1-retrospective: optional
+
+  epic-2: done
+  2-1-casos-de-muestra-y-lexicos: done
+  2-2-seudonimizacion-y-extraccion: done
+  2-3-triage-criterios-minimos-y-gravedad: done
+  2-4-duplicado-plazo-prioridad-y-orquestacion: done
+  2-5-endpoints-y-servidor-local: done
+  2-6-pagina-del-simulador: done
+  epic-2-retrospective: optional
+
+  epic-3: done
+  3-1-contenido-y-resumen: done
+  3-2-propuesta-lienzo-herramientas-y-arquitectura: done
+  3-3-regulacion-plan-y-referencias: done
+  epic-3-retrospective: optional
+
+  epic-4: done
+  4-1-comprobaciones-contra-el-documento: done
+  4-2-pagina-cumplimiento: done
+  epic-4-retrospective: optional
+
+  epic-5: done
+  5-1-evaluacion-y-tarea-del-worker: done
+  5-2-panel-de-evaluacion: done
+  epic-5-retrospective: optional
+
+  epic-6: done
+  6-1-catalogo-paquete-de-entrega-y-zip: done
+  6-2-paginas-entregables-y-metodologia: done
+  epic-6-retrospective: optional
+
+  # El primer despliegue en https://pulsofv.iagentek.com.mx queda pendiente del registro DNS;
+  # deploy/deploy.sh está escrito y no se ha ejecutado.
+  epic-7: in-progress
+  7-1-stack-y-traefik: done
+  7-2-deploy-sh-reproducible: review
+  7-3-cabeceras-accesibilidad-y-responsive: review
+  7-4-verificacion-local-completa: done
+  epic-7-retrospective: optional
