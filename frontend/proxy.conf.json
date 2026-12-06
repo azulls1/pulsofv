@@ -1,0 +1,1 @@
+{ "/api": { "target": "https://pulsofv.iagentek.com.mx", "secure": true, "changeOrigin": true } }
