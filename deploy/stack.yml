@@ -1,0 +1,129 @@
+# Docker Swarm · VPS iaGentek · https://${DOMINIO} (el dominio lo exporta deploy.sh desde deploy/.env.deploy)
+# Redis se nombra «pulsofv_redis»: en la red compartida iagenteknet el nombre corto «redis» resuelve al de otro stack.
+# Despliegue: deploy/deploy.sh (construye con el sha del commit y exporta TAG).
+version: "3.8"
+
+x-reinicio: &reinicio
+  # "any": un servicio que sale con código 0 también se relanza (con on-failure se queda en 0/1)
+  condition: any
+  delay: 5s
+  window: 60s
+
+services:
+  api:
+    image: pulsofv-backend:${TAG}
+    environment:
+      - DATABASE_URL_FILE=/run/secrets/pulsofv_db_dsn
+      - REDIS_URL=redis://pulsofv_redis:6379/0
+      - REDIS_RESULT_URL=redis://pulsofv_redis:6379/1
+      - CORS_ORIGINS=https://${DOMINIO}
+    secrets: [pulsofv_db_dsn]
+    volumes: [paquetes:/data/paquetes]
+    networks: [interna, iagenteknet, supabase_maestria]
+    deploy:
+      replicas: 1
+      restart_policy: *reinicio
+      resources: { limits: { memory: 384M, cpus: "1.0" } }
+      update_config: { order: start-first, failure_action: rollback }
+      labels:
+        - traefik.enable=true
+        - traefik.docker.network=iagenteknet
+        - traefik.http.routers.pulsofv-api.rule=Host(`${DOMINIO}`) && PathPrefix(`/api`)
+        - traefik.http.routers.pulsofv-api.entrypoints=websecure
+        - traefik.http.routers.pulsofv-api.tls.certresolver=letsencryptresolver
+        # Prioridad explícita ALTA: debe ganarle al router del frontend (Host a secas)
+        - traefik.http.routers.pulsofv-api.priority=100
+        - traefik.http.routers.pulsofv-api.service=pulsofv-api
+        - traefik.http.routers.pulsofv-api.middlewares=pulsofv-hsts,pulsofv-cabeceras-api,pulsofv-limite,pulsofv-cuerpo
+        # Escrituras (analizar, evaluar, generar ZIP): límite más estricto por IP
+        - traefik.http.routers.pulsofv-api-escritura.rule=Host(`${DOMINIO}`) && PathPrefix(`/api`) && Method(`POST`)
+        - traefik.http.routers.pulsofv-api-escritura.entrypoints=websecure
+        - traefik.http.routers.pulsofv-api-escritura.tls.certresolver=letsencryptresolver
+        - traefik.http.routers.pulsofv-api-escritura.priority=110
+        - traefik.http.routers.pulsofv-api-escritura.service=pulsofv-api
+        - traefik.http.routers.pulsofv-api-escritura.middlewares=pulsofv-hsts,pulsofv-cabeceras-api,pulsofv-limite-escritura,pulsofv-cuerpo
+        - traefik.http.services.pulsofv-api.loadbalancer.server.port=8000
+        # Middlewares propios del stack (no se toca la configuración global de Traefik)
+        - traefik.http.middlewares.pulsofv-hsts.headers.stsSeconds=31536000
+        - traefik.http.middlewares.pulsofv-hsts.headers.stsIncludeSubdomains=false
+        - traefik.http.middlewares.pulsofv-cabeceras-api.headers.contentTypeNosniff=true
+        - traefik.http.middlewares.pulsofv-cabeceras-api.headers.frameDeny=true
+        - traefik.http.middlewares.pulsofv-cabeceras-api.headers.referrerPolicy=no-referrer
+        - traefik.http.middlewares.pulsofv-limite.ratelimit.average=20
+        - traefik.http.middlewares.pulsofv-limite.ratelimit.period=1s
+        - traefik.http.middlewares.pulsofv-limite.ratelimit.burst=60
+        - traefik.http.middlewares.pulsofv-limite-escritura.ratelimit.average=60
+        - traefik.http.middlewares.pulsofv-limite-escritura.ratelimit.period=1m
+        - traefik.http.middlewares.pulsofv-limite-escritura.ratelimit.burst=10
+        - traefik.http.middlewares.pulsofv-cuerpo.buffering.maxRequestBodyBytes=16384
+
+  worker:
+    image: pulsofv-backend:${TAG}
+    command: ["celery", "-A", "app.celery_app", "worker", "--loglevel=INFO", "--concurrency=2", "-n", "pulsofv@%h"]
+    environment:
+      - DATABASE_URL_FILE=/run/secrets/pulsofv_db_dsn
+      - REDIS_URL=redis://pulsofv_redis:6379/0
+      - REDIS_RESULT_URL=redis://pulsofv_redis:6379/1
+    secrets: [pulsofv_db_dsn]
+    volumes: [paquetes:/data/paquetes]
+    networks: [interna, supabase_maestria]
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A app.celery_app inspect ping -d pulsofv@$$HOSTNAME -t 5 | grep -q pong"]
+      interval: 60s
+      timeout: 15s
+      retries: 3
+      start_period: 30s
+    deploy:
+      replicas: 1
+      restart_policy: *reinicio
+      resources: { limits: { memory: 384M, cpus: "1.0" } }
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    networks: [interna]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy:
+      replicas: 1
+      restart_policy: *reinicio
+      resources: { limits: { memory: 96M } }
+
+  web:
+    image: pulsofv-frontend:${TAG}
+    networks: [iagenteknet]
+    deploy:
+      replicas: 1
+      restart_policy: *reinicio
+      resources: { limits: { memory: 128M, cpus: "0.5" } }
+      update_config: { order: start-first, failure_action: rollback }
+      labels:
+        - traefik.enable=true
+        - traefik.docker.network=iagenteknet
+        - traefik.http.routers.pulsofv-web.rule=Host(`${DOMINIO}`)
+        - traefik.http.routers.pulsofv-web.entrypoints=websecure
+        - traefik.http.routers.pulsofv-web.tls.certresolver=letsencryptresolver
+        - traefik.http.routers.pulsofv-web.priority=10
+        - traefik.http.routers.pulsofv-web.service=pulsofv-web
+        - traefik.http.routers.pulsofv-web.middlewares=pulsofv-hsts,pulsofv-limite
+        - traefik.http.services.pulsofv-web.loadbalancer.server.port=8080
+
+volumes:
+  paquetes:   # ZIP de entregables generados desde la web (compartido por api y worker)
+
+networks:
+  interna:
+    driver: overlay
+  iagenteknet:
+    external: true
+  supabase_maestria:
+    external: true
+    name: supabase_maestria_internal
+
+secrets:
+  pulsofv_db_dsn:
+    external: true
+    name: pulsofv_db_dsn_v1
