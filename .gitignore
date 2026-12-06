@@ -1,0 +1,35 @@
+# Entornos y dependencias
+.venv/
+**/.venv/
+node_modules/
+**/node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Builds
+frontend/dist/
+frontend/.angular/
+# Secretos (nunca al repo); la plantilla del despliegue sí se versiona
+*.env
+.env*
+!deploy/.env.deploy.ejemplo
+# Sistema
+.DS_Store
+
+# Configuración de despliegue con datos del servidor (nunca al repo)
+deploy/.env.deploy
+
+.paquetes_local/
+
+# Herramientas de trabajo locales (solo se versiona la constitución)
+_bmad/
+.specify/*
+!.specify/memory/
+.specify/memory/*
+!.specify/memory/constitution.md
+
+# Carpetas que generan los instaladores del método (locales, no se versionan)
+.claude/
+
+# Enlace de desarrollo hacia docs/figuras (en producción las sirve nginx)
+frontend/public/figuras
