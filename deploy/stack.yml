@@ -80,7 +80,8 @@ services:
 
   redis:
     image: redis:7-alpine
-    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    command: ["redis-server", "--save", "", "--appendonly", "yes", "--maxmemory", "64mb", "--maxmemory-policy", "noeviction"]
+    volumes: [redis_datos:/data]
     networks: [interna]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -113,6 +114,7 @@ services:
 
 volumes:
   paquetes:   # ZIP de entregables generados desde la web (compartido por api y worker)
+  redis_datos:
 
 networks:
   interna:

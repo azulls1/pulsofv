@@ -45,7 +45,12 @@ psql_ < db/migraciones/001_esquema.sql
 psql_ < db/migraciones/003_contenido.sql
 psql_ < db/catalogo_entregables.sql
 # Siempre al final: reaplica RLS y revoca anon/authenticated en cualquier tabla nueva
-psql_ -v app_password="'$PULSOFV_DB_PASSWORD'" < db/migraciones/002_seguridad.sql 2>&1 | grep -v NOTICE || true
+estado_psql=0
+psql_ -v app_password="'$PULSOFV_DB_PASSWORD'" < db/migraciones/002_seguridad.sql 2>&1 \
+  | (grep -v NOTICE || true) || estado_psql=${PIPESTATUS[0]}
+if (( estado_psql != 0 )); then
+  exit "$estado_psql"
+fi
 
 echo "── Imágenes"
 docker build -q -f backend/Dockerfile -t "pulsofv-backend:$TAG" -t pulsofv-backend:latest .
@@ -70,7 +75,6 @@ done
 echo "── Contenedores"
 docker ps --filter name=pulsofv_ --format '{{.Names}}  {{.Status}}' | sed 's/\.[a-z0-9]\{25\}//'
 echo "── Contenido servido"
-sleep 6
-curl -s -o /dev/null -w "web  %{http_code}  %{content_type}\n" "https://$DOMINIO/"
-curl -s -w "\n" "https://$DOMINIO/api/health"
+curl --fail --retry 10 --retry-delay 3 --retry-all-errors -sS -o /dev/null -w "web  %{http_code}  %{content_type}\n" "https://$DOMINIO/"
+curl --fail --retry 10 --retry-delay 3 --retry-all-errors -sS -w "\n" "https://$DOMINIO/api/health"
 REMOTO

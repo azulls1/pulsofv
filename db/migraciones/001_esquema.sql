@@ -66,4 +66,13 @@ create table if not exists pulsofv.paquetes (
     completado_en  timestamptz
 );
 
+-- Las tablas quedan protegidas desde su creación, incluso si falla una migración posterior.
+alter table pulsofv.contenido enable row level security;
+alter table pulsofv.analisis enable row level security;
+alter table pulsofv.evaluaciones enable row level security;
+alter table pulsofv.entregables enable row level security;
+alter table pulsofv.paquetes enable row level security;
+revoke all on schema pulsofv from public, anon, authenticated;
+revoke all on all tables in schema pulsofv from public, anon, authenticated;
+
 commit;
