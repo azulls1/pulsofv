@@ -216,9 +216,14 @@ def entregable_archivo(ruta: str, ver: bool = False):
     destino = (base / ruta).resolve() if registro else None
     if not registro or base not in destino.parents or not destino.is_file():
         raise HTTPException(404, "Archivo no encontrado")
-    if ver:
-        return FileResponse(destino, content_disposition_type="inline", filename=destino.name)
-    return FileResponse(destino, filename=destino.name)
+    tipos = {
+        ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        ".md": "text/markdown",
+        ".yaml": "text/plain",
+        ".yml": "text/plain",
+    }
+    return FileResponse(destino, filename=destino.name, media_type=tipos.get(destino.suffix.lower()),
+                        content_disposition_type="inline" if ver else "attachment")
 
 
 @app.post("/api/entregables/generar", status_code=202, dependencies=[Depends(desde_el_portal)])

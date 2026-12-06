@@ -1,5 +1,6 @@
 import { Component, DestroyRef, effect, inject, input, signal } from '@angular/core';
 import { Icono, NombreIcono } from './icono';
+import { miles } from '../core/formato';
 
 const sinMovimiento = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -38,24 +39,22 @@ export class Kpi {
     effect(() => this.animar(this.valor()));
   }
 
-  /** Anima el primer número del texto conservando prefijo, sufijo y el formato del documento (miles con espacio, decimales con coma). */
+  /** Anima el primer número del texto y conserva su prefijo, sufijo y precisión. */
   private animar(texto: string) {
-    const m = texto.match(/-?\d[\d  ]*(,\d+)?/);
+    const m = texto.match(/-?\d[\d  ]*(\.\d+)?/);
     if (!m || sinMovimiento()) {
       this.mostrado.set(texto);
       return;
     }
     const crudo = m[0].trimEnd();
-    const objetivo = Number(crudo.replace(/[  ]/g, '').replace(',', '.'));
+    const objetivo = Number(crudo.replace(/[  ]/g, ''));
     const decimales = m[1] ? m[1].length - 1 : 0;
     const [antes, despues] = [texto.slice(0, m.index), texto.slice(m.index! + crudo.length)];
     const inicio = performance.now();
     const paso = (t: number) => {
       const p = Math.min(1, (t - inicio) / 900);
       const v = objetivo * (1 - Math.pow(1 - p, 3));
-      const [ent, frac] = v.toFixed(decimales).split('.');
-      const n = ent.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (frac ? ',' + frac : '');
-      this.mostrado.set(antes + n + despues);
+      this.mostrado.set(antes + miles(v, decimales) + despues);
       if (p < 1) this.cuadro = requestAnimationFrame(paso);
     };
     cancelAnimationFrame(this.cuadro);

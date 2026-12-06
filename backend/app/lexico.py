@@ -53,6 +53,17 @@ REACCIONES = [
     (r"\bconfusion\b", "confusion", "Confusional state"),
 ]
 
+ETIQUETAS_REACCIONES = {
+    "erupcion cutanea": "erupción cutánea",
+    "nausea": "náusea",
+    "vomito": "vómito",
+    "hipotension": "hipotensión",
+    "convulsion": "convulsión",
+    "vision borrosa": "visión borrosa",
+    "sincope": "síncope",
+    "confusion": "confusión",
+}
+
 # Una reacción se descarta como duplicada de otra más específica cuando su fragmento queda dentro del de la otra
 # (p. ej. «hinchazon» dentro de «hinchazon de labios y lengua»): ver flujo._reacciones.
 

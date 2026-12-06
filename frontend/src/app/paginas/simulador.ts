@@ -205,7 +205,10 @@ const NOMBRE_CAMPO: Record<string, string> = {
             @for (f of e.casos; track f.id) {
               <tr><td><span class="font-mono text-[11px] text-moss">{{ f.id }}</span> <span class="text-evergreen">{{ f.titulo }}</span></td>
                 @for (k of campos; track k) {
-                  <td class="text-center"><app-icono [nombre]="f.aciertos[k] ? 'check' : 'x'" clase="mx-auto h-4 w-4 {{ f.aciertos[k] ? 'text-bien' : 'text-mal' }}" /></td>
+                  <td class="text-center">
+                    <app-icono [nombre]="f.aciertos[k] ? 'check' : 'x'" clase="mx-auto h-4 w-4 {{ f.aciertos[k] ? 'text-bien' : 'text-mal' }}" />
+                    <span class="sr-only">{{ f.aciertos[k] ? 'Sí, acierto' : 'No, fallo' }}</span>
+                  </td>
                 }</tr>
             }
           </tbody>

@@ -126,7 +126,7 @@ Respuesta 200: el modelo de salida de `data-model.md` (`huella`, `entrada`, `cam
               "notificador": { "rol": "paciente", "rol_etiqueta": "Paciente (autonotificación)", "contacto": true },
               "farmacos": [ { "nombre": "amoxicilina", "catalogado": true, "dosis": "500 mg", "frecuencia": "cada 8 horas",
                               "evidencia": { "texto": "amoxicilina", "inicio": 96, "fin": 107 } } ],
-              "reacciones": [ { "termino": "erupcion cutanea", "termino_sugerido": "Rash", "aserto": "afirmada", "evidencia": { "texto": "erupcion cutanea", "inicio": 50, "fin": 60 } } ],
+              "reacciones": [ { "termino": "erupcion cutanea", "termino_sugerido": "Rash", "aserto": "afirmada", "evidencia": { "texto": "erupción cutánea", "inicio": 50, "fin": 60 } } ],
               "fechas": [ { "fecha": "2026-11-20", "tipo": "inicio_farmaco", "origen": "explicita", "evidencia": { "texto": "2026-11-20", "inicio": 150, "fin": 173 } } ],
               "desenlace": "desconocido" },
   "resumen": { "veredicto_triage": "posible_evento", "puntaje_triage": 0.9, "hay_evento": true, "caso_valido": true,

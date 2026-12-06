@@ -27,7 +27,7 @@ const GRUPOS: Record<string, string> = {
         <app-kpi etiqueta="Comprobaciones" [valor]="cumplidos() + '/' + total()" detalle="en verde" icono="escudo" />
         <app-kpi etiqueta="Contenidos mínimos" valor="12" detalle="que pide el enunciado" icono="lista" />
         <app-kpi etiqueta="Extensión" valor="10 págs." detalle="máximo del enunciado" icono="archivo" />
-        <app-kpi etiqueta="Formato" valor="Calibri 12" detalle="interlineado 1,5" icono="texto" />
+        <app-kpi etiqueta="Formato" valor="Calibri 12" detalle="interlineado 1.5" icono="texto" />
       </section>
 
       @for (g of grupos(); track g.id) {

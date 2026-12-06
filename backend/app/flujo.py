@@ -177,7 +177,7 @@ def _farmacos(seudo: str, plano: str) -> list[dict]:
         frec = re.search(r"\b(?:cada \d{1,2} horas|\d{1,2} veces al dia|una vez al dia|dosis unica)\b", clausula)
         encontrados.append({
             "nombre": nombre, "catalogado": catalogado,
-            "dosis": f"{dosis.group(1)} {dosis.group(2)}" if dosis else None,
+            "dosis": f"{dosis.group(1).replace(',', '.')} {dosis.group(2)}" if dosis else None,
             "frecuencia": frec.group(0) if frec else None,
             "negado": catalogado and _negado(plano, inicio),
             "evidencia": _ev(nombre if catalogado else "[Fármaco fuera de catálogo]", inicio, fin),
@@ -199,7 +199,8 @@ def _reacciones(plano: str) -> tuple[list[dict], list[dict]]:
         limpias.append(c)
     afirmadas, negadas, vistos = [], [], set()
     for ini, fin, termino, ingles in limpias:
-        base = {"termino": termino, "termino_sugerido": ingles, "evidencia": _ev(termino, ini, fin)}
+        etiqueta = L.ETIQUETAS_REACCIONES.get(termino, termino)
+        base = {"termino": termino, "termino_sugerido": ingles, "evidencia": _ev(etiqueta, ini, fin)}
         if _negado(plano, ini):
             negadas.append({**base, "aserto": "negada"})
         elif (termino, "a") not in vistos:
@@ -391,7 +392,7 @@ def criterios_minimos(campos: dict) -> dict:
          "detalle": ", ".join(f["nombre"] for f in campos["farmacos"]) or "No se menciona ningún medicamento",
          "seguimiento": "Preguntar qué medicamento tomaba (nombre, dosis y fecha de inicio)"},
         {"id": "evento", "criterio": "Al menos un evento adverso", "cumple": bool(campos["reacciones"]),
-         "detalle": ", ".join(r["termino"] for r in campos["reacciones"]) or "No se describe ningún evento",
+         "detalle": ", ".join(r["evidencia"]["texto"] for r in campos["reacciones"]) or "No se describe ningún evento",
          "seguimiento": "Preguntar qué síntoma o evento presentó y cuándo empezó"},
     ]
     return {"criterios": items, "valido": all(i["cumple"] for i in items),
@@ -503,7 +504,7 @@ def _puntos_a_confirmar(campos, tri, crit, grav, dup, pl) -> list[str]:
             pts.append(f"Medicamento «{f['nombre']}»: no está en el catálogo; validar el nombre.")
     for r in campos["reacciones"]:
         if r["aserto"] == "duda":
-            pts.append(f"El evento «{r['termino']}» se expresa con duda; confirmar con quien notifica.")
+            pts.append(f"El evento «{r['evidencia']['texto']}» se expresa con duda; confirmar con quien notifica.")
     fs = {f["tipo"]: f["fecha"] for f in campos["fechas"]}
     if "inicio_farmaco" not in fs:
         pts.append("No hay fecha de inicio del medicamento.")
@@ -658,12 +659,12 @@ def _paso_entidades(c, omitido):
     if not c["farmacos"]:
         items.append(_item("Fármaco", "ninguno identificado", "falta"))
     for r in c["reacciones"]:
-        items.append(_item("Reacción", f"{r['termino']} · término sugerido: {r['termino_sugerido']}" + (" · con duda" if r["aserto"] == "duda" else ""),
+        items.append(_item("Reacción", f"{r['evidencia']['texto']} · término sugerido: {r['termino_sugerido']}" + (" · con duda" if r["aserto"] == "duda" else ""),
                            "alerta" if r["aserto"] == "duda" else "ok", r["evidencia"]))
     if not c["reacciones"]:
         items.append(_item("Reacción", "ninguna identificada", "falta"))
     for r in c["reacciones_negadas"]:
-        items.append(_item("Reacción negada", f"{r['termino']} (el texto dice que no ocurrió)", "info", r["evidencia"]))
+        items.append(_item("Reacción negada", f"{r['evidencia']['texto']} (el texto dice que no ocurrió)", "info", r["evidencia"]))
     etiquetas = {"inicio_farmaco": "Fecha · inicio del medicamento", "inicio_reaccion": "Fecha · inicio de la reacción",
                  "hospitalizacion": "Fecha · hospitalización", "otra": "Fecha · otra"}
     for f in c["fechas"]:

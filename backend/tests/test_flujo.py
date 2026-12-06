@@ -245,6 +245,14 @@ def test_cada_campo_extraido_muestra_evidencia_normalizada(caso, analizar):
     assert f["nombre"] == "amoxicilina" and f["dosis"] == "500 mg" and f["frecuencia"] == "cada 8 horas"
 
 
+def test_la_etiqueta_visible_de_la_reaccion_lleva_acentos(analizar):
+    r = analizar("Tomó amoxicilina y presentó sarpullido.")
+    item = next(i for i in paso(r, "entidades")["items"] if i["etiqueta"] == "Reacción")
+    assert item["valor"].startswith("erupción cutánea")
+    assert item["evidencia"]["texto"] == "erupción cutánea"
+    assert r["campos"]["reacciones"][0]["termino"] == "erupcion cutanea"
+
+
 def test_fechas_relativas_se_cuentan_desde_la_recepcion(analizar):
     r = analizar("Soy la Dra. Ana Soto, tel 55 1234 5678. Mi paciente de 50 años tomó losartán de 50 mg y desde ayer tiene mareo.", recepcion=date(2026, 12, 5), hoy=date(2026, 12, 5))
     fechas = {f["tipo"]: f["fecha"] for f in r["campos"]["fechas"]}
@@ -273,10 +281,11 @@ def test_la_unica_dosis_y_frecuencia_solo_corresponden_al_losartan(analizar, tex
     assert farmacos == {"amoxicilina": (None, None), "losartan": ("50 mg", "cada 8 horas")}
 
 
-def test_la_dosis_respeta_el_fin_de_clausula_y_el_decimal(analizar):
-    r = analizar("Tomó losartán de 12,5 mg; por separado, menciona 500 mg cada 8 horas.")
+@pytest.mark.parametrize("cantidad", ["12,5", "12.5"])
+def test_la_dosis_respeta_el_fin_de_clausula_y_el_decimal(analizar, cantidad):
+    r = analizar(f"Tomó losartán de {cantidad} mg; por separado, menciona 500 mg cada 8 horas.")
     f = r["campos"]["farmacos"][0]
-    assert f["dosis"] == "12,5 mg"
+    assert f["dosis"] == "12.5 mg"
     assert f["frecuencia"] is None
 
 

@@ -130,6 +130,18 @@ def test_descarga_solo_de_rutas_del_catalogo(cliente):
         assert cliente.get("/api/entregables/archivo", params={"ruta": malo}).status_code == 404
 
 
+@pytest.mark.parametrize("extension, tipo", [
+    (".docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
+    (".md", "text/markdown; charset=utf-8"),
+    (".yaml", "text/plain; charset=utf-8"),
+])
+def test_descarga_publica_el_tipo_de_contenido_del_archivo(cliente, extension, tipo):
+    archivos = cliente.get("/api/entregables").json()["archivos"]
+    ruta = next(a["ruta"] for a in archivos if a["ruta"].endswith(extension))
+    r = cliente.get("/api/entregables/archivo", params={"ruta": ruta})
+    assert r.status_code == 200
+    assert r.headers["content-type"] == tipo
+
 def test_paquete_zip_con_manifiesto(cliente, tmp_path, monkeypatch):
     from app.celery_app import celery
     monkeypatch.setenv("PAQUETES_DIR", str(tmp_path))
