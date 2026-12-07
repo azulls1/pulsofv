@@ -121,3 +121,18 @@ Alternativas.
 - **Justificación**: el desarrollo y la verificación en esta máquina no tienen Postgres, Redis ni Docker; el
   portal completo, incluida la evaluación en lote y el ZIP, se comprueba igual.
 - **Alternativas**: contenedores locales (no hay Docker); mocks parciales (esconden fallos de integración).
+
+## R11. Calendario relativo de los casos de muestra
+
+La fecha base del conjunto sintético es el **6 de diciembre de 2026**. En cada consulta o análisis, el servidor
+suma a las recepciones y a las fechas de calendario del texto la diferencia entre hoy y esa fecha base.
+Las expresiones como «ayer» o «al día siguiente» conservan su redacción y se interpretan sobre las fechas
+reubicadas. Así se preservan la secuencia de los eventos y las coincidencias entre muestras.
+
+`GET /api/casos` entrega el texto y la recepción del día al portal. La API reconoce una muestra por su ID,
+canal, texto y, si se incluye, recepción. Puede recibir los datos originales o los publicados ese día y
+analiza la versión reubicada. Un reporte editado conserva las fechas que escribió la persona.
+
+C02 se recibe 11 días antes de hoy, por lo que con el plazo de demostración de 15 días siempre quedan
+cuatro días. La base de duplicados y el lote usan el mismo desplazamiento. Las pruebas cambian el día de
+referencia para cubrir un cruce de año, un año bisiesto y la exactitud del 100 % en el lote.
