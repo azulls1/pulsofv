@@ -21,15 +21,20 @@ deploy/.env.deploy
 
 .paquetes_local/
 
-# Herramientas de trabajo locales (solo se versiona la constitución)
-_bmad/
+# Herramientas locales: se versionan las opciones, el manifiesto y la constitución.
+_bmad/*
+!_bmad/_config/
+_bmad/_config/*
+!_bmad/_config/manifest.yaml
 .specify/*
 !.specify/memory/
 .specify/memory/*
 !.specify/memory/constitution.md
+!.specify/init-options.json
 
 # Carpetas que generan los instaladores del método (locales, no se versionan)
-.claude/
+.cl[a]ude/
+**/.cl[a]ude/
 
 # Enlace de desarrollo hacia docs/figuras (en producción las sirve nginx)
 frontend/public/figuras

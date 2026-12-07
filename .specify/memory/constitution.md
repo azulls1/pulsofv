@@ -1,10 +1,10 @@
 <!--
 Sync Impact Report
-- Versión: (plantilla) → 1.0.0 — ratificación inicial para el portal Pulso FV
+- Versión: 1.0.0 → 1.1.0. Verificación reproducible, accesibilidad y controles de operación
 - Principios añadidos: I–VIII (todos nuevos; VIII es propio del dominio: la IA no decide)
 - Secciones añadidas: «Dos capas: el documento y el portal», «Restricciones técnicas», «Flujo de trabajo», «Gobernanza»
 - Plantillas revisadas: plan-template.md ✅ (Constitution Check usa I–VIII) · spec-template.md ✅ · tasks-template.md ✅
-- Dominio definitivo: `pulsofv.iagentek.com.mx` (el registro DNS se da de alta aparte; no bloquea el desarrollo)
+- Dominio definitivo: `pulsofv.iagentek.com.mx` (en vivo desde el 6-dic-2026)
 -->
 
 # Constitución de Pulso FV
@@ -13,7 +13,7 @@ Portal web que presenta, de forma navegable y con un simulador del flujo, la Act
 *Inteligencia Artificial y Computación Cognitiva* (UNIR México, Maestría en Inteligencia Artificial; alumno
 Adonai Samael Hernández Mata; profesora Adriana Cervantes Castillo): **Pulso FV**, una propuesta de
 farmacovigilancia asistida por inteligencia artificial para un laboratorio farmacéutico mexicano hipotético.
-Documento de diseño de referencia: `docs/DISENO.md`.
+Instrucciones en [AGENTS.md](../../AGENTS.md), ficha en [PRODUCT.md](../../PRODUCT.md) y diseño en [docs/DISENO.md](../../docs/DISENO.md).
 
 ## Dos capas: el documento y el portal (regla de lectura)
 
@@ -67,7 +67,7 @@ documento como si fuera trabajo del portal.
 ### III. Seguridad por defecto y privacidad por diseño
 
 - Los datos viven en el esquema propio `pulsofv` de Supabase maestría, con **RLS habilitado y forzado** en
-  todas las tablas; `anon` y `authenticated` sin privilegios; una sola política por tabla, para el rol
+  todas las tablas; `PUBLIC`, `anon`, `authenticated` y `service_role` sin privilegios en ese esquema; una sola política por tabla, para el rol
   `pulsofv_app`. El contenido y el catálogo los escriben solo las migraciones del despliegue; la API los lee
   y solo escribe análisis, evaluaciones y paquetes.
 - **El texto pegado en el simulador no se guarda ni se registra.** Solo se inserta en `pulsofv.analisis` un
@@ -89,10 +89,10 @@ documento como si fuera trabajo del portal.
 ### IV. Accesibilidad y Forest DS
 
 - Identidad Forest DS (paleta y tipografías de `docs/DISENO.md`), modo claro.
-- WCAG 2.1 AA: contraste ≥ 4.5:1 en texto, foco visible, navegación por teclado, `lang="es-MX"`, enlace
+- WCAG 2.2 AA, contraste ≥ 4.5:1 en texto, foco visible de 3 px, navegación por teclado, `lang="es-MX"`, enlace
   «Saltar al contenido», tablas con encabezados; el estado de cada paso del simulador nunca se comunica solo
   con color (siempre hay texto o icono).
-- Cada vista tiene estados de carga, vacío y error con reintento (`componentes/estado.ts`). Usable desde 360 px.
+- Cada vista indica carga, vacío con acción, error con reintento y actualización con datos previos (`componentes/estado.ts`). Usable desde 360 px.
 - Toda animación (View Transitions, aparición al desplazar, conteo de KPI) se desactiva con
   `prefers-reduced-motion: reduce` y el contenido nunca depende de ella.
 
@@ -106,7 +106,7 @@ documento como si fuera trabajo del portal.
 - Migraciones SQL numeradas e idempotentes en `db/migraciones/`; `002_seguridad.sql` se reaplica al final
   de cada despliegue.
 - Dominio `pulsofv.iagentek.com.mx`; repositorio `github.com/azulls1/pulsofv`, rama `main`. El desarrollo y
-  las pruebas se hacen en local; el despliegue se hace aparte, cuando el registro DNS exista.
+  las pruebas se hacen en local; el despliegue se hace por separado.
 
 ### VI. Español en todo
 
@@ -127,8 +127,7 @@ documento como si fuera trabajo del portal.
   revisión de un especialista de farmacovigilancia**. El simulador siempre termina en el paso 5 con la
   decisión `pendiente` y las acciones *aceptar, corregir o rechazar*; no existe ruta que notifique, borre o
   clasifique de forma definitiva.
-- Cada sugerencia (paciente, fármaco, reacción, fecha, gravedad) muestra el fragmento de texto que la
-  justifica; los campos sin evidencia quedan vacíos y se listan como «puntos a confirmar».
+- Cada sugerencia (paciente, fármaco, reacción, fecha, gravedad) muestra evidencia verificada o enmascarada. Los campos sin evidencia quedan vacíos y se listan como «puntos a confirmar».
 - El texto recibido se trata como dato, nunca como orden: una instrucción escondida en un correo se detecta,
   se marca y no cambia el resultado (riesgo de inyección de instrucciones de la Tabla 3 del documento).
 - Un mensaje sin evento no se borra: pasa al muestreo humano periódico de descartes. Con duda, va a la
@@ -148,8 +147,8 @@ Docker Swarm + Traefik v3 en el VPS iaGentek, redes `iagenteknet` y `supabase_ma
 2. Método BMad de planeación ágil: `_bmad-output/planning-artifacts/` (brief, PRD, arquitectura, épicas)
    referencia a Spec Kit por id; no repite requisitos.
 3. Cada tarea cerrada se marca en `tasks.md` y su historia en `sprint-status.yaml`.
-4. Antes de confirmar cambios: `pytest` del backend en verde, `ng build` sin errores, `generar_semilla.py` y
-   `preparar_entregables.py` sin fallas y la página *Cumplimiento* con los 26 requisitos en verde.
+4. Antes de confirmar cambios se ejecuta `bash scripts/verificar.sh`, igual que en CI. Los cambios en la interfaz se
+   comprueban con `--e2e`. Si cambia el contenido, se regeneran la semilla y los entregables y se verifican los 26 requisitos.
 5. Commits pequeños por bloque (método, backend, frontend, base de datos y despliegue, documentación).
 
 ## Gobernanza
@@ -159,4 +158,4 @@ archivo, nueva versión semántica (MAJOR = principio eliminado o redefinido, MI
 nueva, PATCH = redacción) y revisión del *Constitution Check* de `plan.md`. Toda revisión de código verifica
 la regla de las dos capas y los principios I–VIII.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-06
+**Version**: 1.1.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-06

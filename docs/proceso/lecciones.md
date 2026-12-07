@@ -1,0 +1,23 @@
+# Lecciones de verificación
+
+## 6-dic-2026 · Foco de los campos de fecha
+
+- Revisión: base `2b5d511` y cambios de la base de operación.
+- Comando: `bash scripts/verificar.sh --e2e`.
+- Salida: `simulador: INPUT:date tiene outline none` en Chromium. El control de fecha nativo mueve el foco entre sus partes.
+- Corrección: la envoltura del campo dibuja el anillo de 3 px con `:focus-within`. El recorrido mide ese anillo y comprueba la salida por teclado.
+- Una corrida posterior mostró `simulador: IFRAME tiene outline none` mientras cargaba la figura diferida. El marco tiene un anillo interior y el recorrido espera el documento de la figura antes de recorrer sus controles.
+
+## 6-dic-2026 · Reflujo con resultados del simulador
+
+- Revisión: base `2b5d511` y cambios de estilos y estado del simulador.
+- Comando: `node scripts/e2e.mjs`, con el build de producción y Chromium disponibles.
+- Salida: `simulador a 360px: 59px de exceso` al comprobar C01 después de analizarlo.
+- Corrección: en pantallas angostas la fila coloca el valor y la evidencia debajo del rótulo. La prueba de reflujo analiza C01 en todos los anchos.
+
+## 6-dic-2026 · Manifiestos de herramientas
+
+- Revisión: base `2b5d511` y cambios de reproducibilidad.
+- Comando: `cd backend && .venv/bin/python -m pytest -q tests/test_base_nueva.py`.
+- Salida: la aserción de `version: 6.12.4` a nivel raíz falló. En este instalador la versión vive bajo `installation`.
+- Corrección: el contrato comprueba la ubicación real. La restauración lee la integración de Spec Kit desde el campo del manifiesto que la registra.
