@@ -49,7 +49,7 @@ def leeme(c) -> str:
 
 | Archivo | Qué es |
 |---|---|
-| `{NOMBRE_DOC}.docx` | El documento de la actividad (10 páginas como máximo, Calibri 12, interlineado 1,5) |
+| `{NOMBRE_DOC}.docx` | Documento de la actividad. Cuerpo Calibri 12 a 1.5, tablas de 10.5 pt y referencias a interlineado sencillo. |
 | `{NOMBRE_DOC}.pdf` | El mismo documento en PDF |
 
 ## Dónde está cada criterio de la rúbrica
@@ -90,7 +90,7 @@ def main() -> None:
         shutil.rmtree(DESTINO)
     DESTINO.mkdir()
     agregar(doc / f"{NOMBRE_DOC}.docx", f"documento/{NOMBRE_DOC}.docx", "Documento de la actividad (Word)", "Documento",
-            "Entrega", "Propuesta de caso de uso completa · 10 páginas · Calibri 12 · interlineado 1,5")
+            "Entrega", "Propuesta completa · 10 páginas · cuerpo Calibri 12 a 1.5 · 21 referencias")
     agregar(doc / f"{NOMBRE_DOC}.pdf", f"documento/{NOMBRE_DOC}.pdf", "Documento de la actividad (PDF)", "PDF",
             "Entrega", "El mismo documento en PDF, listo para leer y subir al campus")
     zip_ruta = DESTINO / "documento" / f"{NOMBRE_DOC}_Entrega.zip"
@@ -115,8 +115,8 @@ def main() -> None:
                        for x in M.CASOS]))
 
     # 3) Figuras
-    agregar(ACTIVIDAD / "fuente" / "arquitectura.png", "figuras/arquitectura.png", "Arquitectura de alto nivel (figura 1 del documento)",
-            "Figura", "C4", "Cuatro capas: canales, procesamiento con IA, decisión humana y gobierno")
+    agregar(RAIZ / "docs" / "figuras" / "arquitectura.png", "figuras/arquitectura.png", "Arquitectura de alto nivel (figura 1 del documento)",
+            "Figura", "C4", "Seis pasos con actores, rama de muestreo, revisión de duplicados y retorno")
     for f in sorted((RAIZ / "docs/figuras/diagramas").glob("*.png")):
         agregar(f, f"figuras/{f.name}", f.stem.replace("-", " ").capitalize(), "Figura", "Figuras", "Diagrama · PNG 2x")
     titulos = {"anatomia-flujo": "La línea de entrada de casos", "anatomia-gravedad": "El tablero de gravedad y plazo"}

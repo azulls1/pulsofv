@@ -52,35 +52,26 @@ ENUNCIADO = {
 # cuentan en días naturales desde que la empresa conoce el caso; el valor vigente lo confirma el responsable sanitario.
 PARAMETROS = {"plazo_grave_dias": 15, "dias_por_vencer": 3, "umbral_posible_evento": 0.70, "umbral_duda": 0.40, "umbral_duplicado": 0.75}
 
-# Cómo se organiza en el portal lo que dice el documento sobre cada norma (cada texto parafrasea el documento)
-REGULACION = [
-    {"norma": "NOM-220-SSA1-2016", "ambito": "Farmacovigilancia en México", "cita": "Secretaría de Salud, 2017",
-     "texto": ("Regula la instalación y operación de la farmacovigilancia y la notificación al Centro Nacional de Farmacovigilancia de la COFEPRIS. "
-               "Asigna al titular del registro y a su responsable sanitario la evaluación y notificación de los casos: la IA asiste y la persona decide.")},
-    {"norma": "ICH E2D(R1)", "ambito": "Qué es un caso válido", "cita": "International Council for Harmonisation, 2025",
-     "texto": ("Define el informe individual de seguridad (ICSR) válido: un paciente identificable, un notificador identificable, al menos un "
-               "medicamento sospechoso y al menos un evento adverso. Si falta alguno, el caso no es notificable todavía, pero exige seguimiento.")},
-    {"norma": "LFPDPPP (2025)", "ambito": "Datos personales de salud", "cita": "Cámara de Diputados del H. Congreso de la Unión, 2025",
-     "texto": ("Los datos de salud son datos personales sensibles: exigen consentimiento expreso, aviso de privacidad y medidas de seguridad reforzadas; "
-               "el tratamiento con fines de farmacovigilancia tiene además base en una obligación sanitaria. La propuesta aplica minimización desde el diseño.")},
-    {"norma": "GAMP 5", "ambito": "Validación del sistema computarizado", "cita": "ISPE, 2022",
-     "texto": ("La solución forma parte de un proceso regulado: se valida como sistema computarizado con enfoque de riesgo y se garantiza la integridad "
-               "de los datos con registros de auditoría inalterables.")},
-    {"norma": "NIST AI RMF", "ambito": "Gestión de riesgos de la IA", "cita": "Tabassi, 2023",
-     "texto": "Guía de gestión de riesgos de la inteligencia artificial que orienta el diseño del control de cada riesgo."},
-    {"norma": "Ética de la IA para la salud (OMS)", "ambito": "Principios éticos", "cita": "Organización Mundial de la Salud, 2021",
-     "texto": "Pautas éticas y de gobernanza de la IA en salud que sirven como guía de la propuesta."},
-    {"norma": "CIOMS XIV", "ambito": "IA en farmacovigilancia", "cita": "Council for International Organizations of Medical Sciences, 2025",
-     "texto": "Principios de riesgo, explicabilidad y gobierno del informe sobre inteligencia artificial en farmacovigilancia."},
-    {"norma": "Reglamento (UE) 2024/1689", "ambito": "Si se opera en Europa", "cita": "Parlamento Europeo y Consejo de la Unión Europea, 2024",
-     "texto": "Si el laboratorio opera en Europa, añade obligaciones de transparencia y supervisión humana."},
-]
+
+def secciones_regulacion(parrafos: list[str]) -> list[dict]:
+    """Agrupa el texto del documento por su ámbito y conserva cada frase de la fuente."""
+    mexico, referencias = parrafos
+    marcos, separador, europa = referencias.partition(" El Reglamento (UE)")
+    if not separador:
+        raise ValueError("Falta el apartado de aplicación del reglamento europeo")
+    return [
+        {"norma": "Obligaciones en México", "texto": mexico},
+        {"norma": "Marcos voluntarios o de referencia", "texto": marcos},
+        {"norma": "Aplicación condicionada en la Unión Europea", "texto": separador.lstrip() + europa},
+    ]
 
 
 def sincronizar() -> None:
     if ORIGEN.is_dir():
         FUENTE.mkdir(exist_ok=True)
-        shutil.copy2(ORIGEN / "contenido.py", FUENTE / "contenido.py")
+        texto = (ORIGEN / "contenido.py").read_text(encoding="utf-8")
+        (FUENTE / "contenido.py").write_text(texto.rstrip("\n") + "\n", encoding="utf-8")
+        shutil.copy2(ORIGEN / "arquitectura.png", RAIZ / "docs" / "figuras" / "arquitectura.png")
 
 
 def construir() -> dict:
@@ -95,12 +86,13 @@ def construir() -> dict:
         "valor": C.VALOR,
         "lienzo": [{"elemento": e, "texto": t} for e, t in C.LIENZO],
         "herramientas_intro": C.HERRAMIENTAS_INTRO,
-        "herramientas": [{"nombre": n, "categoria": c, "descripcion": d} for n, c, d in C.HERRAMIENTAS],
+        "herramientas": [{"nombre": n, "tecnica": t, "categoria": t, "descripcion": d} for n, t, d in C.HERRAMIENTAS],
         "arquitectura_intro": C.ARQUITECTURA_INTRO,
-        "flujo": C.FLUJO,
+        "flujo": [texto for _, texto in C.FLUJO],
+        "actores_flujo": [actor for actor, _ in C.FLUJO],
         "etica_intro": C.ETICA_INTRO,
         "riesgos": [{"riesgo": r, "control": c} for r, c in C.RIESGOS],
-        "regulacion": REGULACION,
+        "regulacion": secciones_regulacion(C.ETICA_INTRO),
         "plan_intro": C.PLAN_INTRO,
         "plan": [{"etapa": e, "texto": t} for e, t in C.PLAN],
         "indicadores": [{"nombre": n, "descripcion": d} for n, d in C.INDICADORES],
