@@ -25,7 +25,7 @@ import { Resumen } from '../core/modelos';
                 <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-bien-claro"></span> Actividad 1 individual · {{ d.portada.alumno }}</span>
               <h1 class="mt-4 font-display text-3xl font-semibold leading-tight text-sobre-acento sm:text-4xl">{{ d.portada.titulo }}</h1>
               <p class="mt-4 max-w-2xl text-lectura leading-relaxed text-sobre-acento/75">{{ d.portada.subtitulo }}.
-                <span class="text-sobre-acento">La IA no decide: estructura y prioriza; cada sugerencia muestra el texto que la justifica y siempre revisa un especialista.</span></p>
+                <span class="text-sobre-acento">La IA propone, estructura y prioriza. Cada sugerencia muestra el texto que la justifica y un especialista la revisa.</span></p>
               <div class="mt-6 flex flex-wrap gap-3">
                 <a routerLink="/simulador" class="inline-flex items-center gap-2 rounded-lg bg-panel px-5 py-2.5 text-sm font-semibold text-forest shadow-lg transition hover:-translate-y-0.5">
                   <app-icono nombre="simulacion" clase="h-4 w-4" /> Probar el flujo</a>
@@ -85,7 +85,7 @@ import { Resumen } from '../core/modelos';
 export class ResumenPagina {
   protected readonly r = sinLanzar(httpResource<Resumen>(() => '/api/resumen'));
   protected readonly ideas = [
-    { t: 'La IA no decide', x: 'Estructura y prioriza; el especialista conserva la responsabilidad regulatoria.' },
+    { t: 'La IA propone', x: 'Estructura y prioriza. El especialista conserva la responsabilidad regulatoria.' },
     { t: 'Todo es trazable', x: 'Cada sugerencia muestra su evidencia y cada decisión queda registrada.' },
     { t: 'El valor se demuestra', x: 'Piloto en paralelo y línea base antes de prometer cifras.' },
   ];

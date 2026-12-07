@@ -40,6 +40,7 @@ const GRUPOS: Record<string, string> = {
                 <app-icono [nombre]="x.cumplido ? 'checkCirculo' : 'alerta'" clase="mt-0.5 h-5 w-5 shrink-0 {{ x.cumplido ? 'text-bien' : 'text-mal' }}" />
                 <span class="min-w-0 flex-1">
                   <span class="flex flex-wrap items-baseline gap-2"><span class="font-mono text-etiqueta text-tenue">{{ x.id }}</span><span class="font-medium text-forest">{{ x.texto }}</span></span>
+                  @if (x.cumplido && x.aviso) { <span class="block text-xs font-medium text-aviso">Aviso informativo</span> }
                   <span class="block text-xs text-tenue">{{ x.evidencia }}</span>
                 </span>
                 <a [routerLink]="x.ruta" class="font-mono text-etiqueta text-forest underline underline-offset-2">ver en el portal</a>

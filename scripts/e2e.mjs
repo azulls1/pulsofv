@@ -179,6 +179,50 @@ try {
     assert.deepEqual(errores, []);
   });
 
+  await paso('Tabla 2, actores y bloques regulatorios coinciden con la fuente académica', async () => {
+    const contenido = await (await pagina.request.get(`${base}/api/contenido`)).json();
+    await visitar('herramientas');
+    const tabla = pagina.getByRole('table', { name: /^Tabla 2/ });
+    await tabla.waitFor();
+    assert.deepEqual(await tabla.getByRole('columnheader').allTextContents(), [
+      'Servicio o producto', 'Técnica de IA o función', 'Uso en la propuesta y por qué se elige',
+    ]);
+    const filas = await tabla.locator('tbody tr').all();
+    assert.equal(filas.length, 8);
+    for (const [i, fila] of filas.entries()) {
+      const campos = await fila.getByRole('cell').allTextContents();
+      assert(campos[0].includes(contenido.herramientas[i].nombre));
+      assert.deepEqual(campos.slice(1), [contenido.herramientas[i].tecnica, contenido.herramientas[i].descripcion]);
+    }
+
+    await visitar('arquitectura');
+    const actores = pagina.getByRole('list', { name: 'Los seis pasos del documento' }).locator('strong');
+    await actores.last().waitFor();
+    assert.deepEqual(await actores.allTextContents(), ['[Sistema]', '[IA]', '[IA]', '[IA]', '[Persona]', '[Persona]']);
+    const figura = pagina.getByRole('img', { name: /muestreo humano, comprobación de duplicados/ });
+    await figura.scrollIntoViewIfNeeded();
+    await pagina.waitForFunction(() => document.querySelector('img[src="/figuras/arquitectura.png"]')?.naturalWidth > 0);
+
+    await visitar('regulacion');
+    const titulos = pagina.locator('app-regulacion article h3');
+    await titulos.last().waitFor();
+    assert.deepEqual(await titulos.allTextContents(), [
+      'Obligaciones en México', 'Marcos voluntarios o de referencia', 'Aplicación condicionada en la Unión Europea',
+    ]);
+    assert.deepEqual(await pagina.locator('app-regulacion article p').allTextContents(), contenido.regulacion.map((n) => n.texto));
+  });
+
+  await paso('Bibliografía completa con 21 títulos en cursiva y 19 enlaces', async () => {
+    const contenido = await (await pagina.request.get(`${base}/api/contenido`)).json();
+    await visitar('referencias');
+    const lista = pagina.getByRole('list', { name: 'Lista de referencias' });
+    await lista.waitFor();
+    assert.equal(await lista.getByRole('listitem').count(), 21);
+    assert.deepEqual(await lista.locator('em').allTextContents(), contenido.referencias.map((r) => r.split('*')[1]));
+    assert.equal(await lista.getByRole('link').count(), 19);
+    assert.deepEqual(await lista.getByRole('listitem').allTextContents(), contenido.referencias.map((r) => r.replaceAll('*', '')));
+  });
+
   await paso('404 con dirección completa y enlace a Resumen', async () => {
     await visitar('no/existe?x=1#prueba');
     assert.equal(await pagina.locator('[data-prueba="url-pedida"]').textContent(), '/no/existe?x=1#prueba');
@@ -366,6 +410,9 @@ try {
     } finally { await pagina.unroute('**/api/cumplimiento'); }
     await pagina.getByRole('button', { name: 'Reintentar', exact: true }).click();
     await pagina.locator('app-kpi [aria-label="26/26"]').waitFor();
+    const formato = pagina.getByRole('listitem').filter({ hasText: 'C5.2' });
+    await formato.getByText('Aviso informativo').waitFor();
+    assert.match(await formato.textContent(), /Calibri 12 pt con interlineado 1\.5.*10\.5 pt.*interlineado sencillo/);
   });
 
   await paso('una escritura fallida conserva el análisis anterior y se envía una sola vez', async () => {

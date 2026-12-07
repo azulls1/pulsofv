@@ -9,7 +9,7 @@ import { ContenidoServicio } from '../core/contenido';
 
 const CAPAS = [
   { n: 'Canales', t: 'Centro de contacto, correo, formulario web y aplicación de la fuerza de ventas', icono: 'mensaje' },
-  { n: 'Procesamiento con IA', t: 'Transcripción, datos personales, triage, extracción y borrador', icono: 'chip' },
+  { n: 'Procesamiento con IA', t: 'Transcripción, datos personales, triaje, extracción y borrador', icono: 'chip' },
   { n: 'Decisión humana', t: 'El especialista acepta, corrige o rechaza en la base de seguridad', icono: 'persona' },
   { n: 'Gobierno', t: 'Monitoreo de modelos, plazos, precisión y deriva', icono: 'escudo' },
 ] as const;
@@ -28,14 +28,26 @@ const CAPAS = [
           <p class="text-lectura leading-relaxed text-evergreen">{{ c.arquitectura_intro }}</p>
         </section>
 
-        <h2 class="seccion mt-8">Figura 1 · Arquitectura en cuatro capas</h2>
+        <h2 class="seccion mt-8">El flujo en seis pasos</h2>
+        <ol class="grid gap-3" aria-label="Los seis pasos del documento" appRevelar>
+          @for (p of c.flujo; track $index; let i = $index) {
+            <li class="panel flex gap-4">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest font-display text-sm font-semibold text-sobre-acento">{{ i + 1 }}</span>
+              <p class="text-lectura leading-relaxed text-evergreen">
+                @if (c.actores_flujo?.[i]; as actor) { <strong>{{ actor }}</strong>&ngsp; }{{ p }}
+              </p>
+            </li>
+          }
+        </ol>
+
+        <h2 class="seccion mt-8">Figura 1 · Arquitectura conceptual de Pulso FV</h2>
         <figure class="panel group !p-2" appRevelar>
           <button type="button" class="block w-full cursor-zoom-in overflow-hidden rounded-lg bg-panel" (click)="ampliada.set(true)" aria-label="Ampliar la Figura 1">
-            <img src="/figuras/arquitectura.png" alt="Figura 1. Arquitectura de Pulso FV en cuatro capas: canales, procesamiento con IA, decisión humana y gobierno"
+            <img src="/figuras/arquitectura.png" alt="Flujo de Pulso FV con pasos a cargo del sistema, la IA y una persona. Incluye muestreo humano, comprobación de duplicados y retorno de las métricas al proceso."
                  class="w-full transition duration-700 group-hover:scale-[1.01]" loading="lazy" />
           </button>
           <figcaption class="flex flex-wrap items-center justify-between gap-2 px-2 pb-1 pt-3 text-xs text-tenue">
-            <span>Figura 1. Arquitectura de alto nivel de Pulso FV (la misma del documento entregado).</span>
+            <span>Arquitectura conceptual de Pulso FV: quién actúa en cada paso.</span>
             <a href="/figuras/arquitectura.png" target="_blank" rel="noopener" class="text-forest underline underline-offset-2">Abrir la imagen</a>
           </figcaption>
         </figure>
@@ -67,16 +79,6 @@ const CAPAS = [
         <p class="mb-3 max-w-3xl text-sm text-tenue">Los nueve pasos del flujo como estaciones de una banda: avanza de una en una y mira dónde propone la IA y dónde decide una persona.</p>
         <app-figura carpeta="anatomia-flujo" titulo="La línea de entrada de casos de Pulso FV: nueve estaciones, una por paso del flujo" alto="62rem"
                     pie="Figura interactiva · usa las flechas del teclado para avanzar de estación" />
-
-        <h2 class="seccion mt-8">El flujo en seis pasos</h2>
-        <ol class="grid gap-3" appRevelar>
-          @for (p of c.flujo; track $index; let i = $index) {
-            <li class="panel flex gap-4">
-              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest font-display text-sm font-semibold text-sobre-acento">{{ i + 1 }}</span>
-              <p class="text-lectura leading-relaxed text-evergreen">{{ p }}</p>
-            </li>
-          }
-        </ol>
 
         <section class="panel mt-6 flex flex-wrap items-center justify-between gap-4 bg-acento-suave" appRevelar>
           <p class="max-w-2xl text-sm text-evergreen">El simulador recorre estos seis pasos con un reporte sintético y muestra, en cada uno, lo que haría la herramienta

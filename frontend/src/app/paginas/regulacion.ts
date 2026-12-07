@@ -11,27 +11,18 @@ import { ContenidoServicio } from '../core/contenido';
   imports: [Encabezado, Estado, Icono, Revelar, RouterLink],
   template: `
     <app-encabezado titulo="Regulación aplicable, ética y riesgos" icono="balanza" etiqueta="C2 · Plausibilidad de la IA · 20 %">
-      <span entrada>La NOM-220, la LFPDPPP y las demás normas y guías que cita el documento, la ética de usar IA con datos de salud y los
-        seis riesgos con su control. La IA asiste y la persona decide.</span>
+      <span entrada>El documento distingue las obligaciones en México, los marcos voluntarios y cuándo aplicaría el Reglamento de IA de la Unión Europea.
+        La Tabla 3 reúne los seis riesgos y sus controles.</span>
     </app-encabezado>
 
     <app-estado [cargando]="r.isLoading()" [conDatos]="r.hasValue()" [error]="r.error()" [vacio]="!r.hasValue()" (reintentar)="r.reload()">
       @if (r.value(); as c) {
         <h2 class="seccion">Consideraciones regulatorias y éticas</h2>
-        <section class="panel grid gap-4" appRevelar>
-          @for (p of c.etica_intro; track $index) { <p class="text-lectura leading-relaxed text-evergreen">{{ p }}</p> }
-        </section>
-
-        <h2 class="seccion mt-8">Normas y guías que cita el documento</h2>
-        <section class="stagger-children grid gap-4 md:grid-cols-2">
+        <section class="stagger-children grid gap-4">
           @for (n of c.regulacion; track n.norma) {
-            <article class="panel group flex flex-col gap-2 transition hover:-translate-y-0.5">
-              <header class="flex items-start justify-between gap-3">
-                <h3 class="font-display text-lectura font-semibold leading-tight text-forest">{{ n.norma }}</h3>
-                <span class="etiqueta shrink-0 bg-acento-suave text-pine">{{ n.ambito }}</span>
-              </header>
-              <p class="text-sm leading-relaxed text-evergreen">{{ n.texto }}</p>
-              <p class="mt-auto font-mono text-micro text-tenue">Referencia: {{ n.cita }}</p>
+            <article class="panel grid gap-2">
+              <h3 class="font-display text-lectura font-semibold leading-tight text-forest">{{ n.norma }}</h3>
+              <p class="text-lectura leading-relaxed text-evergreen">{{ n.texto }}</p>
             </article>
           }
         </section>

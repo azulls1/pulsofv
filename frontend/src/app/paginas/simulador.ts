@@ -171,7 +171,9 @@ const NOMBRE_CAMPO: Record<string, string> = {
                 @if (p.texto_documento) {
                   <details class="mt-3 text-xs text-tenue">
                     <summary class="min-h-6 cursor-pointer font-mono text-micro uppercase tracking-wider text-tenue">Lo que dice el documento (paso {{ p.fase }})</summary>
-                    <p class="mt-1 border-l-2 border-fog pl-3 leading-relaxed">{{ p.texto_documento }}</p>
+                    <p class="mt-1 border-l-2 border-fog pl-3 leading-relaxed">
+                      @if (p.actor_documento) { <strong>{{ p.actor_documento }}</strong>&ngsp; }{{ p.texto_documento }}
+                    </p>
                   </details>
                 }
               </article>

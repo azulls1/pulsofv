@@ -5,9 +5,9 @@ export interface Portada {
   alumno: string; profesora: string; fecha: string; aviso: string;
 }
 export interface ElementoLienzo { elemento: string; texto: string }
-export interface Herramienta { nombre: string; categoria: string; descripcion: string }
+export interface Herramienta { nombre: string; categoria: string; tecnica?: string; descripcion: string }
 export interface Riesgo { riesgo: string; control: string }
-export interface Norma { norma: string; ambito: string; cita: string; texto: string }
+export interface Norma { norma: string; texto: string }
 export interface Etapa { etapa: string; texto: string }
 export interface Indicador { nombre: string; descripcion: string }
 export interface CriterioRubrica { criterio: string; descripcion: string; puntos: number; peso: number }
@@ -23,6 +23,7 @@ export interface Contenido {
   herramientas: Herramienta[];
   arquitectura_intro: string;
   flujo: string[];
+  actores_flujo?: string[];
   etica_intro: string[];
   riesgos: Riesgo[];
   regulacion: Norma[];
@@ -59,7 +60,7 @@ export interface Evidencia { texto: string; inicio: number; fin: number }
 export interface ItemPaso { etiqueta: string; valor: string; estado: EstadoItem; evidencia: Evidencia | null }
 export interface Paso {
   id: string; fase: number; numero: string; titulo: string; herramienta: string; estado: 'ok' | 'alerta' | 'omitido' | 'info';
-  resumen: string; items: ItemPaso[]; notas: string[]; texto_documento: string | null;
+  resumen: string; items: ItemPaso[]; notas: string[]; texto_documento: string | null; actor_documento?: string | null;
 }
 export interface ResumenAnalisis {
   veredicto_triage: 'posible_evento' | 'duda' | 'sin_evento'; puntaje_triage: number; hay_evento: boolean; caso_valido: boolean;
