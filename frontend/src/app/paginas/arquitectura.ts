@@ -43,7 +43,7 @@ const CAPAS = [
         <h2 class="seccion mt-8">Figura 1 · Arquitectura conceptual de Pulso FV</h2>
         <figure class="panel group !p-2" appRevelar>
           <button type="button" class="block w-full cursor-zoom-in overflow-hidden rounded-lg bg-panel" (click)="ampliada.set(true)" aria-label="Ampliar la Figura 1">
-            <img src="/figuras/arquitectura.png" alt="Flujo de Pulso FV con pasos a cargo del sistema, la IA y una persona. Incluye muestreo humano, comprobación de duplicados y retorno de las métricas al proceso."
+            <img src="/figuras/arquitectura.png" alt="Flujo de Pulso FV con pasos a cargo del sistema, la IA y una persona. Incluye muestreo humano, comprobación de duplicados y retorno del reentrenamiento al paso 3 de triaje."
                  class="w-full transition duration-700 group-hover:scale-[1.01]" loading="lazy" />
           </button>
           <figcaption class="flex flex-wrap items-center justify-between gap-2 px-2 pb-1 pt-3 text-xs text-tenue">

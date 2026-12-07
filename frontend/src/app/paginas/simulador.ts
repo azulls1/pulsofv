@@ -72,7 +72,7 @@ const NOMBRE_CAMPO: Record<string, string> = {
               @for (c of canales(); track c[0]) { <option [value]="c[0]">{{ c[1] }}</option> }
             </select>
           </label>
-          <label class="grid gap-1 text-sm text-evergreen">Fecha de recepción (corre el plazo)
+          <label class="grid gap-1 text-sm text-evergreen">Fecha de recepción
             <span class="campo-fecha">
               <input type="date" class="campo" [max]="hoy" [value]="fecha()" (change)="fecha.set($any($event.target).value); casoId.set(null)" />
             </span>
@@ -103,7 +103,7 @@ const NOMBRE_CAMPO: Record<string, string> = {
         <p class="text-xs leading-relaxed text-tenue">Pulsa <strong class="text-forest">Ver evidencia</strong> junto a un dato para revisar el valor verificado o enmascarado.</p>
         @if (c.value(); as k) {
           <p class="rounded-lg bg-acento-suave p-3 font-mono text-etiqueta leading-relaxed text-pine">Plazo de demostración: {{ k.parametros['plazo_grave_dias'] }} días naturales
-            para casos graves, contados desde la recepción. Es un parámetro: el documento solo dice «días naturales desde que la empresa conoce el caso».</p>
+            desde la recepción para casos graves. El documento registra aparte el día cero regulatorio, cuando el responsable de notificar conoce el caso.</p>
         }
       </aside>
     </section>
