@@ -133,7 +133,6 @@ No se almacena. Estructura de la respuesta (`flujo.analizar` + `main._con_docume
 | `version_reglas` | `"1.0"` |
 | `aviso` | simulación determinista y local; solo casos sintéticos |
 | `entrada` | `canal`, `canal_nombre`, `fecha_recepcion`, `caracteres`, `palabras` |
-| `texto_seudonimizado` | el texto con marcadores (`[CORREO]`, `[TELÉFONO]`, `[DIRECCIÓN]`, `[PACIENTE M.G.]`, `[NOTIFICADOR]`…) |
 | `campos` | `paciente` (`iniciales`, `edad`, `sexo`), `notificador` (`rol`, `rol_etiqueta`, `contacto`), `farmacos[]`, `reacciones[]`, `fechas[]`, `desenlace` |
 | `resumen` | `veredicto_triage`, `puntaje_triage`, `hay_evento`, `caso_valido`, `criterios_faltantes[]`, `grave`, `nivel_gravedad`, `posible_duplicado`, `plazo_estado`, `fecha_limite`, `prioridad`, `ruta`, `requiere_revision_humana` (siempre `true`), `decision` (siempre `"pendiente"`), `puntos_a_confirmar[]` |
 | `pasos[]` | diez pasos (ver abajo) |
@@ -156,10 +155,10 @@ No se almacena. Estructura de la respuesta (`flujo.analizar` + `main._con_docume
 | `mejora` | 6 | Azure Machine Learning y Power BI |
 
 **Fila de resultado** (`items[]`): `etiqueta`, `valor`, `estado` (`ok` | `falta` | `alerta` | `info`) y
-`evidencia` (`{texto, inicio, fin}` sobre `texto_seudonimizado`, o `null`).
+`evidencia` (`{texto, inicio, fin}` o `null`).
 
-**Evidencia**: `{texto, inicio, fin}`; los índices son sobre `texto_seudonimizado` y, por R6, coinciden con el
-fragmento resaltado.
+**Evidencia**. `texto` contiene un valor verificado o enmascarado. `inicio` y `fin` ubican la coincidencia
+en el texto de trabajo interno.
 
 **Plazo** (paso 4.5, en `resumen`): `aplica`, `estado` (`en_plazo` | `por_vencer` | `vencido` |
 `sin_plazo_individual`), `dias_plazo` (15, parámetro de demostración), `fecha_recepcion`, `fecha_limite`,

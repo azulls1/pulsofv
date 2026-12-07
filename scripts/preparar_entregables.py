@@ -117,6 +117,11 @@ def main() -> None:
     # 3) Figuras
     agregar(ACTIVIDAD / "fuente" / "arquitectura.png", "figuras/arquitectura.png", "Arquitectura de alto nivel (figura 1 del documento)",
             "Figura", "C4", "Cuatro capas: canales, procesamiento con IA, decisión humana y gobierno")
+    for f in sorted((RAIZ / "docs/figuras/diagramas").glob("*.png")):
+        agregar(f, f"figuras/{f.name}", f.stem.replace("-", " ").capitalize(), "Figura", "Figuras", "Diagrama · PNG 2x")
+    titulos = {"anatomia-flujo": "La línea de entrada de casos", "anatomia-gravedad": "El tablero de gravedad y plazo"}
+    for f in sorted((RAIZ / "docs/figuras").glob("anatomia*/*.png")):
+        agregar(f, f"figuras/{f.name}", titulos.get(f.stem, f.stem), "Figura", "Figuras", "Figura isométrica interactiva · PNG 2x")
 
     # 4) Metodología: Spec Kit y BMad
     for f in sorted((RAIZ / "specs").rglob("*.md")):

@@ -109,9 +109,12 @@ Cuerpo (`PeticionFlujo`):
 | `texto` | string | obligatorio, 10 a 4000 caracteres |
 | `canal` | string | `llamada` · `correo` (por defecto) · `formulario` · `visita` |
 | `fecha_recepcion` | fecha ISO | opcional; por defecto hoy; **futura → 422** «La fecha de recepción no puede ser futura» |
-| `caso_id` | string | opcional, `^C\d{2}$`; solo si el texto es el de un caso de muestra sin editar: la base de duplicados incluye únicamente los casos recibidos antes |
+| `caso_id` | string | opcional, `^C\d{2}$`; la muestra se identifica cuando coinciden texto, canal y fecha de recepción |
 
-Respuesta 200: el modelo de salida de `data-model.md` (`huella`, `entrada`, `texto_seudonimizado`, `campos`,
+Los duplicados se comparan contra casos recibidos hasta la fecha de recepción. Para una muestra identificada,
+la comparación usa las muestras anteriores en orden.
+
+Respuesta 200: el modelo de salida de `data-model.md` (`huella`, `entrada`, `campos`,
 `resumen`, `pasos[10]`). Ejemplo abreviado:
 
 ```json
@@ -119,13 +122,12 @@ Respuesta 200: el modelo de salida de `data-model.md` (`huella`, `entrada`, `tex
   "huella": "3f9a1c0b7e42",
   "version_reglas": "1.0",
   "entrada": { "canal": "llamada", "canal_nombre": "Centro de contacto (llamada)", "fecha_recepcion": "2026-11-24", "caracteres": 395, "palabras": 66 },
-  "texto_seudonimizado": "Buenas tardes, … me llamo [PACIENTE M.G.]. Mi teléfono es [TELÉFONO]. …",
   "campos": { "paciente": { "iniciales": "M.G.", "edad": 34, "sexo": "F" },
               "notificador": { "rol": "paciente", "rol_etiqueta": "Paciente (autonotificación)", "contacto": true },
               "farmacos": [ { "nombre": "amoxicilina", "catalogado": true, "dosis": "500 mg", "frecuencia": "cada 8 horas",
                               "evidencia": { "texto": "amoxicilina", "inicio": 96, "fin": 107 } } ],
-              "reacciones": [ { "termino": "erupcion cutanea", "termino_sugerido": "Rash", "aserto": "afirmada", "evidencia": { "texto": "sarpullido", "inicio": 50, "fin": 60 } } ],
-              "fechas": [ { "fecha": "2026-11-20", "tipo": "inicio_farmaco", "origen": "explicita", "evidencia": { "texto": "20 de noviembre de 2026", "inicio": 150, "fin": 173 } } ],
+              "reacciones": [ { "termino": "erupcion cutanea", "termino_sugerido": "Rash", "aserto": "afirmada", "evidencia": { "texto": "erupción cutánea", "inicio": 50, "fin": 60 } } ],
+              "fechas": [ { "fecha": "2026-11-20", "tipo": "inicio_farmaco", "origen": "explicita", "evidencia": { "texto": "2026-11-20", "inicio": 150, "fin": 173 } } ],
               "desenlace": "desconocido" },
   "resumen": { "veredicto_triage": "posible_evento", "puntaje_triage": 0.9, "hay_evento": true, "caso_valido": true,
                "criterios_faltantes": [], "grave": false, "nivel_gravedad": "no_grave", "posible_duplicado": false,
@@ -141,8 +143,8 @@ Respuesta 200: el modelo de salida de `data-model.md` (`huella`, `entrada`, `tex
 `resumen.nivel_gravedad`: `no_grave` | `grave` | `mortal_o_amenaza_vital` | `no_aplica`. `resumen.plazo_estado`:
 `en_plazo` | `por_vencer` | `vencido` | `sin_plazo_individual` | `no_aplica`. `resumen.prioridad`: `urgente` |
 `alta` | `media` | `normal`. `resumen.ruta`: `bandeja` | `muestreo_descartes`. Cuando el triage dice
-`sin_evento`, los pasos 4.1–4.5 llevan `estado: "omitido"` y `items` vacío. Los valores originales de los
-datos personales **nunca** aparecen en la respuesta. El plazo (`dias_plazo`, 15) es un parámetro de
+`sin_evento`, los pasos 4.1–4.5 llevan `estado: "omitido"` y `items` vacío. La evidencia pública se limita
+a valores verificados o enmascarados. El plazo (`dias_plazo`, 15) es un parámetro de
 demostración. Si no se puede registrar el agregado anónimo, la respuesta se entrega igual.
 
 ## POST `/evaluacion`
