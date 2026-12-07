@@ -13,9 +13,10 @@ def _ok(a, b) -> bool:
     return sorted(a) == sorted(b) if isinstance(a, list) else a == b
 
 
-def evaluar(casos: list[dict], parametros: dict | None = None) -> dict:
+def evaluar(casos: list[dict], parametros: dict | None = None, *, hoy: date | None = None) -> dict:
     t0 = time.perf_counter()
-    hoy = max(date.fromisoformat(c["fecha_recepcion"]) for c in casos)
+    hoy = hoy or date.today()
+    casos = flujo.muestras_a_fecha(casos, hoy)
     filas = []
     for c in sorted(casos, key=lambda x: x["orden"]):
         e = c["esperado"]

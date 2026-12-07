@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import re
 import unicodedata
+from collections.abc import Iterator
 from datetime import date, timedelta
 
 from . import lexico as L
@@ -238,9 +239,8 @@ def _paciente(seudo: str, plano: str, pii: dict) -> dict:
             "sexo": sexo, "sexo_evidencia": sexo_ev}
 
 
-def _fechas(plano: str, recepcion: date, marcas: list[tuple[int, int, str]]) -> list[dict]:
-    """Fechas explícitas y relativas, cada una con su tipo (inicio del fármaco, inicio de la reacción u otra)."""
-    hallazgos: list[tuple[int, int, date, str]] = []
+def _fechas_calendario(plano: str, recepcion: date) -> Iterator[tuple[re.Match[str], date]]:
+    """Coincidencias válidas de fecha escrita, numérica o ISO."""
     meses = "|".join(L.MESES)
     for m in re.finditer(rf"\b(\d{{1,2}})\s+de\s+({meses})(?:\s+de(?:l)?\s+(\d{{4}}))?", plano):
         dia, mes = int(m.group(1)), L.MESES[m.group(2)]
@@ -256,19 +256,24 @@ def _fechas(plano: str, recepcion: date, marcas: list[tuple[int, int, str]]) -> 
             except ValueError:
                 continue
             if anio_explicito or d <= recepcion:
-                hallazgos.append((m.start(), m.end(), d, "explicita"))
+                yield m, d
                 break
     for m in re.finditer(r"\b(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})\b", plano):
         a = int(m.group(3)) + (2000 if int(m.group(3)) < 100 else 0)
         try:
-            hallazgos.append((m.start(), m.end(), date(a, int(m.group(2)), int(m.group(1))), "explicita"))
+            yield m, date(a, int(m.group(2)), int(m.group(1)))
         except ValueError:
             pass
     for m in re.finditer(r"\b(\d{4})-(\d{2})-(\d{2})\b", plano):
         try:
-            hallazgos.append((m.start(), m.end(), date(int(m.group(1)), int(m.group(2)), int(m.group(3))), "explicita"))
+            yield m, date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
         except ValueError:
             pass
+
+
+def _fechas(plano: str, recepcion: date, marcas: list[tuple[int, int, str]]) -> list[dict]:
+    """Fechas explícitas y relativas, cada una con su tipo (inicio del fármaco, inicio de la reacción u otra)."""
+    hallazgos = [(m.start(), m.end(), d, "explicita") for m, d in _fechas_calendario(plano, recepcion)]
     numeros = {"un": 1, "una": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7}
     for m in re.finditer(r"\bhace (\d{1,2}|un|una|dos|tres|cuatro|cinco|seis|siete) (dias?|semanas?)\b", plano):
         n = int(m.group(1)) if m.group(1).isdigit() else numeros[m.group(1)]
@@ -704,7 +709,7 @@ def _paso_gravedad(g, c, omitido):
 def _paso_duplicado(d, omitido):
     if omitido:
         return _omitir("duplicado", 4, "4.4", "Posible duplicado", "Base de seguridad (Oracle Argus Safety o equivalente)")
-    items = [_item(f"{c['id']} · {c['titulo'][:60]}", f"similitud {c['similitud']:.2f}" + (" · posible duplicado" if c["posible_duplicado"] else ""),
+    items = [_item(f"{c['id']} · {c['titulo']}", f"similitud {c['similitud']:.2f}" + (" · posible duplicado" if c["posible_duplicado"] else ""),
                    "alerta" if c["posible_duplicado"] else "info") for c in d["coincidencias"]]
     if not items:
         items = [_item("Casos comparables", "ninguno con datos en común", "ok")]
@@ -760,6 +765,28 @@ def _paso_mejora(omitido):
 
 
 # ══════════════════════════ base de demostración ══════════════════════════
+FECHA_BASE_MUESTRAS = date(2026, 12, 6)
+
+
+def muestras_a_fecha(casos: list[dict], hoy: date) -> list[dict]:
+    """Traslada las muestras y sus fechas de calendario sin cambiar los intervalos del conjunto."""
+    desfase = hoy - FECHA_BASE_MUESTRAS
+    if not desfase:
+        return casos
+    meses = {numero: nombre for nombre, numero in reversed(L.MESES.items())}
+    resultado = []
+    for caso in casos:
+        recepcion = date.fromisoformat(caso["fecha_recepcion"])
+        texto = normalizar(caso["texto"])
+        fechas = sorted(_fechas_calendario(aplanar(texto), recepcion), key=lambda par: par[0].start(), reverse=True)
+        for coincidencia, fecha in fechas:
+            nueva = fecha + desfase
+            escrita = f"{nueva.day} de {meses[nueva.month]} de {nueva.year:04d}"
+            texto = texto[:coincidencia.start()] + escrita + texto[coincidencia.end():]
+        resultado.append({**caso, "texto": texto, "fecha_recepcion": (recepcion + desfase).isoformat()})
+    return resultado
+
+
 def preparar_base(casos: list[dict], hasta_orden: int | None = None, parametros: dict | None = None) -> list[dict]:
     """Prepara la huella y fecha de cada muestra. El orden excluye la muestra actual y las que le siguen."""
     base = []

@@ -6,7 +6,7 @@ from datetime import date
 from typing import Literal
 
 import redis
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -58,7 +58,8 @@ def _contenido() -> dict:
 
 def _casos_publicos(c: dict) -> list[dict]:
     """Casos de muestra sin la etiqueta esperada (esa solo la usa la evaluación en lote)."""
-    return [{k: v for k, v in x.items() if k != "esperado"} for x in sorted(c["casos"], key=lambda x: x["orden"])]
+    muestras = flujo.muestras_a_fecha(c["casos"], date.today())
+    return [{k: v for k, v in x.items() if k != "esperado"} for x in sorted(muestras, key=lambda x: x["orden"])]
 
 
 # ── Salud ───────────────────────────────────────────────────────────────────
@@ -108,7 +109,8 @@ def get_cumplimiento():
 
 # ── Simulador del flujo (cálculo inmediato, sin guardar el texto) ───────────
 @app.get("/api/casos")
-def casos():
+def casos(response: Response):
+    response.headers["Cache-Control"] = "no-store"
     return _casos_publicos(_contenido())
 
 
@@ -124,17 +126,27 @@ def analizar(p: PeticionFlujo):
     """Corre los diez pasos del flujo. El texto no se guarda: solo un registro anónimo del resultado agregado."""
     c = _contenido()
     hoy = date.today()
+    muestras = flujo.muestras_a_fecha(c["casos"], hoy)
+    texto = flujo.normalizar(p.texto)
     recepcion = p.fecha_recepcion or hoy
+    orden = None
+    for original, actual in zip(c["casos"], muestras, strict=True):
+        if actual["id"] != p.caso_id:
+            continue
+        if p.canal == actual["canal"] and any(
+            texto == flujo.normalizar(version["texto"]) and (
+                p.fecha_recepcion is None or p.fecha_recepcion.isoformat() == version["fecha_recepcion"]
+            )
+            for version in (actual, original)
+        ):
+            texto = actual["texto"]
+            recepcion = date.fromisoformat(actual["fecha_recepcion"])
+            orden = actual["orden"]
+        break
     if recepcion > hoy:
         raise HTTPException(422, "La fecha de recepción no puede ser futura")
-    muestra = next((x for x in c["casos"] if x["id"] == p.caso_id), None)
-    orden = None
-    if muestra and (flujo.normalizar(p.texto), p.canal, recepcion.isoformat()) == (
-        flujo.normalizar(muestra["texto"]), muestra["canal"], muestra["fecha_recepcion"]
-    ):
-        orden = muestra["orden"]
-    base = flujo.preparar_base(c["casos"], orden)
-    r = flujo.analizar(p.texto, p.canal, recepcion, base, hoy=hoy, parametros=c.get("parametros"))
+    base = flujo.preparar_base(muestras, orden)
+    r = flujo.analizar(texto, p.canal, recepcion, base, hoy=hoy, parametros=c.get("parametros"))
     r["pasos"] = _con_documento(r["pasos"], c)
     try:
         consultas.registrar_analisis(p.canal, r["resumen"], r["huella"])

@@ -21,3 +21,10 @@
 - Comando: `cd backend && .venv/bin/python -m pytest -q tests/test_base_nueva.py`.
 - Salida: la aserción de `version: 6.12.4` a nivel raíz falló. En este instalador la versión vive bajo `installation`.
 - Corrección: el contrato comprueba la ubicación real. La restauración lee la integración de Spec Kit desde el campo del manifiesto que la registra.
+
+## 6-dic-2026 · Texto visible en capturas y calendario de muestras
+
+- Revisión inicial: `9a70f2e`.
+- Comando visual: `node scripts/e2e.mjs` con el build de producción y Chromium disponibles. La prueba detectó descripciones truncadas, el panel del ZIP fuera de la tarjeta y el ID adyacente al título. La etiqueta de duplicado usaba el ancho fijo y la fuente monoespaciada del resto de las filas.
+- Comando de fechas: `cd backend && .venv/bin/python -m pytest -q tests/test_api.py -k 'desplazan or conserva_la_fecha'`. Fallaron dos fechas de referencia porque `GET /api/casos` seguía devolviendo las recepciones de 2026.
+- Corrección: el recorrido mide el recorte y la etiqueta de coincidencia en las pantallas reales. La API, la base de duplicados y el lote comparten el desplazamiento del calendario. Las pruebas fijan dos días de referencia y conservan el caso de un reporte editado.

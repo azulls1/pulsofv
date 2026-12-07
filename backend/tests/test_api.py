@@ -2,16 +2,25 @@
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
-from datetime import timedelta
+from datetime import date, timedelta
 from threading import Barrier
 from types import SimpleNamespace
 
 import pytest
 
-from app import config, tareas
+from app import config, main, tareas
 
 TEXTO = ("Soy el Dr. Luis Prado, correo l.prado@clinicaejemplo.mx. Mi paciente, mujer de 40 años, empezó metformina de 850 mg "
          "el 1 de diciembre de 2026 y el 3 de diciembre de 2026 presentó diarrea. Fue hospitalizada.")
+
+
+def _fijar_hoy(monkeypatch, hoy):
+    class FechaFija(date):
+        @classmethod
+        def today(cls):
+            return hoy
+
+    monkeypatch.setattr(main, "date", FechaFija)
 
 
 def test_analizar_devuelve_los_diez_pasos(cliente):
@@ -76,7 +85,8 @@ def test_un_caso_de_muestra_no_se_compara_consigo_mismo(cliente, caso):
     {"canal": "visita"},
     {"fecha_recepcion": "2026-11-25"},
 ])
-def test_caso_id_solo_identifica_una_muestra_sin_cambios(cliente, caso, cambio):
+def test_caso_id_solo_identifica_una_muestra_sin_cambios(cliente, caso, cambio, monkeypatch):
+    _fijar_hoy(monkeypatch, date(2026, 12, 6))
     c = caso("C01")
     datos = {k: c[k] for k in ("texto", "canal", "fecha_recepcion")} | cambio
     if "texto" in cambio:
@@ -86,6 +96,47 @@ def test_caso_id_solo_identifica_una_muestra_sin_cambios(cliente, caso, cambio):
     assert editado.status_code == sin_id.status_code == 200
     assert editado.json() == sin_id.json()
     assert editado.json()["resumen"]["posible_duplicado"]
+
+
+@pytest.mark.parametrize("hoy", [date(2024, 3, 5), date(2031, 1, 4)])
+def test_las_muestras_desplazan_recepcion_fechas_y_plazo_por_igual(cliente, caso, casos, monkeypatch, hoy):
+    _fijar_hoy(monkeypatch, hoy)
+    delta = hoy - date(2026, 12, 6)
+    publicadas = cliente.get("/api/casos").json()
+    assert [c["fecha_recepcion"] for c in publicadas] == [
+        (date.fromisoformat(c["fecha_recepcion"]) + delta).isoformat() for c in casos
+    ]
+    c02 = publicadas[1]
+    fecha_reaccion = date(2026, 11, 23) + delta
+    assert str(fecha_reaccion.year) in c02["texto"] and "2026" not in c02["texto"]
+
+    for muestra in (c02, caso("C02")):
+        pedido = {"caso_id": "C02", **{k: muestra[k] for k in ("texto", "canal", "fecha_recepcion")}}
+        r = cliente.post("/api/flujo/analizar", json=pedido)
+        assert r.status_code == 200
+        resultado = r.json()
+        assert resultado["entrada"]["fecha_recepcion"] == (hoy - timedelta(days=11)).isoformat()
+        assert resultado["resumen"]["fecha_limite"] == (hoy + timedelta(days=4)).isoformat()
+        assert resultado["resumen"]["plazo_estado"] == "en_plazo"
+        assert fecha_reaccion.isoformat() in [f["fecha"] for f in resultado["campos"]["fechas"]]
+
+    c06 = publicadas[5]
+    r = cliente.post("/api/flujo/analizar", json={"caso_id": c06["id"], "texto": c06["texto"], "canal": c06["canal"]})
+    assert r.status_code == 200
+    assert r.json()["entrada"]["fecha_recepcion"] == c06["fecha_recepcion"]
+    assert r.json()["resumen"]["posible_duplicado"] is True
+
+
+def test_un_reporte_editado_conserva_la_fecha_que_indico_el_usuario(cliente, caso, monkeypatch):
+    _fijar_hoy(monkeypatch, date(2031, 1, 4))
+    c02 = caso("C02")
+    fecha = "2026-11-25"
+    r = cliente.post("/api/flujo/analizar", json={
+        "caso_id": c02["id"], "texto": c02["texto"] + " Nota adicional.", "canal": c02["canal"], "fecha_recepcion": fecha,
+    })
+    assert r.status_code == 200
+    assert r.json()["entrada"]["fecha_recepcion"] == fecha
+    assert r.json()["resumen"]["plazo_estado"] == "vencido"
 
 
 def test_analisis_excluye_un_caso_con_recepcion_posterior(cliente, caso):

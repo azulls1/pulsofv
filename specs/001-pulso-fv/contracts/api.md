@@ -93,7 +93,8 @@ Ids: `M.1`–`M.12`, `C1.1`, `C1.2`, `C2.1`, `C2.2`, `C3.1`–`C3.3`, `C4.1`, `C
 
 ## GET `/casos`
 
-Los 12 casos de muestra **sin** la etiqueta `esperado`, ordenados por `orden`. Todos son sintéticos.
+Los 12 casos de muestra sintéticos, ordenados por `orden` y sin la etiqueta `esperado`. La recepción y las
+fechas de calendario del texto se desplazan respecto al día del servidor (R11). Ejemplo al 6 de diciembre de 2026.
 
 ```json
 [ { "id": "C01", "orden": 1, "canal": "llamada", "fecha_recepcion": "2026-11-24",
@@ -108,11 +109,13 @@ Cuerpo (`PeticionFlujo`):
 |---|---|---|
 | `texto` | string | obligatorio, 10 a 4000 caracteres |
 | `canal` | string | `llamada` · `correo` (por defecto) · `formulario` · `visita` |
-| `fecha_recepcion` | fecha ISO | opcional; por defecto hoy; **futura → 422** «La fecha de recepción no puede ser futura» |
-| `caso_id` | string | opcional, `^C\d{2}$`; la muestra se identifica cuando coinciden texto, canal y fecha de recepción |
+| `fecha_recepcion` | fecha ISO | opcional, hoy para un reporte propio. Una recepción futura de un reporte propio devuelve 422. |
+| `caso_id` | string | opcional, `^C\d{2}$`. La muestra se identifica cuando coinciden texto, canal y, si se envía, fecha de la misma versión. |
 
-Los duplicados se comparan contra casos recibidos hasta la fecha de recepción. Para una muestra identificada,
-la comparación usa las muestras anteriores en orden.
+La API reconoce la versión original y la publicada ese día. En ambos casos analiza la versión del día. Si
+se edita el reporte, se conservan el texto y la fecha de entrada. La búsqueda de duplicados compara con
+las muestras reubicadas recibidas hasta la fecha del análisis. Una muestra identificada se compara solo con
+las muestras anteriores en orden.
 
 Respuesta 200: el modelo de salida de `data-model.md` (`huella`, `entrada`, `campos`,
 `resumen`, `pasos[10]`). Ejemplo abreviado:
