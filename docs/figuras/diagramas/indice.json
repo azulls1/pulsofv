@@ -1,0 +1,92 @@
+[
+  {
+    "id": "flujo-entrada-casos",
+    "nombre": "flujo-entrada-casos",
+    "titulo": "Flujo de entrada de casos: de la comunicación al especialista",
+    "pie": "Los diez pasos del flujo de entrada: la IA propone en los pasos 2 a 4.3, el sistema aplica reglas y compara con la base en los pasos 1, 4.4, 4.5 y 6, y solo la persona decide en el paso 5. Un mensaje sin evento no se borra.",
+    "descripcion": "Diagrama de flujo de diez pasos. Una comunicación entra a la cola, se ocultan los datos personales con IA y un clasificador decide si hay una posible reacción adversa; si no la hay, va al muestreo humano de descartes. Si la hay, la IA extrae entidades, revisa los cuatro criterios mínimos y sugiere la gravedad; el sistema busca duplicados y calcula el plazo; el especialista revisa y decide, y sus correcciones alimentan la mejora continua.",
+    "html": "flujo-entrada-casos.html",
+    "svg": "flujo-entrada-casos.svg",
+    "png": "flujo-entrada-casos.png"
+  },
+  {
+    "id": "carriles-ia-humano",
+    "nombre": "carriles-ia-humano",
+    "titulo": "Quién hace qué: carriles de la IA, el sistema y el especialista",
+    "pie": "La IA trabaja en un solo carril y siempre propone; el sistema recibe, compara y cuenta plazos; la decisión, incluida la revisión de lo que se descarta, es del especialista de farmacovigilancia.",
+    "descripcion": "Diagrama de carriles con cuatro actores: quien notifica, los servicios de IA, el sistema y el especialista. La comunicación entra por la recepción del sistema; la IA oculta datos personales, clasifica y extrae el borrador de caso; el sistema detecta duplicados y calcula el plazo; el especialista decide y sus correcciones llegan al seguimiento de modelos. Los mensajes sin evento pasan al muestreo humano de descartes.",
+    "html": "carriles-ia-humano.html",
+    "svg": "carriles-ia-humano.svg",
+    "png": "carriles-ia-humano.png"
+  },
+  {
+    "id": "arquitectura-portal",
+    "nombre": "arquitectura-portal",
+    "titulo": "Arquitectura del portal: de Traefik a Supabase en Docker Swarm",
+    "pie": "Traefik reparte el tráfico entre la web (nginx con Angular) y la API (FastAPI); la API simula el flujo en la misma petición y encola los trabajos largos en Redis para el worker de Celery. Todo se guarda en el esquema pulsofv de Supabase, con RLS.",
+    "descripcion": "Diagrama de arquitectura en Docker Swarm de un nodo. El navegador llega por HTTPS a Traefik, que enruta por Host a la web nginx con Angular y por Host y /api a la API FastAPI. La API encola tareas en Redis; el worker de Celery las toma, guarda resultados en PostgreSQL de Supabase y escribe los ZIP en un volumen compartido con la API. La API también consulta PostgreSQL con seguridad a nivel de fila.",
+    "html": "arquitectura-portal.html",
+    "svg": "arquitectura-portal.svg",
+    "png": "arquitectura-portal.png"
+  },
+  {
+    "id": "secuencia-flujo-lote",
+    "nombre": "secuencia-flujo-lote",
+    "titulo": "Secuencia: análisis de un caso y evaluación por lotes",
+    "pie": "Arriba, el análisis de un caso se resuelve dentro de la petición y solo guarda un agregado anónimo. Abajo, la evaluación por lotes responde 202, pasa por Redis a un worker de Celery y el navegador consulta el resultado hasta que está completo.",
+    "descripcion": "Diagrama de secuencia con cinco participantes: navegador, API, Postgres, worker y Redis. En el escenario A, POST /api/flujo/analizar corre los diez pasos en la API, guarda un registro anónimo en analisis y devuelve 200 con la decisión pendiente. En el escenario B, POST /api/evaluacion crea la evaluación pendiente, encola la tarea en Redis y responde 202; el worker evalúa los doce casos, actualiza la fila y el navegador sondea GET /api/evaluacion/{id} hasta recibir el resultado.",
+    "html": "secuencia-flujo-lote.html",
+    "svg": "secuencia-flujo-lote.svg",
+    "png": "secuencia-flujo-lote.png"
+  },
+  {
+    "id": "modelo-datos",
+    "nombre": "modelo-datos",
+    "titulo": "Modelo de datos del esquema pulsofv",
+    "pie": "Cinco tablas en el esquema pulsofv de Supabase. Las relaciones son lógicas: la evaluación lee los casos de la fila de contenido, el paquete copia archivos del catálogo y el análisis solo guarda un agregado anónimo.",
+    "descripcion": "Diagrama entidad-relación de las cinco tablas del esquema pulsofv: contenido, analisis, evaluaciones, entregables y paquetes, con sus columnas, tipos y restricciones. Contenido alimenta con parámetros a analisis y con casos de muestra a evaluaciones; entregables se empaquetan en paquetes. Dos tarjetas indican lo que no se guarda y la seguridad por filas.",
+    "html": "modelo-datos.html",
+    "svg": "modelo-datos.svg",
+    "png": "modelo-datos.png"
+  },
+  {
+    "id": "lienzo-propuesta",
+    "nombre": "lienzo-propuesta",
+    "titulo": "Lienzo del caso de uso: los siete elementos de Pulso FV",
+    "pie": "Los siete elementos del lienzo, con la propuesta de valor de la IA al centro: estructurar y priorizar para que el especialista decida con evidencia, sin que ninguna sospecha se quede sin leer.",
+    "descripcion": "Lienzo de la propuesta con siete elementos: socios y proveedores, actividades principales, recursos y herramientas de IA, propuesta de valor añadido por la IA (al centro), clientes y usuarios, canales de implementación y experiencia del cliente.",
+    "html": "lienzo-propuesta.html",
+    "svg": "lienzo-propuesta.svg",
+    "png": "lienzo-propuesta.png"
+  },
+  {
+    "id": "matriz-regulacion",
+    "nombre": "matriz-regulacion",
+    "titulo": "Matriz de regulación aplicable a Pulso FV",
+    "pie": "Ocho referencias del documento y el aspecto que cubre cada una. Solo la NOM-220 y la LFPDPPP obligan en México; las demás son guías y estándares que sigue el diseño, y el reglamento europeo solo si se opera en Europa.",
+    "descripcion": "Matriz de ocho normas y guías contra siete aspectos: obligación de notificar, caso válido, datos personales de salud, validación del sistema, riesgo y gobierno de la IA, explicabilidad y supervisión humana. La NOM-220 cubre notificar y la supervisión humana; la LFPDPPP, los datos de salud; ICH E2D, el caso válido; GAMP 5, la validación; NIST, la OMS y CIOMS XIV, el riesgo y el gobierno de la IA; el reglamento europeo, la transparencia y la supervisión, solo si se opera en Europa.",
+    "html": "matriz-regulacion.html",
+    "svg": "matriz-regulacion.svg",
+    "png": "matriz-regulacion.png"
+  },
+  {
+    "id": "linea-tiempo-plazo",
+    "nombre": "linea-tiempo-plazo",
+    "titulo": "Línea de tiempo de un caso grave: de la recepción a la notificación",
+    "pie": "El plazo de un caso grave se cuenta en días naturales desde la recepción. En el simulador son 15, con tres estados: en plazo, por vencer (restan tres días o menos) y vencido; el valor vigente lo confirma el responsable sanitario.",
+    "descripcion": "Línea de tiempo en dos partes. Arriba, las cinco etapas del caso sin escala: recepción, tratamiento con IA, controles, revisión del especialista y evaluación con notificación al Centro Nacional de Farmacovigilancia. Abajo, un eje de días naturales a escala que parte de la recepción en el día cero: en plazo hasta el día 11, por vencer del día 12 al 15, con fecha límite el día 15, y vencido a partir del día 16.",
+    "html": "linea-tiempo-plazo.html",
+    "svg": "linea-tiempo-plazo.svg",
+    "png": "linea-tiempo-plazo.png"
+  },
+  {
+    "id": "arbol-gravedad",
+    "nombre": "arbol-gravedad",
+    "titulo": "Árbol de decisión de la gravedad: seis criterios y la negación",
+    "pie": "Un caso es grave si se cumple alguno de los seis criterios regulatorios, siempre que el texto no lo niegue. Muerte y amenaza para la vida elevan la prioridad a urgente; si ninguno se cumple, el caso no tiene plazo individual acelerado en el simulador.",
+    "descripcion": "Árbol de decisión de la gravedad de un caso. Del posible evento salen seis criterios: muerte, amenaza para la vida, hospitalización, discapacidad persistente, anomalía congénita y evento médicamente importante. Todos pasan por un filtro de negación; los que se cumplen sin negación llevan a grave mortal o vital, a grave, y si ninguno se cumple, a no grave.",
+    "html": "arbol-gravedad.html",
+    "svg": "arbol-gravedad.svg",
+    "png": "arbol-gravedad.png"
+  }
+]

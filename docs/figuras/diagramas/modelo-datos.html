@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modelo de datos del esquema pulsofv</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --color-paper: #F7F8F7; --color-ink: #04202C; --color-muted: #5B7065; --color-accent: #304040;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-title: 'Sora', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink);
+  min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 1rem; }
+.frame { max-width: 1280px; width: 100%; }
+.diagram-container { width: 100%; overflow-x: auto; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+h1 { font-family: var(--font-title); font-size: clamp(1.4rem, 2vw + 0.75rem, 1.9rem); font-weight: 600;
+  letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+.pie { font-size: 0.85rem; line-height: 1.5; color: var(--color-muted); margin-top: 1rem; max-width: 70ch; }
+svg { width: 100%; min-width: 1280px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Modelo entidad-relación · Pulso FV</p>
+<h1>Modelo de datos del esquema pulsofv</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 1280 690" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="modelo-datos-title modelo-datos-desc">
+<title id="modelo-datos-title">Modelo de datos del esquema pulsofv</title>
+<desc id="modelo-datos-desc">Diagrama entidad-relación de las cinco tablas del esquema pulsofv: contenido, analisis, evaluaciones, entregables y paquetes, con sus columnas, tipos y restricciones. Contenido alimenta con parámetros a analisis y con casos de muestra a evaluaciones; entregables se empaquetan en paquetes. Dos tarjetas indican lo que no se guarda y la seguridad por filas.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5B7065"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#04202C"/></marker>
+<marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#304040"/></marker>
+<marker id="arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#5B7065" stroke-width="1.2"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#F7F8F7"/>
+<path d="M 472,70 H 368" fill="none" stroke="#5B7065" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="388" y="50" width="64" height="12" rx="2" fill="#F7F8F7"/><text x="420" y="59" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PARÁMETROS</text>
+<text x="464" y="88" fill="#04202C" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="end">1</text>
+<text x="376" y="88" fill="#04202C" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500">N</text>
+<path d="M 808,70 H 912" fill="none" stroke="#5B7065" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="830.5" y="50" width="59" height="12" rx="2" fill="#F7F8F7"/><text x="860" y="59" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">LEE CASOS</text>
+<text x="816" y="88" fill="#04202C" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500">1</text>
+<text x="904" y="88" fill="#04202C" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="end">N</text>
+<path d="M 808,362 H 912" fill="none" stroke="#5B7065" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="820" y="342" width="80" height="12" rx="2" fill="#F7F8F7"/><text x="860" y="351" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SE EMPAQUETAN</text>
+<text x="816" y="380" fill="#04202C" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500">N</text>
+<text x="904" y="380" fill="#04202C" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="end">N</text>
+<rect x="32" y="48" width="336" height="232" rx="6" fill="#F7F8F7"/>
+<rect x="32" y="48" width="336" height="232" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="40" y="56" width="36" height="12" rx="2" fill="transparent" stroke="#04202C" stroke-width="0.8"/><text x="58" y="65" fill="#04202C" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">TABLA</text>
+<text x="360" y="65" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="end" letter-spacing="0.08em">API ESCRIBE</text>
+<text x="46" y="84" fill="#04202C" font-size="12" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600">pulsofv.analisis</text>
+<line x1="32" y1="92" x2="368" y2="92" stroke="rgba(4,32,44,0.18)" stroke-width="0.8"/>
+<text x="46" y="110" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500"># id</text>
+<text x="176" y="110" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">uuid</text>
+<text x="356" y="110" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">pk</text>
+<text x="46" y="128" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">canal</text>
+<text x="176" y="128" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">text</text>
+<text x="356" y="128" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">not null</text>
+<text x="46" y="146" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">veredicto</text>
+<text x="176" y="146" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">text</text>
+<text x="356" y="146" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">check de 3 valores</text>
+<text x="46" y="164" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">caso_valido</text>
+<text x="176" y="164" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">boolean</text>
+<text x="356" y="164" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">not null</text>
+<text x="46" y="182" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">grave</text>
+<text x="176" y="182" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">boolean</text>
+<text x="356" y="182" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">not null</text>
+<text x="46" y="200" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">posible_duplicado</text>
+<text x="176" y="200" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">boolean</text>
+<text x="356" y="200" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">not null</text>
+<text x="46" y="218" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">prioridad</text>
+<text x="176" y="218" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">text</text>
+<text x="356" y="218" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">not null</text>
+<text x="46" y="236" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">huella</text>
+<text x="176" y="236" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">text</text>
+<text x="356" y="236" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">hash corto</text>
+<text x="46" y="254" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">creado_en</text>
+<text x="176" y="254" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">timestamptz</text>
+<text x="356" y="254" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">default now()</text>
+<text x="46" y="270" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">solo agregados; nunca el texto, ni IP, ni datos del visitante</text>
+<rect x="472" y="48" width="336" height="124" rx="6" fill="#F7F8F7"/>
+<rect x="472" y="48" width="336" height="124" rx="6" fill="#EAF0EC" stroke="#04202C" stroke-width="1.6"/>
+<rect x="480" y="56" width="36" height="12" rx="2" fill="#04202C"/><text x="498" y="65" fill="#FFFFFF" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">TABLA</text>
+<text x="800" y="65" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="end" letter-spacing="0.08em">SEMILLA</text>
+<text x="486" y="84" fill="#04202C" font-size="12" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600">pulsofv.contenido</text>
+<line x1="472" y1="92" x2="808" y2="92" stroke="rgba(4,32,44,0.18)" stroke-width="0.8"/>
+<text x="486" y="110" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500"># id</text>
+<text x="616" y="110" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">text</text>
+<text x="796" y="110" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">pk · = 'actividad1'</text>
+<text x="486" y="128" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">datos</text>
+<text x="616" y="128" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">jsonb</text>
+<text x="796" y="128" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">not null</text>
+<text x="486" y="146" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">actualizado_en</text>
+<text x="616" y="146" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">timestamptz</text>
+<text x="796" y="146" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">default now()</text>
+<text x="486" y="162" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">una sola fila con todo el contenido</text>
+<rect x="912" y="48" width="336" height="214" rx="6" fill="#F7F8F7"/>
+<rect x="912" y="48" width="336" height="214" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="920" y="56" width="36" height="12" rx="2" fill="transparent" stroke="#04202C" stroke-width="0.8"/><text x="938" y="65" fill="#04202C" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">TABLA</text>
+<text x="1240" y="65" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="end" letter-spacing="0.08em">API Y WORKER</text>
+<text x="926" y="84" fill="#04202C" font-size="12" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600">pulsofv.evaluaciones</text>
+<line x1="912" y1="92" x2="1248" y2="92" stroke="rgba(4,32,44,0.18)" stroke-width="0.8"/>
+<text x="926" y="110" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500"># id</text>
+<text x="1056" y="110" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">uuid</text>
+<text x="1236" y="110" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">pk</text>
+<text x="926" y="128" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">task_id</text>
+<text x="1056" y="128" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">text</text>
+<text x="1236" y="128" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">id de Celery</text>
+<text x="926" y="146" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">estado</text>
+<text x="1056" y="146" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">text</text>
+<text x="1236" y="146" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">check de 3 estados</text>
+<text x="926" y="164" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">resultado</text>
+<text x="1056" y="164" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">jsonb</text>
+<text x="926" y="182" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">error</text>
+<text x="1056" y="182" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">text</text>
+<text x="926" y="200" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">duracion_ms</text>
+<text x="1056" y="200" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">int</text>
+<text x="926" y="218" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">creado_en</text>
+<text x="1056" y="218" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">timestamptz</text>
+<text x="1236" y="218" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">default now()</text>
+<text x="926" y="236" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">completado_en</text>
+<text x="1056" y="236" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">timestamptz</text>
+<text x="926" y="252" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">la API inserta; el worker completa</text>
+<rect x="472" y="340" width="336" height="214" rx="6" fill="#F7F8F7"/>
+<rect x="472" y="340" width="336" height="214" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="480" y="348" width="36" height="12" rx="2" fill="transparent" stroke="#04202C" stroke-width="0.8"/><text x="498" y="357" fill="#04202C" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">TABLA</text>
+<text x="800" y="357" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="end" letter-spacing="0.08em">SEMILLA</text>
+<text x="486" y="376" fill="#04202C" font-size="12" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600">pulsofv.entregables</text>
+<line x1="472" y1="384" x2="808" y2="384" stroke="rgba(4,32,44,0.18)" stroke-width="0.8"/>
+<text x="486" y="402" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500"># ruta</text>
+<text x="616" y="402" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">text</text>
+<text x="796" y="402" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">pk</text>
+<text x="486" y="420" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">nombre</text>
+<text x="616" y="420" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">text</text>
+<text x="796" y="420" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">not null</text>
+<text x="486" y="438" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">tipo</text>
+<text x="616" y="438" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">text</text>
+<text x="796" y="438" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">not null</text>
+<text x="486" y="456" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">criterio</text>
+<text x="616" y="456" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">text</text>
+<text x="796" y="456" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">not null</text>
+<text x="486" y="474" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">detalle</text>
+<text x="616" y="474" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">text</text>
+<text x="796" y="474" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">default ''</text>
+<text x="486" y="492" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">bytes</text>
+<text x="616" y="492" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">bigint</text>
+<text x="796" y="492" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">not null</text>
+<text x="486" y="510" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">sha256</text>
+<text x="616" y="510" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">text</text>
+<text x="796" y="510" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">check len = 64</text>
+<text x="486" y="528" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">orden</text>
+<text x="616" y="528" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">smallint</text>
+<text x="796" y="528" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">default 0</text>
+<text x="486" y="544" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">catálogo con huellas SHA-256</text>
+<rect x="912" y="340" width="336" height="250" rx="6" fill="#F7F8F7"/>
+<rect x="912" y="340" width="336" height="250" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="920" y="348" width="36" height="12" rx="2" fill="transparent" stroke="#04202C" stroke-width="0.8"/><text x="938" y="357" fill="#04202C" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">TABLA</text>
+<text x="1240" y="357" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="end" letter-spacing="0.08em">API Y WORKER</text>
+<text x="926" y="376" fill="#04202C" font-size="12" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600">pulsofv.paquetes</text>
+<line x1="912" y1="384" x2="1248" y2="384" stroke="rgba(4,32,44,0.18)" stroke-width="0.8"/>
+<text x="926" y="402" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500"># id</text>
+<text x="1056" y="402" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">uuid</text>
+<text x="1236" y="402" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">pk</text>
+<text x="926" y="420" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">task_id</text>
+<text x="1056" y="420" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">text</text>
+<text x="926" y="438" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">estado</text>
+<text x="1056" y="438" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">text</text>
+<text x="1236" y="438" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">check de 3 estados</text>
+<text x="926" y="456" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">archivo</text>
+<text x="1056" y="456" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">text</text>
+<text x="926" y="474" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">n_archivos</text>
+<text x="1056" y="474" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">int</text>
+<text x="926" y="492" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">bytes</text>
+<text x="1056" y="492" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">bigint</text>
+<text x="926" y="510" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">sha256</text>
+<text x="1056" y="510" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">text</text>
+<text x="926" y="528" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">error</text>
+<text x="1056" y="528" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">text</text>
+<text x="926" y="546" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">creado_en</text>
+<text x="1056" y="546" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">timestamptz</text>
+<text x="1236" y="546" fill="#4A5D53" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">default now()</text>
+<text x="926" y="564" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">completado_en</text>
+<text x="1056" y="564" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">timestamptz</text>
+<text x="926" y="580" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">índice único parcial: un solo paquete «pendiente»</text>
+<rect x="32" y="340" width="336" height="122" rx="6" fill="#F7F8F7"/>
+<rect x="32" y="340" width="336" height="122" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="48" y="364" fill="#04202C" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.06em">LO QUE NO SE GUARDA</text>
+<circle cx="52" cy="386" r="1.6" fill="#5B7065"/>
+<text x="62" y="390" fill="#4A5D53" font-size="11" font-family="'DM Sans', system-ui, sans-serif">El texto que se pega en el simulador</text>
+<circle cx="52" cy="402" r="1.6" fill="#5B7065"/>
+<text x="62" y="406" fill="#4A5D53" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Las entidades extraídas</text>
+<circle cx="52" cy="418" r="1.6" fill="#5B7065"/>
+<text x="62" y="422" fill="#4A5D53" font-size="11" font-family="'DM Sans', system-ui, sans-serif">La IP del visitante</text>
+<circle cx="52" cy="434" r="1.6" fill="#5B7065"/>
+<text x="62" y="438" fill="#4A5D53" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Cualquier dato del visitante</text>
+<rect x="32" y="478" width="336" height="116" rx="6" fill="#F7F8F7"/>
+<rect x="32" y="478" width="336" height="116" rx="6" fill="#EAF0EC" stroke="#5B7065" stroke-width="1"/>
+<text x="48" y="502" fill="#04202C" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.06em">SEGURIDAD</text>
+<text x="48" y="522" fill="#4A5D53" font-size="11" font-family="'DM Sans', system-ui, sans-serif">RLS habilitado y forzado en las cinco tablas; una política</text>
+<text x="48" y="537" fill="#4A5D53" font-size="11" font-family="'DM Sans', system-ui, sans-serif">por tabla, solo para el rol pulsofv_app. anon y</text>
+<text x="48" y="552" fill="#4A5D53" font-size="11" font-family="'DM Sans', system-ui, sans-serif">authenticated no tienen ningún privilegio sobre el</text>
+<text x="48" y="567" fill="#4A5D53" font-size="11" font-family="'DM Sans', system-ui, sans-serif">esquema.</text>
+<line x1="32" y1="626" x2="1248" y2="626" stroke="rgba(4,32,44,0.1)" stroke-width="0.8"/>
+<text x="32" y="654" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">LEYENDA</text>
+<rect x="128" y="643" width="28" height="16" rx="4" fill="#EAF0EC" stroke="#04202C" stroke-width="1.6"/>
+<text x="168" y="655" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Tabla central: el contenido de la actividad</text>
+<line x1="418" y1="651" x2="446" y2="651" stroke="#5B7065" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<text x="458" y="655" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Relación lógica, sin clave foránea</text>
+<text x="712" y="655" fill="#04202C" font-size="11" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="600">#</text>
+<text x="748" y="655" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Clave primaria</text>
+</svg>
+</div>
+<p class="pie">Cinco tablas en el esquema pulsofv de Supabase. Las relaciones son lógicas: la evaluación lee los casos de la fila de contenido, el paquete copia archivos del catálogo y el análisis solo guarda un agregado anónimo.</p>
+</div>
+</body>
+</html>

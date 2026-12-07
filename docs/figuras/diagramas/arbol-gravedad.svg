@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1280 684" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="arbol-gravedad-title arbol-gravedad-desc" id="arbol-gravedad-root">
+<title id="arbol-gravedad-title">Árbol de decisión de la gravedad: seis criterios y la negación</title>
+<desc id="arbol-gravedad-desc">Árbol de decisión de la gravedad de un caso. Del posible evento salen seis criterios: muerte, amenaza para la vida, hospitalización, discapacidad persistente, anomalía congénita y evento médicamente importante. Todos pasan por un filtro de negación; los que se cumplen sin negación llevan a grave mortal o vital, a grave, y si ninguno se cumple, a no grave.</desc>
+<defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #arbol-gravedad-root { --color-paper: #F7F8F7; --color-ink: #04202C; --color-muted: #5B7065; --color-accent: #304040;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-title: 'Sora', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace; }
+      #arbol-gravedad-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #arbol-gravedad-root .diagram-container { width: 100%; overflow-x: auto; }
+      #arbol-gravedad-root .pie { font-size: 0.85rem; line-height: 1.5; color: var(--color-muted); margin-top: 1rem; max-width: 70ch; }
+      @media print {
+#arbol-gravedad-root .diagram-container { overflow-x: visible; }
+}</style>
+<marker id="arbol-gravedad-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5B7065"/></marker>
+<marker id="arbol-gravedad-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#04202C"/></marker>
+<marker id="arbol-gravedad-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#304040"/></marker>
+<marker id="arbol-gravedad-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#5B7065" stroke-width="1.2"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#F7F8F7"/>
+<g transform="translate(0,-56)"><line x1="232" y1="320" x2="268" y2="320" stroke="#5B7065" stroke-width="1.2"/>
+<line x1="268" y1="140" x2="268" y2="500" stroke="#5B7065" stroke-width="1.2"/>
+<path d="M 268,140 H 300" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-gravedad-arrow)"/>
+<path d="M 268,212 H 300" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-gravedad-arrow)"/>
+<path d="M 268,284 H 300" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-gravedad-arrow)"/>
+<path d="M 268,356 H 300" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-gravedad-arrow)"/>
+<path d="M 268,428 H 300" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-gravedad-arrow)"/>
+<path d="M 268,500 H 300" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-gravedad-arrow)"/>
+<path d="M 604,140 H 680" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-gravedad-arrow)"/>
+<path d="M 604,212 H 680" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-gravedad-arrow)"/>
+<path d="M 604,284 H 680" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-gravedad-arrow)"/>
+<path d="M 604,356 H 680" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-gravedad-arrow)"/>
+<path d="M 604,428 H 680" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-gravedad-arrow)"/>
+<path d="M 604,500 H 680" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-gravedad-arrow)"/>
+<path d="M 848,148 H 960" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-gravedad-arrow)"/>
+<rect x="861.5" y="128" width="85" height="12" rx="2" fill="#F7F8F7"/><text x="904" y="137" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MORTAL O VITAL</text>
+<path d="M 848,308 H 960" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-gravedad-arrow)"/>
+<rect x="864" y="288" width="80" height="12" rx="2" fill="#F7F8F7"/><text x="904" y="297" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">OTRO CRITERIO</text>
+<path d="M 848,468 H 960" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-gravedad-arrow)"/>
+<rect x="879.5" y="448" width="49" height="12" rx="2" fill="#F7F8F7"/><text x="904" y="457" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NINGUNO</text>
+<rect x="32" y="280" width="200" height="80" rx="40" fill="#F7F8F7"/>
+<rect x="32" y="280" width="200" height="80" rx="40" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="132" y="314" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Posible evento</text>
+<text x="132" y="332" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">triage: posible o duda</text>
+<rect x="94" y="274" width="50" height="12" rx="2" fill="#04202C"/><text x="119" y="283" fill="#FFFFFF" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">PASO 4.3</text>
+<rect x="300" y="112" width="304" height="56" rx="6" fill="#F7F8F7"/>
+<rect x="300" y="112" width="304" height="56" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="314" y="136" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Muerte</text>
+<text x="314" y="154" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">falleció · murió · defunción</text>
+<rect x="300" y="184" width="304" height="56" rx="6" fill="#F7F8F7"/>
+<rect x="300" y="184" width="304" height="56" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="314" y="208" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Amenaza para la vida</text>
+<text x="314" y="226" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">anafilaxia · paro cardíaco · cuidados intensivos</text>
+<rect x="300" y="256" width="304" height="56" rx="6" fill="#F7F8F7"/>
+<rect x="300" y="256" width="304" height="56" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="314" y="280" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Hospitalización</text>
+<text x="314" y="298" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">hospitalizado · internada · ingreso hospitalario</text>
+<rect x="300" y="328" width="304" height="56" rx="6" fill="#F7F8F7"/>
+<rect x="300" y="328" width="304" height="56" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="314" y="352" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Discapacidad o incapacidad persistente</text>
+<text x="314" y="370" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">secuelas · parálisis · pérdida de la visión</text>
+<rect x="300" y="400" width="304" height="56" rx="6" fill="#F7F8F7"/>
+<rect x="300" y="400" width="304" height="56" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="314" y="424" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Anomalía congénita</text>
+<text x="314" y="442" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">malformación · defecto de nacimiento</text>
+<rect x="300" y="472" width="304" height="56" rx="6" fill="#F7F8F7"/>
+<rect x="300" y="472" width="304" height="56" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="314" y="496" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Evento médicamente importante</text>
+<text x="314" y="514" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">angioedema · convulsiones · ictericia · hemorragia</text>
+<rect x="680" y="96" width="168" height="448" rx="6" fill="#F7F8F7"/>
+<rect x="680" y="96" width="168" height="448" rx="6" fill="#EAF0EC" stroke="#04202C" stroke-width="1.6"/>
+<rect x="688" y="104" width="50" height="12" rx="2" fill="#04202C"/><text x="713" y="113" fill="#FFFFFF" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">NEGACIÓN</text>
+<text x="694" y="144" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">¿El texto lo niega?</text>
+<text x="694" y="170" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Se mira el texto previo a</text>
+<text x="694" y="184" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">cada criterio:</text>
+<text x="694" y="204" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">«sin»</text>
+<text x="694" y="219" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">«niega»</text>
+<text x="694" y="234" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">«descarta»</text>
+<text x="694" y="249" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">«nunca»</text>
+<text x="694" y="264" fill="#04202C" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">«no…»</text>
+<text x="694" y="291" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500">Si lo niega, el criterio se</text>
+<text x="694" y="305" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500">descarta: queda a la vista y</text>
+<text x="694" y="319" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500">no cuenta.</text>
+<text x="694" y="345" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-style="italic">«No requirió</text>
+<text x="694" y="359" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-style="italic">hospitalización» no cuenta</text>
+<text x="694" y="373" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-style="italic">como hospitalización.</text>
+<rect x="960" y="96" width="288" height="104" rx="6" fill="#F7F8F7"/>
+<rect x="960" y="96" width="288" height="104" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="974" y="122" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Grave: muerte o amenaza para la vida</text>
+<circle cx="977" cy="138.5" r="1.6" fill="#5B7065"/><text x="986" y="142" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Prioridad urgente</text>
+<circle cx="977" cy="155.5" r="1.6" fill="#5B7065"/><text x="986" y="159" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Plazo de 15 días naturales desde la recepción</text>
+<rect x="960" y="244" width="288" height="128" rx="6" fill="#F7F8F7"/>
+<rect x="960" y="244" width="288" height="128" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="974" y="270" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Grave</text>
+<circle cx="977" cy="286.5" r="1.6" fill="#5B7065"/><text x="986" y="290" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Prioridad alta; urgente si el plazo está por vencer</text>
+<text x="986" y="304" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">o vencido</text>
+<circle cx="977" cy="317.5" r="1.6" fill="#5B7065"/><text x="986" y="321" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Plazo de 15 días naturales desde la recepción</text>
+<rect x="960" y="416" width="288" height="104" rx="6" fill="#F7F8F7"/>
+<rect x="960" y="416" width="288" height="104" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="974" y="442" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">No grave con lo informado</text>
+<circle cx="977" cy="458.5" r="1.6" fill="#5B7065"/><text x="986" y="462" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Sin plazo individual acelerado en el simulador</text>
+<circle cx="977" cy="475.5" r="1.6" fill="#5B7065"/><text x="986" y="479" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Se evalúa y entra al seguimiento periódico</text>
+<rect x="32" y="576" width="1216" height="72" rx="6" fill="#F7F8F7"/>
+<rect x="32" y="576" width="1216" height="72" rx="6" fill="#04202c" stroke="#04202c" stroke-width="1" stroke-dasharray="4,3" fill-opacity="0.03" stroke-opacity="0.35"/>
+<text x="48" y="596" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">NOTA</text>
+<text x="48" y="616" fill="#4A5D53" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif">En los tres casos la sugerencia queda pendiente: el especialista confirma la gravedad y el plazo en el paso 5. Es el resultado de reglas del simulador, no un dictamen médico.</text>
+<line x1="32" y1="676" x2="1248" y2="676" stroke="#04202c" stroke-width="0.8" stroke-opacity="0.1"/>
+<text x="32" y="704" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">LEYENDA</text>
+<rect x="128" y="693" width="28" height="16" rx="4" fill="#EAF0EC" stroke="#04202C" stroke-width="1.6"/>
+<text x="168" y="705" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Filtro que descarta lo que el texto niega</text>
+<rect x="468" y="693" width="28" height="16" rx="4" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="508" y="705" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Criterio regulatorio o resultado</text>
+<text x="730" y="705" fill="#5B7065" font-size="11" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500">· · ·</text>
+<text x="768" y="705" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Palabras de ejemplo del léxico</text></g>
+</svg>

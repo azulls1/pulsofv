@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1280 762" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="matriz-regulacion-title matriz-regulacion-desc" id="matriz-regulacion-root">
+<title id="matriz-regulacion-title">Matriz de regulación aplicable a Pulso FV</title>
+<desc id="matriz-regulacion-desc">Matriz de ocho normas y guías contra siete aspectos: obligación de notificar, caso válido, datos personales de salud, validación del sistema, riesgo y gobierno de la IA, explicabilidad y supervisión humana. La NOM-220 cubre notificar y la supervisión humana; la LFPDPPP, los datos de salud; ICH E2D, el caso válido; GAMP 5, la validación; NIST, la OMS y CIOMS XIV, el riesgo y el gobierno de la IA; el reglamento europeo, la transparencia y la supervisión, solo si se opera en Europa.</desc>
+<defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #matriz-regulacion-root { --color-paper: #F7F8F7; --color-ink: #04202C; --color-muted: #5B7065; --color-accent: #304040;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-title: 'Sora', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace; }
+      #matriz-regulacion-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #matriz-regulacion-root .diagram-container { width: 100%; overflow-x: auto; }
+      #matriz-regulacion-root .pie { font-size: 0.85rem; line-height: 1.5; color: var(--color-muted); margin-top: 1rem; max-width: 70ch; }
+      @media print {
+#matriz-regulacion-root .diagram-container { overflow-x: visible; }
+}</style>
+<marker id="matriz-regulacion-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5B7065"/></marker>
+<marker id="matriz-regulacion-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#04202C"/></marker>
+<marker id="matriz-regulacion-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#304040"/></marker>
+<marker id="matriz-regulacion-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#5B7065" stroke-width="1.2"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#F7F8F7"/>
+<text x="496" y="64" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Obligación de</text>
+<text x="496" y="77" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">notificar</text>
+<text x="608" y="64" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Qué es un caso</text>
+<text x="608" y="77" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">válido</text>
+<text x="720" y="64" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Datos personales</text>
+<text x="720" y="77" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">de salud</text>
+<text x="832" y="64" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Validación e</text>
+<text x="832" y="77" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">integridad del</text>
+<text x="832" y="90" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">sistema</text>
+<text x="944" y="64" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Riesgo, ética y</text>
+<text x="944" y="77" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">gobierno de la IA</text>
+<text x="1056" y="64" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Explicabilidad y</text>
+<text x="1056" y="77" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">transparencia</text>
+<text x="1168" y="64" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Supervisión</text>
+<text x="1168" y="77" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">humana</text>
+<text x="32" y="64" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">NORMA, LEY O GUÍA</text>
+<line x1="32" y1="108" x2="1224" y2="108" stroke="#04202C" stroke-width="1"/>
+<rect x="32" y="108" width="1192" height="26" fill="#04202c" fill-opacity="0.05"/>
+<text x="40" y="125" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">OBLIGATORIAS EN MÉXICO</text>
+<rect x="32" y="134" width="1192" height="60" fill="#EAF0EC"/>
+<text x="40" y="156" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">NOM-220-SSA1-2016</text>
+<text x="40" y="172" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Farmacovigilancia en México</text>
+<text x="40" y="186" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">Secretaría de Salud, 2017</text>
+<circle cx="496.0" cy="164.0" r="8" fill="#04202C"/>
+<circle cx="1168.0" cy="164.0" r="8" fill="#04202C"/>
+<line x1="32" y1="194" x2="1224" y2="194" stroke="#04202c" stroke-width="0.8" stroke-opacity="0.12"/>
+<text x="40" y="216" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">LFPDPPP (2025)</text>
+<text x="40" y="232" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Datos personales de salud</text>
+<text x="40" y="246" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">Cámara de Diputados del H. Congreso de la Unión, 2025</text>
+<circle cx="720.0" cy="224.0" r="8" fill="#04202C"/>
+<line x1="32" y1="254" x2="1224" y2="254" stroke="#04202c" stroke-width="0.8" stroke-opacity="0.12"/>
+<rect x="32" y="254" width="1192" height="26" fill="#04202c" fill-opacity="0.05"/>
+<text x="40" y="271" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">GUÍAS Y ESTÁNDARES QUE SIGUE LA PROPUESTA</text>
+<text x="40" y="302" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">ICH E2D(R1)</text>
+<text x="40" y="318" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Qué es un caso válido</text>
+<text x="40" y="332" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">International Council for Harmonisation, 2025</text>
+<circle cx="608.0" cy="310.0" r="8" fill="#04202C"/>
+<line x1="32" y1="340" x2="1224" y2="340" stroke="#04202c" stroke-width="0.8" stroke-opacity="0.12"/>
+<text x="40" y="362" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">GAMP 5</text>
+<text x="40" y="378" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Validación del sistema computarizado</text>
+<text x="40" y="392" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">ISPE, 2022</text>
+<circle cx="832.0" cy="370.0" r="8" fill="#04202C"/>
+<line x1="32" y1="400" x2="1224" y2="400" stroke="#04202c" stroke-width="0.8" stroke-opacity="0.12"/>
+<text x="40" y="422" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">NIST AI RMF</text>
+<text x="40" y="438" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Gestión de riesgos de la IA</text>
+<text x="40" y="452" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">Tabassi, 2023</text>
+<circle cx="944.0" cy="430.0" r="8" fill="#04202C"/>
+<line x1="32" y1="460" x2="1224" y2="460" stroke="#04202c" stroke-width="0.8" stroke-opacity="0.12"/>
+<text x="40" y="482" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Ética de la IA para la salud (OMS)</text>
+<text x="40" y="498" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Principios éticos</text>
+<text x="40" y="512" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">Organización Mundial de la Salud, 2021</text>
+<circle cx="944.0" cy="490.0" r="8" fill="#04202C"/>
+<line x1="32" y1="520" x2="1224" y2="520" stroke="#04202c" stroke-width="0.8" stroke-opacity="0.12"/>
+<text x="40" y="542" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">CIOMS XIV</text>
+<text x="40" y="558" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">IA en farmacovigilancia</text>
+<text x="40" y="572" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">Council for International Organizations of Medical Sciences, 2025</text>
+<circle cx="944.0" cy="550.0" r="8" fill="#04202C"/>
+<circle cx="1056.0" cy="550.0" r="8" fill="#04202C"/>
+<line x1="32" y1="580" x2="1224" y2="580" stroke="#04202c" stroke-width="0.8" stroke-opacity="0.12"/>
+<rect x="32" y="580" width="1192" height="26" fill="#04202c" fill-opacity="0.05"/>
+<text x="40" y="597" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">SOLO SI SE OPERA EN EUROPA</text>
+<text x="40" y="628" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Reglamento (UE) 2024/1689</text>
+<text x="40" y="644" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Obligaciones de transparencia y supervisión</text>
+<text x="40" y="658" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">Parlamento Europeo y Consejo de la Unión Europea, 2024</text>
+<circle cx="1056.0" cy="636.0" r="8" fill="#F7F8F7" stroke="#04202C" stroke-width="1.6"/>
+<circle cx="1168.0" cy="636.0" r="8" fill="#F7F8F7" stroke="#04202C" stroke-width="1.6"/>
+<line x1="32" y1="666" x2="1224" y2="666" stroke="#04202c" stroke-width="0.8" stroke-opacity="0.12"/>
+<line x1="440" y1="108" x2="440" y2="666" stroke="#04202c" stroke-width="0.8" stroke-opacity="0.12"/>
+<line x1="552" y1="108" x2="552" y2="666" stroke="#04202c" stroke-width="0.8" stroke-opacity="0.12"/>
+<line x1="664" y1="108" x2="664" y2="666" stroke="#04202c" stroke-width="0.8" stroke-opacity="0.12"/>
+<line x1="776" y1="108" x2="776" y2="666" stroke="#04202c" stroke-width="0.8" stroke-opacity="0.12"/>
+<line x1="888" y1="108" x2="888" y2="666" stroke="#04202c" stroke-width="0.8" stroke-opacity="0.12"/>
+<line x1="1000" y1="108" x2="1000" y2="666" stroke="#04202c" stroke-width="0.8" stroke-opacity="0.12"/>
+<line x1="1112" y1="108" x2="1112" y2="666" stroke="#04202c" stroke-width="0.8" stroke-opacity="0.12"/>
+<line x1="1224" y1="108" x2="1224" y2="666" stroke="#04202c" stroke-width="0.8" stroke-opacity="0.12"/>
+<line x1="32" y1="666" x2="1224" y2="666" stroke="#04202C" stroke-width="1"/>
+<line x1="32" y1="698" x2="1248" y2="698" stroke="#04202c" stroke-width="0.8" stroke-opacity="0.1"/>
+<text x="32" y="726" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">LEYENDA</text>
+<circle cx="142" cy="723" r="8" fill="#04202C"/>
+<text x="168" y="727" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">El documento atribuye a la norma este aspecto</text>
+<circle cx="522" cy="723" r="8" fill="#F7F8F7" stroke="#04202C" stroke-width="1.6"/>
+<text x="548" y="727" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Solo si el laboratorio opera en Europa</text>
+<rect x="838" y="715" width="28" height="16" rx="4" fill="#EAF0EC" stroke="#5B7065" stroke-width="1"/>
+<text x="878" y="727" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Norma que fija la obligación de notificar</text>
+</svg>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1280 1172" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="secuencia-flujo-lote-title secuencia-flujo-lote-desc" id="secuencia-flujo-lote-root">
+<title id="secuencia-flujo-lote-title">Secuencia: análisis de un caso y evaluación por lotes</title>
+<desc id="secuencia-flujo-lote-desc">Diagrama de secuencia con cinco participantes: navegador, API, Postgres, worker y Redis. En el escenario A, POST /api/flujo/analizar corre los diez pasos en la API, guarda un registro anónimo en analisis y devuelve 200 con la decisión pendiente. En el escenario B, POST /api/evaluacion crea la evaluación pendiente, encola la tarea en Redis y responde 202; el worker evalúa los doce casos, actualiza la fila y el navegador sondea GET /api/evaluacion/{id} hasta recibir el resultado.</desc>
+<defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #secuencia-flujo-lote-root { --color-paper: #F7F8F7; --color-ink: #04202C; --color-muted: #5B7065; --color-accent: #304040;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-title: 'Sora', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace; }
+      #secuencia-flujo-lote-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #secuencia-flujo-lote-root .diagram-container { width: 100%; overflow-x: auto; }
+      #secuencia-flujo-lote-root .pie { font-size: 0.85rem; line-height: 1.5; color: var(--color-muted); margin-top: 1rem; max-width: 70ch; }
+      @media print {
+#secuencia-flujo-lote-root .diagram-container { overflow-x: visible; }
+}</style>
+<marker id="secuencia-flujo-lote-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5B7065"/></marker>
+<marker id="secuencia-flujo-lote-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#04202C"/></marker>
+<marker id="secuencia-flujo-lote-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#304040"/></marker>
+<marker id="secuencia-flujo-lote-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#5B7065" stroke-width="1.2"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#F7F8F7"/>
+<rect x="24" y="100" width="1232" height="336" rx="4" fill="none" stroke="#04202c" stroke-width="1" stroke-opacity="0.22"/>
+<rect x="24" y="100" width="84.52" height="18" rx="2" fill="#F7F8F7" stroke="#04202c" stroke-width="1" stroke-opacity="0.22"/>
+<text x="66.26" y="112.5" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.12em">A · SÍNCRONO</text>
+<text x="120.52" y="113" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">POST /api/flujo/analizar</text>
+<text x="1248" y="113" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">pasa por Traefik: límite de 60 POST por minuto y cuerpo ≤ 16 KiB</text>
+<rect x="24" y="460" width="1232" height="616" rx="4" fill="none" stroke="#04202c" stroke-width="1" stroke-opacity="0.22"/>
+<rect x="24" y="460" width="78.81" height="18" rx="2" fill="#F7F8F7" stroke="#04202c" stroke-width="1" stroke-opacity="0.22"/>
+<text x="63.405" y="472.5" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.12em">B · EN LOTE</text>
+<text x="114.81" y="473" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">POST /api/evaluacion</text>
+<text x="1248" y="473" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">evaluación de los casos de muestra en el worker de Celery</text>
+<line x1="130" y1="76" x2="130" y2="1084" stroke="#04202c" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.20"/>
+<line x1="390" y1="76" x2="390" y2="1084" stroke="#04202c" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.20"/>
+<line x1="650" y1="76" x2="650" y2="1084" stroke="#04202c" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.20"/>
+<line x1="910" y1="76" x2="910" y2="1084" stroke="#04202c" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.20"/>
+<line x1="1170" y1="76" x2="1170" y2="1084" stroke="#04202c" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.20"/>
+<rect x="386" y="172" width="8" height="220" fill="#EAF0EC" stroke="#5B7065" stroke-width="0.8"/>
+<rect x="386" y="520" width="8" height="200" fill="#EAF0EC" stroke="#5B7065" stroke-width="0.8"/>
+<rect x="906" y="784" width="8" height="140" fill="#EAF0EC" stroke="#5B7065" stroke-width="0.8"/>
+<rect x="386" y="988" width="8" height="64" fill="#EAF0EC" stroke="#5B7065" stroke-width="0.8"/>
+<path d="M 130,172 H 386" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#secuencia-flujo-lote-arrow)"/>
+<rect x="195.25" y="151" width="129.5" height="15" rx="2" fill="#F7F8F7"/>
+<text x="260" y="162" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500" text-anchor="middle">POST /api/flujo/analizar</text>
+<text x="144" y="188" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">texto de 10 a 4000 caracteres, canal y</text>
+<text x="144" y="199" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">fecha de recepción</text>
+<path d="M 394,232 H 408 Q 414,232 414,238 V 250 Q 414,256 408,256 H 394" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#secuencia-flujo-lote-arrow)"/>
+<text x="426" y="242" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500">Corre los diez pasos del flujo</text>
+<text x="426" y="256" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">determinista; el texto no se guarda</text>
+<path d="M 394,312 H 650" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#secuencia-flujo-lote-arrow)"/>
+<rect x="469.375" y="291" width="101.25" height="15" rx="2" fill="#F7F8F7"/>
+<text x="520" y="302" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500" text-anchor="middle">INSERT en analisis</text>
+<text x="404" y="328" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">solo agregados anónimos; si falla, se</text>
+<text x="404" y="339" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">registra y el resultado se entrega igual</text>
+<path d="M 386,392 H 130" fill="none" stroke="#04202C" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#secuencia-flujo-lote-arrow-accent)"/>
+<rect x="171.875" y="371" width="176.25" height="15" rx="2" fill="#F7F8F7"/>
+<text x="260" y="382" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500" text-anchor="middle">200 · resultado de los diez pasos</text>
+<text x="376" y="408" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">la decisión queda pendiente: la toma el</text>
+<text x="376" y="419" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">especialista</text>
+<path d="M 130,520 H 386" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#secuencia-flujo-lote-arrow)"/>
+<rect x="200.375" y="499" width="119.25" height="15" rx="2" fill="#F7F8F7"/>
+<text x="260" y="510" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500" text-anchor="middle">POST /api/evaluacion</text>
+<text x="144" y="536" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">el portal inicia el lote</text>
+<path d="M 394,588 H 650" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#secuencia-flujo-lote-arrow)"/>
+<rect x="455.375" y="567" width="129.25" height="15" rx="2" fill="#F7F8F7"/>
+<text x="520" y="578" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500" text-anchor="middle">INSERT en evaluaciones</text>
+<text x="404" y="604" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">estado «pendiente»</text>
+<path d="M 394,652 H 1170" fill="none" stroke="#5B7065" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#secuencia-flujo-lote-arrow-open)"/>
+<rect x="1001.62" y="631" width="76.75" height="15" rx="2" fill="#F7F8F7"/>
+<text x="1040" y="642" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500" text-anchor="middle">apply_async</text>
+<text x="404" y="668" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">task_id = id de la evaluación</text>
+<path d="M 386,716 H 130" fill="none" stroke="#5B7065" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#secuencia-flujo-lote-arrow)"/>
+<rect x="212.5" y="695" width="95" height="15" rx="2" fill="#F7F8F7"/>
+<text x="260" y="706" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500" text-anchor="middle">202 · id y estado</text>
+<text x="376" y="732" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">responde sin esperar el cálculo</text>
+<path d="M 1170,784 H 914" fill="none" stroke="#5B7065" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#secuencia-flujo-lote-arrow-open)"/>
+<rect x="994.625" y="763" width="90.75" height="15" rx="2" fill="#F7F8F7"/>
+<text x="1040" y="774" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500" text-anchor="middle">entrega la tarea</text>
+<text x="1156" y="800" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">acks tardíos: se confirma al terminar</text>
+<path d="M 914,836 H 928 Q 934,836 934,842 V 854 Q 934,860 928,860 H 914" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#secuencia-flujo-lote-arrow)"/>
+<text x="946" y="846" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500">Evalúa los 12 casos de muestra</text>
+<text x="946" y="860" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">límite de 60 s por tarea</text>
+<path d="M 906,916 H 650" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#secuencia-flujo-lote-arrow)"/>
+<rect x="712.75" y="895" width="134.5" height="15" rx="2" fill="#F7F8F7"/>
+<text x="780" y="906" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500" text-anchor="middle">UPDATE en evaluaciones</text>
+<text x="896" y="932" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">completada, con resultado y duración</text>
+<path d="M 130,988 H 386" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#secuencia-flujo-lote-arrow)"/>
+<rect x="192.5" y="967" width="135" height="15" rx="2" fill="#F7F8F7"/>
+<text x="260" y="978" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500" text-anchor="middle">GET /api/evaluacion/{id}</text>
+<text x="144" y="1004" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">el navegador sondea cada 0.7 s hasta</text>
+<text x="144" y="1015" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">«completada»</text>
+<path d="M 386,1048 H 130" fill="none" stroke="#5B7065" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#secuencia-flujo-lote-arrow)"/>
+<rect x="194.625" y="1027" width="130.75" height="15" rx="2" fill="#F7F8F7"/>
+<text x="260" y="1038" fill="#04202C" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500" text-anchor="middle">200 · estado y métricas</text>
+<rect x="56" y="24" width="148" height="52" rx="6" fill="#F7F8F7"/>
+<rect x="56" y="24" width="148" height="52" rx="6" fill="#04202c" stroke="#04202c" stroke-width="1" stroke-dasharray="4,3" fill-opacity="0.03" stroke-opacity="0.35"/>
+<text x="130" y="46" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Navegador</text>
+<text x="130" y="63" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">Angular 22</text>
+<rect x="316" y="24" width="148" height="52" rx="6" fill="#F7F8F7"/>
+<rect x="316" y="24" width="148" height="52" rx="6" fill="#EAF0EC" stroke="#04202C" stroke-width="1.6"/>
+<text x="390" y="46" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">API</text>
+<text x="390" y="63" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">FastAPI :8000</text>
+<rect x="576" y="24" width="148" height="52" rx="6" fill="#F7F8F7"/>
+<rect x="576" y="24" width="148" height="52" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="650" y="46" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Postgres</text>
+<text x="650" y="63" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">Supabase · pulsofv</text>
+<rect x="836" y="24" width="148" height="52" rx="6" fill="#F7F8F7"/>
+<rect x="836" y="24" width="148" height="52" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="910" y="46" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Worker</text>
+<text x="910" y="63" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">Celery 5.6</text>
+<rect x="1096" y="24" width="148" height="52" rx="6" fill="#F7F8F7"/>
+<rect x="1096" y="24" width="148" height="52" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="1170" y="46" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Redis</text>
+<text x="1170" y="63" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">pulsofv_redis</text>
+<line x1="32" y1="1108" x2="1248" y2="1108" stroke="#04202c" stroke-width="0.8" stroke-opacity="0.1"/>
+<text x="32" y="1136" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">LEYENDA</text>
+<line x1="128" y1="1133" x2="156" y2="1133" stroke="#5B7065" stroke-width="1.2" marker-end="url(#secuencia-flujo-lote-arrow)"/>
+<text x="168" y="1137" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Llamada</text>
+<line x1="248" y1="1133" x2="276" y2="1133" stroke="#5B7065" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#secuencia-flujo-lote-arrow)"/>
+<text x="288" y="1137" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Respuesta</text>
+<line x1="380" y1="1133" x2="408" y2="1133" stroke="#5B7065" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#secuencia-flujo-lote-arrow-open)"/>
+<text x="420" y="1137" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Mensaje asíncrono por la cola</text>
+<line x1="660" y1="1133" x2="688" y2="1133" stroke="#04202C" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#secuencia-flujo-lote-arrow-accent)"/>
+<text x="700" y="1137" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Respuesta con el resultado del flujo</text>
+</svg>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flujo de entrada de casos: de la comunicación al especialista</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --color-paper: #F7F8F7; --color-ink: #04202C; --color-muted: #5B7065; --color-accent: #304040;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-title: 'Sora', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink);
+  min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 1rem; }
+.frame { max-width: 1280px; width: 100%; }
+.diagram-container { width: 100%; overflow-x: auto; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+h1 { font-family: var(--font-title); font-size: clamp(1.4rem, 2vw + 0.75rem, 1.9rem); font-weight: 600;
+  letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+.pie { font-size: 0.85rem; line-height: 1.5; color: var(--color-muted); margin-top: 1rem; max-width: 70ch; }
+svg { width: 100%; min-width: 1280px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Diagrama de flujo · Pulso FV</p>
+<h1>Flujo de entrada de casos: de la comunicación al especialista</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 1280 590" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flujo-entrada-casos-title flujo-entrada-casos-desc">
+<title id="flujo-entrada-casos-title">Flujo de entrada de casos: de la comunicación al especialista</title>
+<desc id="flujo-entrada-casos-desc">Diagrama de flujo de diez pasos. Una comunicación entra a la cola, se ocultan los datos personales con IA y un clasificador decide si hay una posible reacción adversa; si no la hay, va al muestreo humano de descartes. Si la hay, la IA extrae entidades, revisa los cuatro criterios mínimos y sugiere la gravedad; el sistema busca duplicados y calcula el plazo; el especialista revisa y decide, y sus correcciones alimentan la mejora continua.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5B7065"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#04202C"/></marker>
+<marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#304040"/></marker>
+<marker id="arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#5B7065" stroke-width="1.2"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#F7F8F7"/>
+<path d="M 220,136 H 292" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 476,136 H 548" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 732,136 H 804" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 988,136 H 1060" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="738.5" y="116" width="59" height="12" rx="2" fill="#F7F8F7"/><text x="768" y="125" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SÍ O DUDA</text>
+<path d="M 640.0,188 V 232" fill="none" stroke="#5B7065" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="648" y="202" width="64" height="12" rx="2" fill="#F7F8F7"/><text x="680" y="211" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SIN EVENTO</text>
+<path d="M 1152.0,188 V 347 Q 1152.0,355 1144.0,355 H 136.0 Q 128.0,355 128.0,363 V 387" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 220,440.5 H 292" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 476,440.5 H 548" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 732,440.5 H 804" fill="none" stroke="#04202C" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<path d="M 988,440.5 H 1060" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="746.5" y="420.5" width="43" height="12" rx="2" fill="#F7F8F7"/><text x="768" y="429.5" fill="#04202C" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REVISA</text>
+<rect x="36" y="84" width="184" height="104" rx="6" fill="#F7F8F7"/>
+<rect x="36" y="84" width="184" height="104" rx="6" fill="#FFFFFF" stroke="#5B7065" stroke-width="1"/>
+<rect x="44" y="92" width="65" height="12" rx="2" fill="transparent" stroke="#5B7065" stroke-width="0.8"/><text x="76.5" y="101" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">1 · SISTEMA</text>
+<text x="48" y="120" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Recepción en la cola de</text>
+<text x="48" y="135" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">entrada</text>
+<text x="48" y="152" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">Conectores de canal y cola de</text>
+<text x="48" y="163" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">entrada</text>
+<rect x="292" y="84" width="184" height="104" rx="6" fill="#F7F8F7"/>
+<rect x="292" y="84" width="184" height="104" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="292" y="98" width="3" height="76" fill="#04202C"/>
+<rect x="300" y="92" width="41" height="12" rx="2" fill="#04202C"/><text x="320.5" y="101" fill="#FFFFFF" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">2 · IA</text>
+<text x="304" y="120" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Transcripción y datos</text>
+<text x="304" y="135" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">personales</text>
+<text x="304" y="152" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">Azure AI Speech (llamadas) y</text>
+<text x="304" y="163" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">Azure AI Language: PII</text>
+<rect x="804" y="84" width="184" height="104" rx="6" fill="#F7F8F7"/>
+<rect x="804" y="84" width="184" height="104" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="804" y="98" width="3" height="76" fill="#04202C"/>
+<rect x="812" y="92" width="50" height="12" rx="2" fill="#04202C"/><text x="837" y="101" fill="#FFFFFF" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">4.1 · IA</text>
+<text x="816" y="120" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Extracción de entidades</text>
+<text x="816" y="137" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">Text Analytics for health</text>
+<rect x="1060" y="84" width="184" height="104" rx="6" fill="#F7F8F7"/>
+<rect x="1060" y="84" width="184" height="104" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="1060" y="98" width="3" height="76" fill="#04202C"/>
+<rect x="1068" y="92" width="50" height="12" rx="2" fill="#04202C"/><text x="1093" y="101" fill="#FFFFFF" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">4.2 · IA</text>
+<text x="1072" y="120" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Los cuatro criterios</text>
+<text x="1072" y="135" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">mínimos</text>
+<text x="1072" y="152" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">Azure OpenAI (salida</text>
+<text x="1072" y="163" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">estructurada)</text>
+<polygon points="640.0,84 732,136.0 640.0,188 548,136.0" fill="#F7F8F7"/>
+<polygon points="640.0,84 732,136.0 640.0,188 548,136.0" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="556" y="92" width="41" height="12" rx="2" fill="#04202C"/><text x="576.5" y="101" fill="#FFFFFF" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">3 · IA</text>
+<text x="640" y="134" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">¿Posible reacción</text>
+<text x="640" y="150" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">adversa?</text>
+<text x="640" y="74" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">Azure AI Language: clasificación personalizada</text>
+<rect x="36" y="387" width="184" height="107" rx="6" fill="#F7F8F7"/>
+<rect x="36" y="387" width="184" height="107" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="36" y="401" width="3" height="79" fill="#04202C"/>
+<rect x="44" y="395" width="50" height="12" rx="2" fill="#04202C"/><text x="69" y="404" fill="#FFFFFF" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">4.3 · IA</text>
+<text x="48" y="423" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Gravedad sugerida</text>
+<text x="48" y="440" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">Azure OpenAI (salida</text>
+<text x="48" y="451" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">estructurada)</text>
+<rect x="292" y="387" width="184" height="107" rx="6" fill="#F7F8F7"/>
+<rect x="292" y="387" width="184" height="107" rx="6" fill="#FFFFFF" stroke="#5B7065" stroke-width="1"/>
+<rect x="300" y="395" width="75" height="12" rx="2" fill="transparent" stroke="#5B7065" stroke-width="0.8"/><text x="337.5" y="404" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">4.4 · SISTEMA</text>
+<text x="304" y="423" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Posible duplicado</text>
+<text x="304" y="440" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">Base de seguridad (Oracle Argus</text>
+<text x="304" y="451" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">Safety o equivalente)</text>
+<rect x="548" y="387" width="184" height="107" rx="6" fill="#F7F8F7"/>
+<rect x="548" y="387" width="184" height="107" rx="6" fill="#FFFFFF" stroke="#5B7065" stroke-width="1"/>
+<rect x="556" y="395" width="75" height="12" rx="2" fill="transparent" stroke="#5B7065" stroke-width="0.8"/><text x="593.5" y="404" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">4.5 · SISTEMA</text>
+<text x="560" y="423" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Plazo de notificación</text>
+<text x="560" y="440" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">Reglas de plazo</text>
+<text x="560" y="451" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">(NOM-220-SSA1-2016)</text>
+<rect x="804" y="387" width="184" height="107" rx="6" fill="#F7F8F7"/>
+<rect x="804" y="387" width="184" height="107" rx="6" fill="#EAF0EC" stroke="#04202C" stroke-width="1.6"/>
+<rect x="812" y="395" width="65" height="12" rx="2" fill="#304040"/><text x="844.5" y="404" fill="#FFFFFF" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">5 · PERSONA</text>
+<text x="816" y="423" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Revisión humana</text>
+<text x="816" y="438" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">obligatoria</text>
+<text x="816" y="455" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">Base de seguridad · aceptar,</text>
+<text x="816" y="466" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">corregir o rechazar</text>
+<rect x="1060" y="387" width="184" height="107" rx="6" fill="#F7F8F7"/>
+<rect x="1060" y="387" width="184" height="107" rx="6" fill="#FFFFFF" stroke="#5B7065" stroke-width="1"/>
+<rect x="1068" y="395" width="65" height="12" rx="2" fill="transparent" stroke="#5B7065" stroke-width="0.8"/><text x="1100.5" y="404" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">6 · SISTEMA</text>
+<text x="1072" y="423" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Mejora continua</text>
+<text x="1072" y="440" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">Azure Machine Learning y</text>
+<text x="1072" y="451" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace">Power BI</text>
+<text x="1072" y="467" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">recibe las correcciones del</text>
+<text x="1072" y="480" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">especialista</text>
+<rect x="548" y="232" width="184" height="95" rx="6" fill="#F7F8F7"/>
+<rect x="548" y="232" width="184" height="95" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="556" y="240" width="103" height="12" rx="2" fill="#304040"/><text x="607.5" y="249" fill="#FFFFFF" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">DESCARTES · PERSONA</text>
+<text x="560" y="268" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Muestreo humano de</text>
+<text x="560" y="283" fill="#04202C" font-size="12.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">descartes</text>
+<text x="560" y="300" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">no se borra: va al muestreo</text>
+<text x="560" y="313" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">periódico</text>
+<line x1="32" y1="526" x2="1248" y2="526" stroke="rgba(4,32,44,0.1)" stroke-width="0.8"/>
+<text x="32" y="554" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">LEYENDA</text>
+<rect x="128" y="543" width="28" height="16" rx="4" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/><rect x="128" y="547" width="3" height="8" fill="#04202C"/>
+<text x="168" y="555" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Servicio de IA propone</text>
+<rect x="332" y="543" width="28" height="16" rx="4" fill="#FFFFFF" stroke="#5B7065" stroke-width="1"/>
+<text x="372" y="555" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Sistema: reglas y base de seguridad, sin IA</text>
+<rect x="648" y="543" width="28" height="16" rx="4" fill="#EAF0EC" stroke="#04202C" stroke-width="1.6"/>
+<text x="688" y="555" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Decide la persona</text>
+<line x1="812" y1="551" x2="840" y2="551" stroke="#5B7065" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="852" y="555" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Camino de lo que no es un caso</text>
+</svg>
+</div>
+<p class="pie">Los diez pasos del flujo de entrada: la IA propone en los pasos 2 a 4.3, el sistema aplica reglas y compara con la base en los pasos 1, 4.4, 4.5 y 6, y solo la persona decide en el paso 5. Un mensaje sin evento no se borra.</p>
+</div>
+</body>
+</html>

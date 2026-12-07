@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lienzo del caso de uso: los siete elementos de Pulso FV</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --color-paper: #F7F8F7; --color-ink: #04202C; --color-muted: #5B7065; --color-accent: #304040;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-title: 'Sora', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink);
+  min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 1rem; }
+.frame { max-width: 1280px; width: 100%; }
+.diagram-container { width: 100%; overflow-x: auto; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+h1 { font-family: var(--font-title); font-size: clamp(1.4rem, 2vw + 0.75rem, 1.9rem); font-weight: 600;
+  letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+.pie { font-size: 0.85rem; line-height: 1.5; color: var(--color-muted); margin-top: 1rem; max-width: 70ch; }
+svg { width: 100%; min-width: 1280px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Lienzo de la propuesta · Pulso FV</p>
+<h1>Lienzo del caso de uso: los siete elementos de Pulso FV</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 1280 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lienzo-propuesta-title lienzo-propuesta-desc">
+<title id="lienzo-propuesta-title">Lienzo del caso de uso: los siete elementos de Pulso FV</title>
+<desc id="lienzo-propuesta-desc">Lienzo de la propuesta con siete elementos: socios y proveedores, actividades principales, recursos y herramientas de IA, propuesta de valor añadido por la IA (al centro), clientes y usuarios, canales de implementación y experiencia del cliente.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5B7065"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#04202C"/></marker>
+<marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#304040"/></marker>
+<marker id="arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#5B7065" stroke-width="1.2"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#F7F8F7"/>
+<text x="32" y="32" fill="#5B7065" font-size="8.5" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">LOS SIETE ELEMENTOS DEL LIENZO DEL CASO DE USO</text>
+<rect x="32" y="56" width="232" height="548" rx="6" fill="#F7F8F7"/>
+<rect x="32" y="56" width="232" height="548" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="40" y="64" width="22" height="12" rx="2" fill="transparent" stroke="#04202C" stroke-width="0.8"/><text x="51" y="73" fill="#04202C" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">01</text>
+<text x="48" y="96" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Socios y proveedores</text>
+<circle cx="50" cy="116.5" r="1.7" fill="#5B7065"/>
+<text x="60" y="120" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Microsoft Azure: nube y servicios de</text>
+<text x="60" y="134" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">IA</text>
+<circle cx="50" cy="151.5" r="1.7" fill="#5B7065"/>
+<text x="60" y="155" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Proveedor de la base de seguridad (p.</text>
+<text x="60" y="169" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">ej. Oracle Argus Safety o equivalente)</text>
+<circle cx="50" cy="186.5" r="1.7" fill="#5B7065"/>
+<text x="60" y="190" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">MSSO de MedDRA: licencia del</text>
+<text x="60" y="204" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">diccionario</text>
+<circle cx="50" cy="221.5" r="1.7" fill="#5B7065"/>
+<text x="60" y="225" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Proveedor del centro de contacto</text>
+<circle cx="50" cy="242.5" r="1.7" fill="#5B7065"/>
+<text x="60" y="246" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Calidad, TI, Jurídico y Privacidad</text>
+<circle cx="50" cy="263.5" r="1.7" fill="#5B7065"/>
+<text x="60" y="267" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">COFEPRIS, autoridad receptora</text>
+<rect x="280" y="56" width="232" height="294" rx="6" fill="#F7F8F7"/>
+<rect x="280" y="56" width="232" height="294" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="288" y="64" width="22" height="12" rx="2" fill="transparent" stroke="#04202C" stroke-width="0.8"/><text x="299" y="73" fill="#04202C" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">02</text>
+<text x="296" y="96" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Actividades principales</text>
+<circle cx="298" cy="116.5" r="1.7" fill="#5B7065"/>
+<text x="308" y="120" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Ingestar y transcribir comunicaciones</text>
+<circle cx="298" cy="137.5" r="1.7" fill="#5B7065"/>
+<text x="308" y="141" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Ocultar datos personales</text>
+<text x="308" y="155" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">innecesarios</text>
+<circle cx="298" cy="172.5" r="1.7" fill="#5B7065"/>
+<text x="308" y="176" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Clasificar si hay una posible reacción</text>
+<text x="308" y="190" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">adversa</text>
+<circle cx="298" cy="207.5" r="1.7" fill="#5B7065"/>
+<text x="308" y="211" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Extraer entidades clínicas</text>
+<circle cx="298" cy="228.5" r="1.7" fill="#5B7065"/>
+<text x="308" y="232" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Proponer el borrador de caso y su</text>
+<text x="308" y="246" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">codificación</text>
+<circle cx="298" cy="263.5" r="1.7" fill="#5B7065"/>
+<text x="308" y="267" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Priorizar por gravedad y plazo</text>
+<circle cx="298" cy="284.5" r="1.7" fill="#5B7065"/>
+<text x="308" y="288" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Revisar y decidir</text>
+<circle cx="298" cy="305.5" r="1.7" fill="#5B7065"/>
+<text x="308" y="309" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Medir el desempeño y recalibrar los</text>
+<text x="308" y="323" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">modelos</text>
+<rect x="280" y="366" width="232" height="238" rx="6" fill="#F7F8F7"/>
+<rect x="280" y="366" width="232" height="238" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="288" y="374" width="22" height="12" rx="2" fill="transparent" stroke="#04202C" stroke-width="0.8"/><text x="299" y="383" fill="#04202C" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">03</text>
+<text x="296" y="406" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Recursos y herramientas de IA</text>
+<circle cx="298" cy="426.5" r="1.7" fill="#5B7065"/>
+<text x="308" y="430" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Azure AI Speech: voz a texto</text>
+<circle cx="298" cy="447.5" r="1.7" fill="#5B7065"/>
+<text x="308" y="451" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Azure AI Language: datos personales,</text>
+<text x="308" y="465" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">clasificación personalizada y Text</text>
+<text x="308" y="479" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Analytics for health</text>
+<circle cx="298" cy="496.5" r="1.7" fill="#5B7065"/>
+<text x="308" y="500" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Azure OpenAI con salida estructurada</text>
+<circle cx="298" cy="517.5" r="1.7" fill="#5B7065"/>
+<text x="308" y="521" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Azure Machine Learning: registro y</text>
+<text x="308" y="535" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">monitoreo de modelos</text>
+<circle cx="298" cy="552.5" r="1.7" fill="#5B7065"/>
+<text x="308" y="556" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Histórico de casos ya evaluados</text>
+<circle cx="298" cy="573.5" r="1.7" fill="#5B7065"/>
+<text x="308" y="577" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Especialistas de farmacovigilancia</text>
+<rect x="528" y="56" width="248" height="548" rx="6" fill="#F7F8F7"/>
+<rect x="528" y="56" width="248" height="548" rx="6" fill="#EAF0EC" stroke="#04202C" stroke-width="1.6"/>
+<rect x="536" y="64" width="22" height="12" rx="2" fill="#04202C"/><text x="547" y="73" fill="#FFFFFF" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">04</text>
+<text x="544" y="96" fill="#04202C" font-size="13.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Propuesta de valor añadido por</text>
+<text x="544" y="112" fill="#04202C" font-size="13.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">la IA</text>
+<circle cx="546" cy="132.5" r="1.7" fill="#5B7065"/>
+<text x="556" y="136" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif">Ninguna sospecha se queda sin leer</text>
+<circle cx="546" cy="154.5" r="1.7" fill="#5B7065"/>
+<text x="556" y="158" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif">Cada caso llega estructurado, con su</text>
+<text x="556" y="173" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif">fragmento de evidencia resaltado</text>
+<circle cx="546" cy="191.5" r="1.7" fill="#5B7065"/>
+<text x="556" y="195" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif">Codificación sugerida y prioridad por</text>
+<text x="556" y="210" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif">gravedad y plazo</text>
+<circle cx="546" cy="228.5" r="1.7" fill="#5B7065"/>
+<text x="556" y="232" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif">La decisión humana queda registrada</text>
+<text x="556" y="247" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif">y es auditable</text>
+<rect x="792" y="56" width="232" height="259" rx="6" fill="#F7F8F7"/>
+<rect x="792" y="56" width="232" height="259" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="800" y="64" width="22" height="12" rx="2" fill="transparent" stroke="#04202C" stroke-width="0.8"/><text x="811" y="73" fill="#04202C" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">07</text>
+<text x="808" y="96" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Experiencia del cliente</text>
+<circle cx="810" cy="116.5" r="1.7" fill="#5B7065"/>
+<text x="820" y="120" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Acuse inmediato a quien notifica</text>
+<circle cx="810" cy="137.5" r="1.7" fill="#5B7065"/>
+<text x="820" y="141" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Si faltan datos, una solicitud de</text>
+<text x="820" y="155" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">seguimiento precisa en lugar de un</text>
+<text x="820" y="169" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">cuestionario genérico</text>
+<circle cx="810" cy="186.5" r="1.7" fill="#5B7065"/>
+<text x="820" y="190" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">El especialista revisa casos</text>
+<text x="820" y="204" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">prellenados con evidencia: acepta,</text>
+<text x="820" y="218" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">corrige o rechaza</text>
+<circle cx="810" cy="235.5" r="1.7" fill="#5B7065"/>
+<text x="820" y="239" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Su corrección mejora el sistema</text>
+<rect x="792" y="331" width="232" height="273" rx="6" fill="#F7F8F7"/>
+<rect x="792" y="331" width="232" height="273" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="800" y="339" width="22" height="12" rx="2" fill="transparent" stroke="#04202C" stroke-width="0.8"/><text x="811" y="348" fill="#04202C" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">06</text>
+<text x="808" y="371" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Canales de implementación</text>
+<circle cx="810" cy="391.5" r="1.7" fill="#5B7065"/>
+<text x="820" y="395" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Bandeja de trabajo integrada en la</text>
+<text x="820" y="409" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">base de seguridad</text>
+<circle cx="810" cy="426.5" r="1.7" fill="#5B7065"/>
+<text x="820" y="430" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Conectores con el correo corporativo,</text>
+<text x="820" y="444" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">el centro de contacto, el formulario</text>
+<text x="820" y="458" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">web y la aplicación de la fuerza de</text>
+<text x="820" y="472" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">ventas</text>
+<circle cx="810" cy="489.5" r="1.7" fill="#5B7065"/>
+<text x="820" y="493" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Tablero en Power BI</text>
+<circle cx="810" cy="510.5" r="1.7" fill="#5B7065"/>
+<text x="820" y="514" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Alertas por los canales internos</text>
+<text x="820" y="528" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">aprobados</text>
+<rect x="1040" y="56" width="208" height="548" rx="6" fill="#F7F8F7"/>
+<rect x="1040" y="56" width="208" height="548" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="1048" y="64" width="22" height="12" rx="2" fill="transparent" stroke="#04202C" stroke-width="0.8"/><text x="1059" y="73" fill="#04202C" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">05</text>
+<text x="1056" y="96" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Clientes y usuarios</text>
+<text x="1056" y="124" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.12em">USUARIOS DIRECTOS</text>
+<circle cx="1058" cy="134.5" r="1.7" fill="#5B7065"/>
+<text x="1068" y="138" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Especialistas y responsable</text>
+<text x="1068" y="152" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">sanitario de farmacovigilancia</text>
+<circle cx="1058" cy="169.5" r="1.7" fill="#5B7065"/>
+<text x="1068" y="173" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Calidad y Asuntos Regulatorios</text>
+<text x="1056" y="204" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.12em">BENEFICIARIOS</text>
+<circle cx="1058" cy="214.5" r="1.7" fill="#5B7065"/>
+<text x="1068" y="218" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">Pacientes, médicos y</text>
+<text x="1068" y="232" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">farmacéuticos que notifican</text>
+<circle cx="1058" cy="249.5" r="1.7" fill="#5B7065"/>
+<text x="1068" y="253" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">La autoridad sanitaria, que</text>
+<text x="1068" y="267" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">recibe casos más completos y a</text>
+<text x="1068" y="281" fill="#4A5D53" font-size="10.5" font-family="'DM Sans', system-ui, sans-serif">tiempo</text>
+<line x1="32" y1="636" x2="1248" y2="636" stroke="rgba(4,32,44,0.1)" stroke-width="0.8"/>
+<text x="32" y="664" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">LEYENDA</text>
+<rect x="128" y="653" width="28" height="16" rx="4" fill="#EAF0EC" stroke="#04202C" stroke-width="1.6"/>
+<text x="168" y="665" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Lo que aporta la IA: el elemento central</text>
+<rect x="428" y="653" width="28" height="16" rx="4" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="468" y="665" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Los otros seis elementos; el número es el del documento</text>
+</svg>
+</div>
+<p class="pie">Los siete elementos del lienzo, con la propuesta de valor de la IA al centro: estructurar y priorizar para que el especialista decida con evidencia, sin que ninguna sospecha se quede sin leer.</p>
+</div>
+</body>
+</html>
