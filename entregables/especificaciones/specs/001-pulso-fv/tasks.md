@@ -92,7 +92,7 @@ página o componente), `fuente/`, `db/migraciones/`, `scripts/`, `deploy/`.
 **Goal**: C1, C3 y C4 con el texto exacto del documento. **Independent Test**: comparación con el .pdf entregado.
 
 - [X] T037 [US2] `GET /api/contenido` y `GET /api/resumen`: contenido sin los casos, canales, conteos y cumplimiento
-- [X] T038 [P] [US2] `paginas/resumen.ts`: portada, tres párrafos del resumen ejecutivo, KPI (8 herramientas, 6 pasos, 21 referencias, 12 casos), mapa de la rúbrica con enlace a cada página y acceso directo al simulador
+- [X] T038 [P] [US2] `paginas/resumen.ts`: portada, tres párrafos del resumen ejecutivo, KPI (8 herramientas, 6 pasos, 17 referencias, 12 casos), mapa de la rúbrica con enlace a cada página y acceso directo al simulador
 - [X] T039 [P] [US2] `paginas/propuesta.ts`: introducción, problema y propuesta de valor, tal cual
 - [X] T040 [P] [US2] `paginas/lienzo.ts`: los siete elementos del lienzo
 - [X] T041 [P] [US2] `paginas/herramientas.ts`: las ocho herramientas con técnica o función, motivo de elección, introducción y alternativas de proveedor
@@ -108,7 +108,7 @@ página o componente), `fuente/`, `db/migraciones/`, `scripts/`, `deploy/`.
 
 - [X] T047 [P] [US3] `paginas/regulacion.ts`: obligaciones en México, marcos voluntarios y aplicación condicionada en la Unión Europea, con el texto del documento y los seis riesgos y controles de la Tabla 3 (FR-005)
 - [X] T048 [P] [US3] `paginas/plan.ts`: cinco etapas sin fechas ni costos, cuatro indicadores contra línea base, cuatro mejoras y las conclusiones (FR-006)
-- [X] T049 [P] [US3] `paginas/referencias.ts`: las 21 referencias en APA con cursivas y 19 enlaces
+- [X] T049 [P] [US3] `paginas/referencias.ts`: las 17 referencias en APA con cursivas y 15 enlaces
 - [X] T050 [US3] Enlaces cruzados: cada riesgo y cada norma apuntan al paso del simulador donde se ve su control
 
 ---

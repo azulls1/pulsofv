@@ -21,7 +21,7 @@ Este repositorio contiene **dos niveles que nunca se mezclan**:
 
 | Capa | Qué es | Estado | Identificadores |
 |---|---|---|---|
-| **A · El documento académico** (producto entregable) | La propuesta de caso de uso: resumen ejecutivo, introducción, problema y lienzo de 7 elementos, 8 herramientas de mercado, arquitectura en cuatro capas con seis pasos de flujo, regulación y ética con seis riesgos, plan en cinco etapas, conclusiones y 21 referencias APA. Fuente única: `fuente/contenido.py`. | **Resuelto y entregado** en el .docx/.pdf (10 páginas como máximo) | Apartados 1–7, Tablas 1–3, Figura 1, criterios `C1…C5` |
+| **A · El documento académico** (producto entregable) | La propuesta de caso de uso: resumen ejecutivo, introducción, problema y lienzo de 7 elementos, 8 herramientas de mercado, arquitectura en cuatro capas con seis pasos de flujo, regulación y ética con seis riesgos, plan en cinco etapas, conclusiones y 17 referencias APA. Fuente única: `fuente/contenido.py`. | **Resuelto y entregado** en el .docx/.pdf (10 páginas como máximo) | Apartados 1–7, Tablas 1–3, Figura 1, criterios `C1…C5` |
 | **B · El portal Pulso FV** (este software) | La aplicación web que **presenta** la capa A, **comprueba** el enunciado y la rúbrica contra el documento entregado y **demuestra** el diseño con un simulador del flujo. Se construye con desarrollo guiado por especificaciones (Spec Kit) y el método BMad de planeación ágil. | Implementado | `US1…US6`, `FR-xxx`, `SC-xxx`, `T0xx`, épicas `N.M` |
 
 Lo que el portal **agrega** y el documento no tiene —el **simulador del flujo**, los **casos de muestra
@@ -58,9 +58,8 @@ documento como si fuera trabajo del portal.
   la simulación solo ilustra el diseño. Los términos de reacción en inglés son una codificación **sugerida
   de ejemplo**: la valida el diccionario MedDRA con licencia, que el portal no incluye.
 - Todo parámetro que el documento no fija se declara como **parámetro de demostración**: el plazo de
-  notificación de un caso grave es de 15 días naturales *como parámetro*, porque el documento solo dice
-  «días naturales desde que la empresa conoce el caso»; el valor vigente lo confirma el responsable
-  sanitario con el texto de la NOM-220-SSA1-2016.
+  notificación de un caso grave usa 15 días naturales desde la recepción en la demostración. El documento
+  identifica aparte el día cero regulatorio, cuando el responsable de notificar conoce el caso.
 - La evaluación en lote mide al propio simulador sobre casos sintéticos con la etiqueta que se escribió a
   mano en cada uno; no es el desempeño de un sistema real, y el documento no promete cifras antes del piloto.
 

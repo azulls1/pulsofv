@@ -130,7 +130,7 @@ El visitante lee, tal cual, lo que el documento propone.
 
 As a profesora evaluadora, I want un resumen con el mapa de la rúbrica, So that llegue a cada criterio en un clic.
 
-**Given** el contenido **When** se abre *Resumen* **Then** se ven la portada, el resumen ejecutivo, los KPI (8 herramientas, 6 pasos, 21 referencias, 12 casos) y el mapa de la rúbrica con enlace a cada página **And** cada texto viene de la API.
+**Given** el contenido **When** se abre *Resumen* **Then** se ven la portada, el resumen ejecutivo, los KPI (8 herramientas, 6 pasos, 17 referencias, 12 casos) y el mapa de la rúbrica con enlace a cada página **And** cada texto viene de la API.
 
 ### Story 3.2: Propuesta, lienzo, herramientas y arquitectura
 
@@ -142,7 +142,7 @@ As a profesora evaluadora, I want ver el problema, el lienzo de siete elementos,
 
 As a profesora evaluadora, I want ver las obligaciones en México y distinguirlas de los marcos voluntarios, los seis riesgos con su control, el plan por etapas y las referencias, So that califique C2 y C5.
 
-**Given** `/regulacion`, `/plan` y `/referencias` **When** se abren **Then** se ven las obligaciones en México, los marcos voluntarios y la aplicación condicionada en la Unión Europea, la tabla de seis riesgos y controles, cinco etapas sin fechas ni costos, cuatro indicadores y 21 referencias en APA 7.
+**Given** `/regulacion`, `/plan` y `/referencias` **When** se abren **Then** se ven las obligaciones en México, los marcos voluntarios y la aplicación condicionada en la Unión Europea, la tabla de seis riesgos y controles, cinco etapas sin fechas ni costos, cuatro indicadores y 17 referencias en APA 7.
 
 ## Epic 4: Cumplimiento
 
@@ -152,7 +152,7 @@ El alumno comprueba antes de entregar que el documento cumple el enunciado y la 
 
 As a alumno, I want 26 comprobaciones contra el .docx y el .pdf, So that detecte una divergencia antes del cierre.
 
-**Given** el contenido y el documento entregado **When** se llama a `/api/cumplimiento` **Then** 26 de 26 cumplen, con las páginas, la fuente, el tamaño y el interlineado efectivo del cuerpo leídos del archivo, con un aviso informativo sobre tablas y referencias **And** si una sección deja de coincidir, P.1 falla con la evidencia.
+**Given** el contenido y el documento entregado **When** se llama a `/api/cumplimiento` **Then** 26 de 26 cumplen, con las páginas, la fuente, el tamaño y el interlineado efectivo del cuerpo y las referencias leídos del archivo, con un aviso informativo sobre el tamaño de las tablas **And** si una sección deja de coincidir, P.1 falla con la evidencia.
 
 ### Story 4.2: Página Cumplimiento
 

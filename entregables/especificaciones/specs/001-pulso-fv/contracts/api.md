@@ -70,7 +70,7 @@ El contenido de `pulsofv.contenido` **sin** `casos` (véase `/casos`), más `act
 ```json
 {
   "portada": { "…": "…" }, "resumen": ["…"],
-  "n_herramientas": 8, "n_pasos": 6, "n_referencias": 21, "n_casos": 12,
+  "n_herramientas": 8, "n_pasos": 6, "n_referencias": 17, "n_casos": 12,
   "cumplimiento": { "cumplidos": 26, "total": 26 },
   "analisis": 0,
   "evaluacion": null
@@ -90,7 +90,7 @@ Arreglo de requisitos calculados en el servidor (ver `checklists/requisitos.md`)
 ```
 
 Ids: `M.1`–`M.12`, `C1.1`, `C1.2`, `C2.1`, `C2.2`, `C3.1`–`C3.3`, `C4.1`, `C4.2`, `C5.1`–`C5.4` y `P.1`. C5.2 puede devolver `cumplido: true`
-con `aviso: true` para informar el formato de las tablas y las referencias.
+con `aviso: true` para informar el formato de las tablas. El cuerpo y las referencias se comprueban a interlineado 1,5.
 
 ## GET `/casos`
 
@@ -148,8 +148,8 @@ Respuesta 200: el modelo de salida de `data-model.md` (`huella`, `entrada`, `cam
 `en_plazo` | `por_vencer` | `vencido` | `sin_plazo_individual` | `no_aplica`. `resumen.prioridad`: `urgente` |
 `alta` | `media` | `normal`. `resumen.ruta`: `bandeja` | `muestreo_descartes`. Cuando el triage dice
 `sin_evento`, los pasos 4.1–4.5 llevan `estado: "omitido"` y `items` vacío. La evidencia pública se limita
-a valores verificados o enmascarados. El plazo (`dias_plazo`, 15) es un parámetro de
-demostración. Si no se puede registrar el agregado anónimo, la respuesta se entrega igual.
+a valores verificados o enmascarados. El plazo (`dias_plazo`, 15) es un parámetro de demostración que parte de la recepción. El paso 1 presenta el
+día cero regulatorio como dato separado por confirmar. Si no se puede registrar el agregado anónimo, la respuesta se entrega igual.
 
 ## POST `/evaluacion`
 

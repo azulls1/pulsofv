@@ -53,14 +53,11 @@ Alternativas.
 
 ## R5. El plazo es un parámetro de demostración
 
-- **Decisión**: el documento dice que los plazos de notificación de los casos graves se cuentan «en días
-  naturales desde que la empresa conoce el caso» y que la fecha de recepción es la que cuenta. No fija el
-  número de días. El simulador usa `plazo_grave_dias = 15` como **parámetro** (en `PARAMETROS` y en la fila de
-  contenido), lo rotula así en la interfaz y no calcula plazo individual para un caso no grave.
-- **Justificación**: la regla de «no inventar datos» obliga a distinguir lo que dice el documento (días
-  naturales, desde la recepción) de lo que el simulador necesita para mostrar el paso. El valor vigente lo
-  confirma el responsable sanitario con el texto de la NOM-220-SSA1-2016; el parámetro se cambia sin tocar el
-  código. El estado «por vencer» se activa a 3 días o menos (`dias_por_vencer`).
+- **Decisión**: el documento distingue el sello de recepción del día en que el responsable de notificar conoce
+  el caso. El simulador usa 15 días desde la recepción sintética (`plazo_grave_dias`), lo indica en pantalla
+  y deja el día cero regulatorio por confirmar. El caso no grave queda sin plazo individual en el simulador.
+- **Justificación**: los casos sintéticos traen una fecha de recepción. Esa fecha permite reproducir el
+  ejercicio y distinguir los estados, incluido «por vencer» a 3 días o menos (`dias_por_vencer`).
 - **Alternativas**: afirmar un plazo como si fuera la norma (riesgo de error); omitir el paso (el documento
   lo menciona y el enunciado del encargo lo pide).
 
@@ -107,8 +104,9 @@ Alternativas.
 
 - **Decisión**: `cumplimiento.py` lee el .docx con `zipfile` y `ElementTree` y cuenta las páginas del PDF con `pypdf`.
   La comprobación de formato resuelve las propiedades directas y las heredadas de cada párrafo y fragmento
-  del cuerpo. El tamaño de las tablas y el interlineado de las referencias se miden y se reportan en un aviso. Los apartados del documento (`1. Introducción y contexto de
-  negocio`, …) están declarados en el propio módulo porque los escribe `../fuente/construir.py`.
+  del cuerpo y comprueba el interlineado 1,5 de las referencias. El tamaño de las tablas se reporta como
+  aviso. Los apartados del documento (`1. Introducción y contexto de negocio`, …) están declarados en el módulo
+  porque los escribe `../fuente/construir.py`.
 - **Justificación**: el enunciado pide 12 contenidos mínimos, extensión de 10 páginas y formato Calibri 12 a
   1,5; comprobarlos contra el archivo entregado permite detectar divergencias entre el portal y el archivo entregado (P.1).
 - **Alternativas**: checklist manual (se desactualiza); depender de python-docx en la imagen (peso extra).

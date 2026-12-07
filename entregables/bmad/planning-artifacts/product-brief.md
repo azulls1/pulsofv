@@ -22,7 +22,7 @@ farmacéutico: detectar, estructurar y priorizar sospechas de reacciones adversa
 comunicaciones no estructuradas (llamadas, correos, formularios y notas de visita).
 
 El documento entregado (resumen ejecutivo, lienzo, ocho herramientas, arquitectura de cuatro capas, ética y
-riesgos, plan por etapas y 21 referencias) describe un diseño, pero es estático: no deja ver cómo se
+riesgos, plan por etapas y 17 referencias) describe un diseño, pero es estático: no deja ver cómo se
 comportaría el flujo con un reporte concreto ni comprobar que el texto cumple el enunciado y la rúbrica. El
 portal toma **exactamente** el mismo contenido, comprueba 26 requisitos contra el .docx y el .pdf entregados y
 deja **recorrer el flujo de diez pasos con un simulador determinista y local**, siempre con casos sintéticos.
@@ -69,8 +69,8 @@ especialista.
 - **Determinista y local:** reglas y léxicos explícitos, sin servicios externos ni llaves; misma entrada, misma
   salida.
 - **El texto no se guarda:** solo un agregado anónimo; el portal avisa que los casos son sintéticos.
-- **El plazo es un parámetro:** el documento dice «días naturales desde que la empresa conoce el caso»; los 15
-  días del simulador son un parámetro de demostración que confirma el responsable sanitario.
+- **El plazo es un parámetro.** El simulador cuenta 15 días desde la recepción sintética. El documento define
+  aparte el día cero regulatorio, cuando el responsable de notificar conoce el caso.
 
 ## Users
 
