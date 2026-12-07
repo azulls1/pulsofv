@@ -25,18 +25,19 @@ con `redis`, `pypdf` (el simulador y la evaluación usan solo la biblioteca est�
 (standalone, signals, `httpResource`, View Transitions), Tailwind CSS 4.3
 
 **Storage**: PostgreSQL 15 de Supabase maestría (servicio `supabase-maestria_db`), esquema propio `pulsofv`,
-rol `pulsofv_app`, DSN en el secreto Swarm `pulsofv_db_dsn_v1`. Redis 7 sin persistencia (`maxmemory 64mb`,
-`allkeys-lru`), solo broker (db 0) y resultados (db 1) de Celery, direccionado como `pulsofv_redis` (en la red
+rol `pulsofv_app`, DSN en el secreto Swarm `pulsofv_db_dsn_v1`. Redis 7 con AOF y volumen persistente (`maxmemory 64mb`,
+`noeviction`), solo broker (db 0) y resultados (db 1) de Celery, direccionado como `pulsofv_redis` (en la red
 compartida `iagenteknet` el nombre corto `redis` resuelve al de otro stack). Volumen `paquetes` compartido
 entre `api` y `worker` para los ZIP.
 
 **Testing**: `pytest` sin base de datos (el contenido sale de `fuente/contenido.json` y los entregables de
 `dev/entregables/`): pruebas del simulador (`flujo.py`: criterios mínimos, gravedad con negación, duplicado,
 plazo, seudonimización, instrucciones incrustadas, determinismo), de la evaluación en lote, del cumplimiento
-y de la API con `TestClient` · `ng build` · servidor local sin base (`scripts/servidor_local.py`) y
-verificación de `/api/health` en `deploy.sh`.
+y de la API con `TestClient`. `bash scripts/verificar.sh` reúne lint, tipos, build, pruebas frontend, guardián,
+PostgreSQL desechable y sintaxis Bash. `--e2e` agrega el recorrido sobre el build y la API local. CI añade
+PostgreSQL 15, escaneos y auditorías.
 
-**Target Platform**: VPS iaGentek (Linux x86-64, Docker Swarm de un nodo), Traefik v3 + Let's Encrypt, red
+**Target Platform**: VPS iaGentek (Linux x86-64, Docker Swarm de un nodo), Traefik v3.7.16 (proveedor Swarm) + Let's Encrypt, red
 `iagenteknet`.
 
 **Project Type**: web-service + SPA + worker de cola.
@@ -46,7 +47,7 @@ los 12 casos en el worker en menos de un segundo; primera carga del SPA < 2 s en
 
 **Constraints**: sin autenticación de usuarios; contenido de solo lectura para la app; texto del simulador
 ≤ 4000 caracteres y cuerpo de petición limitado en Traefik; `api` y `worker` ≤ 384 MiB y 1 CPU, `web` ≤
-128 MiB, `redis` ≤ 96 MiB; worker con concurrencia 2 y `task_time_limit` de 60 s.
+128 MiB, `redis` ≤ 96 MiB; worker con concurrencia 2, límites de 45 y 60 s y visibilidad de 120 s.
 
 **Scale/Scope**: 5 tablas, una fila de contenido, 12 rutas, 12 casos de muestra, uso de demostración
 (decenas de visitas).
@@ -61,7 +62,7 @@ los 12 casos en el worker en menos de un segundo; primera carga del SPA < 2 s en
 | I. Fuente única | `generar_semilla.py` importa `contenido.py`; ningún texto académico en el frontend; P.1 lo comprueba contra el .docx | ✅ |
 | II. Reglas deterministas y locales | `flujo.py` sin azar ni red; `PARAMETROS` declarados; plazo de 15 días rotulado como parámetro de demostración; términos en inglés rotulados como ejemplo | ✅ |
 | III. Seguridad y privacidad | Esquema `pulsofv`, `002_seguridad.sql` (RLS forzado, revocar `anon`/`authenticated`, una política), secreto Swarm, middlewares Traefik, cabecera `portal-pulsofv`, el texto no se guarda (solo `pulsofv.analisis`), contenedores no root | ✅ |
-| IV. Accesibilidad / Forest DS | Tokens en `styles.css` (`@theme`) sobre `src/forest/`, `estado.ts`, estado de paso con texto e icono, `sinMovimiento()` | ✅ |
+| IV. Accesibilidad / Forest DS | Maestro Forest, contraste calculado, foco de 3 px, estados de actualización y recorrido WCAG 2.2 AA (T067) | ✅ |
 | V. Despliegue reproducible | `deploy/deploy.sh` regenera semilla y entregables, etiqueta `:<sha>` y verifica servicio, réplicas, imagen, salud y HTTPS | ✅ |
 | VI. Español | UI, errores (`{"detail": "…"}`), rutas, tablas, código y documentación | ✅ |
 | VII. Simplicidad | 4 servicios; Celery solo para la evaluación en lote y el ZIP; el análisis no usa la cola | ✅ |
@@ -157,6 +158,7 @@ despliegue en carpetas propias. La fuente académica vive fuera del repo del por
   por similitud ponderada, R9 cumplimiento con pypdf, R10 servidor local sin base.
 - **Fase 1** — `data-model.md`, `contracts/api.md`, `quickstart.md`.
 - **Fase 2** — `tasks.md` por historia de usuario (US1–US6).
+- **Fase 10** — base de operación y calidad, con [evidencia del 6-dic-2026](checklists/accesibilidad-2026-12-06.md).
 
 ## Complexity Tracking
 

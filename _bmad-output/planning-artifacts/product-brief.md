@@ -32,7 +32,7 @@ deja **recorrer el flujo de diez pasos con un simulador determinista y local**, 
 | | Capa A · El documento académico | Capa B · Portal Pulso FV |
 |---|---|---|
 | Qué es | Propuesta de caso de uso: resumen, introducción, problema, lienzo, herramientas, arquitectura, regulación y ética, plan, conclusiones y referencias | Este software |
-| Estado | Entregado en .docx y .pdf | Construido y probado en local; el primer despliegue espera el registro DNS de `pulsofv.iagentek.com.mx` |
+| Estado | Entregado en .docx y .pdf | En vivo en `pulsofv.iagentek.com.mx` desde el 6-dic-2026. Base nueva verificada en local |
 | Método | Enunciado de la actividad y su rúbrica | Desarrollo guiado por especificaciones (integración de Spec Kit) + método BMad de planeación ágil |
 | Dónde vive | `fuente/contenido.py` → fila `actividad1` de `pulsofv.contenido` | `specs/`, `_bmad-output/`, código |
 
@@ -60,7 +60,7 @@ Regulación, Plan, Referencias, Cumplimiento, Metodología y Entregables. Cada t
 rúbrica se comprueba sola (26 comprobaciones, incluidas las páginas y la fuente leídas del propio PDF y .docx);
 y el **simulador** recorre diez pasos (recepción, privacidad, triage, extracción de entidades, cuatro criterios
 mínimos, gravedad, duplicado, plazo, revisión humana y mejora continua) con la herramienta del documento que
-haría cada paso, evidencia citada sobre el texto seudonimizado y la decisión siempre `pendiente` para el
+haría cada paso, evidencia verificada o enmascarada y la decisión siempre `pendiente` para el
 especialista.
 
 ## Principios que lo distinguen

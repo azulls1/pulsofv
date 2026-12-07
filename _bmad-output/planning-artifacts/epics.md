@@ -32,12 +32,11 @@ SC-001…SC-010 de `spec.md`; regla de las dos capas y principios I–VIII de la
 
 ### Additional Requirements
 
-Datos en Supabase maestría, esquema `pulsofv`; despliegue en `pulsofv.iagentek.com.mx` (el registro DNS aún no
-existe); repositorio `github.com/azulls1/pulsofv`.
+Datos en Supabase maestría, esquema `pulsofv`; portal en vivo en `pulsofv.iagentek.com.mx` desde el 6-dic-2026; repositorio `github.com/azulls1/pulsofv`.
 
 ### UX Design Requirements
 
-Forest DS, WCAG 2.1 AA, 360 px, movimiento reducido (FR-029).
+Forest DS, WCAG 2.2 AA, 360 px, movimiento reducido (FR-029).
 
 ### FR Coverage Map
 
@@ -207,16 +206,21 @@ As a alumno, I want un stack con cuatro servicios y los routers y middlewares de
 
 As a alumno, I want un solo script que genere la semilla, aplique migraciones y verifique, So that cada despliegue sea igual.
 
-**Given** `deploy/deploy.sh` y `.env.deploy` **When** exista el registro DNS y se ejecute **Then** regenera semilla y entregables, aplica las migraciones con la seguridad al final, construye `:<sha>` y verifica servicio, réplicas, imagen, salud y HTTPS.
+**Given** `deploy/deploy.sh` y `.env.deploy` **When** el integrador ejecute el despliegue **Then** regenera semilla y entregables, aplica las migraciones con la seguridad al final, construye `:<sha>` y verifica servicio, réplicas, imagen, salud y HTTPS.
 
 ### Story 7.3: Cabeceras, accesibilidad y responsive
 
 As a visitante, I want un portal usable con teclado, desde 360 px y con movimiento reducido, So that nadie quede fuera.
 
-**Given** las 12 rutas **When** se revisan con teclado y a 360, 768 y 1440 px **Then** hay foco visible, contraste suficiente y ninguna animación con `prefers-reduced-motion: reduce` **And** nginx entrega CSP, `frame-ancestors`, COOP y `Permissions-Policy`.
+**Given** las 12 rutas **When** se revisan con teclado y a 360, 640, 768 y 1440 px **Then** hay foco visible, contraste suficiente y ninguna animación con `prefers-reduced-motion: reduce` **And** nginx entrega CSP, `frame-ancestors`, COOP y `Permissions-Policy`.
 
 ### Story 7.4: Verificación local completa
 
 As a alumno, I want ejecutar `quickstart.md` de punta a punta, So that sepa que el portal funciona antes de subirlo.
 
-**Given** un clon limpio **When** se ejecutan las pruebas, `ng build` y el servidor local **Then** todo pasa y el simulador responde con los 12 casos.
+**Given** un clon limpio **When** se ejecuta `bash scripts/verificar.sh --e2e` **Then** todo pasa y el simulador responde con los 12 casos.
+
+## Epic 8: Base de operación y calidad
+
+T069–T074 de Spec Kit. El 6-dic-2026 se comprobó la base nueva en local, incluidos el verificador, las migraciones,
+el guardián y la accesibilidad del build. El despliegue y sus comprobaciones en vivo quedan en T074.

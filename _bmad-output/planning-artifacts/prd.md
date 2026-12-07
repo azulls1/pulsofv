@@ -103,7 +103,7 @@ FR-023 a FR-025. Catálogo con tamaño y SHA-256, ZIP con manifiesto generado en
 ### 4.6 Transversales
 
 FR-026 a FR-030: español de México, cabecera anti-CSRF y límite por IP, estados de carga/vacío/error con
-reintento, WCAG 2.1 AA a 360 px con movimiento reducido y `/api/health`.
+reintento, WCAG 2.2 AA a 360 px con movimiento reducido y `/api/health`.
 
 ## 5. Non-Functional Requirements
 
@@ -121,6 +121,6 @@ accesibilidad y ninguna tabla con fragmentos del texto.
 
 ## 7. Open Questions
 
-- Registro DNS de `pulsofv.iagentek.com.mx`: sin él no se ejecuta el primer despliegue.
+- Portal en vivo desde el 6-dic-2026. El siguiente despliegue y la comprobación de REST con el rol anónimo se registran por separado.
 - Valor vigente del plazo de notificación de casos graves: lo confirma el responsable sanitario con el texto de
   la NOM-220-SSA1-2016; el parámetro se cambia sin tocar el código.

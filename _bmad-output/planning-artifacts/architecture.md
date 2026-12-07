@@ -107,19 +107,18 @@ Capas del backend: `main.py` (HTTP, validación Pydantic) → `flujo.py` (simula
 ### AD-9 — Despliegue por sha [ADOPTED]
 - **Binds:** SC-008
 - **Rule:** imágenes `:<sha corto>` (sufijo `-dirty` si hay cambios sin confirmar); solo `deploy/deploy.sh`
-  despliega y verifica; el stack nunca usa `:latest`. No se ejecuta hasta que exista el registro DNS.
+  despliega y verifica; el stack usa el SHA del commit. El portal está en vivo desde el 6-dic-2026.
 
 ### AD-10 — Redis con nombre de servicio completo [ADOPTED]
 - **Binds:** FR-022, FR-024, FR-030
 - **Prevents:** que la API o el worker hablen con el Redis de otro stack.
 - **Rule:** se direcciona como `pulsofv_redis`; en `iagenteknet` el nombre corto `redis` resuelve al servicio de
-  otro stack.
+  otro stack. Redis usa AOF, volumen persistente y `noeviction`.
 
-### AD-11 — Léxicos sin acentos y evidencia sobre el texto mostrado [ADOPTED]
+### AD-11 — Léxicos sin acentos y evidencia estructurada [ADOPTED]
 - **Binds:** FR-010, FR-012, FR-014
 - **Rule:** los patrones están en minúsculas y sin acentos; `aplanar()` convierte carácter por carácter y
-  conserva la longitud, de modo que `inicio` y `fin` de cada evidencia coinciden con lo resaltado en el texto
-  seudonimizado. La negación y la duda se examinan en una ventana corta del mismo enunciado.
+  conserva la longitud para ubicar cada señal en el texto interno. La interfaz muestra el valor verificado o enmascarado. La negación y la duda se examinan en una ventana corta del mismo enunciado.
 
 ### AD-12 — La IA no decide [ADOPTED]
 - **Binds:** FR-017
@@ -130,7 +129,7 @@ Capas del backend: `main.py` (HTTP, validación Pydantic) → `flujo.py` (simula
 - **Binds:** FR-029, SC-009
 - **Rule:** View Transitions (`withViewTransitions()`) y CSS propio, sin biblioteca de animación; todo se anula
   con `prefers-reduced-motion: reduce` (`sinMovimiento()`). El estado de cada paso se comunica con texto e
-  icono, nunca solo con color.
+  icono. `bash scripts/verificar.sh --e2e` comprueba la navegación por teclado y el foco de 3 px en el build de producción.
 
 ```mermaid
 flowchart TD

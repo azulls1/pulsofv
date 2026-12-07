@@ -118,10 +118,11 @@ Se conservan los 3 más recientes; el worker borra del volumen los ZIP que ya no
 
 ## Seguridad
 
-`002_seguridad.sql`: rol `pulsofv_app` con `search_path = pulsofv`; se revoca todo sobre el esquema, las
-tablas y las secuencias a `public`, `anon` y `authenticated`; **RLS habilitado y forzado** en todas las
-tablas; una política por tabla (`pulsofv_app_todo`) solo para `pulsofv_app`. Se reaplica al final de cada
-despliegue.
+`001_esquema.sql` habilita RLS y revoca privilegios públicos en la transacción que crea las tablas.
+`002_seguridad.sql` reaplica la protección al final del despliegue. Fuerza RLS y revoca los permisos de
+`PUBLIC`, `anon`, `authenticated` y `service_role` en el esquema, sus tablas y sus secuencias.
+`pulsofv_app` puede leer el contenido y catálogo, y gestionar análisis, evaluaciones y paquetes.
+El rol admite 25 conexiones, 15 s por sentencia, 5 s por bloqueo y 75 s de inactividad dentro de una transacción.
 
 ## Modelo de salida del simulador (`POST /api/flujo/analizar`)
 
