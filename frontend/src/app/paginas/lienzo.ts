@@ -16,21 +16,21 @@ const ICONOS: NombreIcono[] = ['equipo', 'rayo', 'chip', 'diana', 'persona', 'me
         herramientas de IA, valor añadido, clientes, canales y experiencia de cliente.</span>
     </app-encabezado>
 
-    <app-estado [cargando]="r.isLoading()" [error]="r.error()" [vacio]="!r.hasValue()" (reintentar)="r.reload()">
+    <app-estado [cargando]="r.isLoading()" [conDatos]="r.hasValue()" [error]="r.error()" [vacio]="!r.hasValue()" (reintentar)="r.reload()">
       <section class="stagger-children grid gap-4 md:grid-cols-2 lg:grid-cols-6" aria-label="Lienzo">
         @for (e of elementos(); track e.elemento) {
           <article class="panel group relative flex flex-col gap-3 transition hover:-translate-y-0.5" [class]="e.ancho"
                    [class.card-hero]="e.destacado" [class.!text-left]="e.destacado">
             <header class="flex items-center gap-3">
               <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition"
-                    [class]="e.destacado ? 'bg-white/15 text-white' : 'bg-acento-suave text-pine group-hover:bg-forest group-hover:text-white'">
+                    [class]="e.destacado ? 'bg-panel/15 text-sobre-acento' : 'bg-acento-suave text-pine group-hover:bg-forest group-hover:text-sobre-acento'">
                 <app-icono [nombre]="e.icono" clase="h-5 w-5" /></span>
               <span>
-                <span class="block font-mono text-[10px] uppercase tracking-[0.12em]" [class]="e.destacado ? 'text-white/60' : 'text-moss'">{{ e.numero }} de 7</span>
-                <h2 class="font-display text-[15px] font-semibold leading-tight" [class]="e.destacado ? 'text-white' : 'text-forest'">{{ e.elemento }}</h2>
+                <span class="block font-mono text-micro uppercase tracking-seccion" [class]="e.destacado ? 'text-sobre-acento/70' : 'text-tenue'">{{ e.numero }} de 7</span>
+                <h2 class="font-display text-lectura font-semibold leading-tight" [class]="e.destacado ? 'text-sobre-acento' : 'text-forest'">{{ e.elemento }}</h2>
               </span>
             </header>
-            <p class="text-sm leading-relaxed" [class]="e.destacado ? 'text-white/85' : 'text-evergreen'">{{ e.texto }}</p>
+            <p class="text-sm leading-relaxed" [class]="e.destacado ? 'text-sobre-acento/85' : 'text-evergreen'">{{ e.texto }}</p>
           </article>
         }
       </section>

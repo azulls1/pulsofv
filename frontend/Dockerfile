@@ -12,6 +12,7 @@ COPY frontend/nginx.conf /etc/nginx/conf.d/default.conf
 COPY frontend/seguridad-headers.conf /etc/nginx/seguridad-headers.conf
 COPY frontend/seguridad-headers-figura.conf /etc/nginx/seguridad-headers-figura.conf
 COPY --from=build /repo/frontend/dist/frontend/browser /usr/share/nginx/html
+COPY frontend/50x.html /usr/share/nginx/html/50x.html
 COPY docs/figuras /usr/share/nginx/html/figuras
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 CMD wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1

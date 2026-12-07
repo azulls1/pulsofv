@@ -1,5 +1,6 @@
 import { Component, DestroyRef, computed, effect, inject, signal } from '@angular/core';
 import { HttpClient, httpResource } from '@angular/common/http';
+import { sinLanzar } from '../core/recursos';
 import { Encabezado } from '../componentes/encabezado';
 import { Figura } from '../componentes/figura';
 import { Icono, NombreIcono } from '../componentes/icono';
@@ -10,9 +11,9 @@ import { sinMovimiento } from '../core/movimiento';
 import { Analisis, Caso, Evaluacion, EstadoItem, Evidencia, Paso, Razon } from '../core/modelos';
 
 const NOMBRE_TRIAGE = { posible_evento: 'Posible reacción adversa', duda: 'Con duda: va a la bandeja', sin_evento: 'Sin evento' } as const;
-const COLOR_PRIORIDAD = { urgente: 'bg-mal-suave text-mal', alta: 'bg-aviso-suave text-aviso', media: 'bg-acento-suave text-pine', normal: 'bg-acento-suave text-moss' } as const;
+const COLOR_PRIORIDAD = { urgente: 'bg-mal-suave text-mal', alta: 'bg-aviso-suave text-aviso', media: 'bg-acento-suave text-pine', normal: 'bg-acento-suave text-tenue' } as const;
 const ICONO_ITEM: Record<EstadoItem, NombreIcono> = { ok: 'check', falta: 'x', alerta: 'alerta', info: 'flecha' };
-const COLOR_ITEM: Record<EstadoItem, string> = { ok: 'text-bien', falta: 'text-mal', alerta: 'text-aviso', info: 'text-moss' };
+const COLOR_ITEM: Record<EstadoItem, string> = { ok: 'text-bien', falta: 'text-mal', alerta: 'text-aviso', info: 'text-tenue' };
 const NOMBRE_CAMPO: Record<string, string> = {
   evento: 'Evento', valido: 'Caso válido', grave: 'Grave', duplicado: 'Duplicado', edad: 'Edad', sexo: 'Sexo', farmacos: 'Fármacos', reacciones: 'Reacciones',
 };
@@ -42,15 +43,28 @@ const NOMBRE_CAMPO: Record<string, string> = {
       <div class="panel grid gap-4">
         <h2 class="seccion !mb-0">1 · El reporte</h2>
         <label class="grid gap-1 text-sm text-evergreen">Casos de muestra (sintéticos)
-          <select class="campo" [value]="casoId() ?? ''" (change)="elegir($any($event.target).value)" aria-describedby="ayuda-caso">
+          <select class="campo" [disabled]="cargando() || !casos().length" [value]="casoId() ?? ''" (change)="elegir($any($event.target).value)" aria-describedby="ayuda-caso">
             <option value="">Escribir o pegar uno propio…</option>
             @for (k of casos(); track k.id) { <option [value]="k.id">{{ k.id }} · {{ k.titulo }}</option> }
           </select>
         </label>
+        @if (lista.isLoading()) {
+          <p class="text-sm text-tenue" role="status">Cargando casos de muestra…</p>
+        } @else if (lista.error()) {
+          <div class="flex flex-wrap items-center gap-2 text-sm text-mal" role="alert">
+            <span>No se pudieron cargar los casos de muestra.</span>
+            <button type="button" class="boton" (click)="lista.reload()">Reintentar casos de muestra</button>
+          </div>
+        } @else if (!casos().length) {
+          <div class="flex flex-wrap items-center gap-2 text-sm text-tenue" role="status">
+            <span>Puedes escribir tu propio reporte sintético.</span>
+            <button type="button" class="boton" (click)="lista.reload()">Volver a cargar casos</button>
+          </div>
+        }
         <label class="grid gap-1 text-sm text-evergreen">Texto de la comunicación
           <textarea class="campo min-h-44 resize-y font-sans leading-relaxed" rows="8" maxlength="4000" [value]="texto()"
                     (input)="editar($any($event.target).value)" placeholder="Pega aquí un reporte inventado de una sospecha de reacción adversa…"></textarea>
-          <span class="flex justify-between font-mono text-[10px] text-moss"><span id="ayuda-caso">Mínimo 10 caracteres</span><span>{{ texto().length }} / 4000</span></span>
+          <span class="flex justify-between font-mono text-micro text-tenue"><span id="ayuda-caso">Mínimo 10 caracteres</span><span>{{ texto().length }} / 4000</span></span>
         </label>
         <div class="grid gap-3 sm:grid-cols-2">
           <label class="grid gap-1 text-sm text-evergreen">Canal de entrada
@@ -59,17 +73,22 @@ const NOMBRE_CAMPO: Record<string, string> = {
             </select>
           </label>
           <label class="grid gap-1 text-sm text-evergreen">Fecha de recepción (corre el plazo)
-            <input type="date" class="campo" [max]="hoy" [value]="fecha()" (change)="fecha.set($any($event.target).value); casoId.set(null)" />
+            <span class="campo-fecha">
+              <input type="date" class="campo" [max]="hoy" [value]="fecha()" (change)="fecha.set($any($event.target).value); casoId.set(null)" />
+            </span>
           </label>
         </div>
         <div class="flex flex-wrap items-center gap-3">
           <button type="button" class="boton" (click)="analizar()" [disabled]="cargando() || texto().trim().length < 10">
-            <app-icono nombre="reproducir" clase="h-4 w-4" /> {{ cargando() ? 'Analizando…' : 'Analizar' }}</button>
+            <app-icono nombre="reproducir" clase="h-4 w-4" /> {{ cargando() ? (analisis() ? 'Actualizando…' : 'Analizando…') : 'Analizar' }}</button>
           @if (analisis()) {
             <button type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-fog px-3 py-2 text-sm text-forest hover:border-forest" (click)="repetir()">
               <app-icono nombre="reiniciar" clase="h-4 w-4" /> Repetir animación</button>
           }
         </div>
+        @if (cargando()) {
+          <p class="sr-only" role="status">{{ analisis() ? 'Actualizando el análisis…' : 'Analizando el reporte…' }}</p>
+        }
         @if (error()) { <p class="rounded-lg bg-mal-suave px-3 py-2 text-sm text-mal" role="alert">{{ error() }}</p> }
       </div>
 
@@ -79,11 +98,11 @@ const NOMBRE_CAMPO: Record<string, string> = {
           <li class="flex gap-2"><app-icono nombre="check" clase="h-4 w-4 shrink-0 text-bien" /> Dato encontrado, con su evidencia</li>
           <li class="flex gap-2"><app-icono nombre="x" clase="h-4 w-4 shrink-0 text-mal" /> Dato que falta: exige seguimiento</li>
           <li class="flex gap-2"><app-icono nombre="alerta" clase="h-4 w-4 shrink-0 text-aviso" /> Requiere atención del especialista</li>
-          <li class="flex gap-2"><app-icono nombre="flecha" clase="h-4 w-4 shrink-0 text-moss" /> Información</li>
+          <li class="flex gap-2"><app-icono nombre="flecha" clase="h-4 w-4 shrink-0 text-tenue" /> Información</li>
         </ul>
         <p class="text-xs leading-relaxed text-tenue">Pulsa <strong class="text-forest">Ver evidencia</strong> junto a un dato para revisar el valor verificado o enmascarado.</p>
         @if (c.value(); as k) {
-          <p class="rounded-lg bg-acento-suave p-3 font-mono text-[11px] leading-relaxed text-pine">Plazo de demostración: {{ k.parametros['plazo_grave_dias'] }} días naturales
+          <p class="rounded-lg bg-acento-suave p-3 font-mono text-etiqueta leading-relaxed text-pine">Plazo de demostración: {{ k.parametros['plazo_grave_dias'] }} días naturales
             para casos graves, contados desde la recepción. Es un parámetro: el documento solo dice «días naturales desde que la empresa conoce el caso».</p>
         }
       </aside>
@@ -91,25 +110,25 @@ const NOMBRE_CAMPO: Record<string, string> = {
 
     <!-- Resultado -->
     @if (analisis(); as a) {
-      <h2 class="seccion mt-10">2 · Resultado del análisis <span class="ml-2 font-mono normal-case tracking-normal text-moss">huella {{ a.huella }}</span></h2>
+      <h2 class="seccion mt-10">2 · Resultado del análisis <span class="ml-2 font-mono normal-case tracking-normal text-tenue">huella {{ a.huella }}</span></h2>
       <section class="stagger-children grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7" aria-label="Resumen del caso" aria-live="polite">
-        <div class="card-stat"><p class="card-stat__label">Triage</p><p class="font-display text-[15px] font-semibold text-forest">{{ nombreTriage[a.resumen.veredicto_triage] }}</p><p class="card-stat__desc">puntaje {{ a.resumen.puntaje_triage.toFixed(2) }}</p></div>
+        <div class="card-stat"><p class="card-stat__label">Triage</p><p class="font-display text-lectura font-semibold text-forest">{{ nombreTriage[a.resumen.veredicto_triage] }}</p><p class="card-stat__desc">puntaje {{ a.resumen.puntaje_triage.toFixed(2) }}</p></div>
         <div class="card-stat"><p class="card-stat__label">Caso</p>
-          <p class="font-display text-[15px] font-semibold" [class]="a.resumen.caso_valido ? 'text-bien' : 'text-mal'">{{ !a.resumen.hay_evento ? 'No aplica' : a.resumen.caso_valido ? 'Válido' : 'Incompleto' }}</p>
+          <p class="font-display text-lectura font-semibold" [class]="a.resumen.caso_valido ? 'text-bien' : 'text-mal'">{{ !a.resumen.hay_evento ? 'No aplica' : a.resumen.caso_valido ? 'Válido' : 'Incompleto' }}</p>
           <p class="card-stat__desc">{{ !a.resumen.hay_evento ? 'sin evento' : a.resumen.caso_valido ? '4 de 4 criterios' : 'faltan ' + a.resumen.criterios_faltantes.length }}</p></div>
         <div class="card-stat"><p class="card-stat__label">Gravedad</p>
-          <p class="font-display text-[15px] font-semibold" [class]="a.resumen.grave ? 'text-mal' : 'text-forest'">{{ !a.resumen.hay_evento ? 'No aplica' : a.resumen.grave ? 'Grave' : 'No grave' }}</p>
+          <p class="font-display text-lectura font-semibold" [class]="a.resumen.grave ? 'text-mal' : 'text-forest'">{{ !a.resumen.hay_evento ? 'No aplica' : a.resumen.grave ? 'Grave' : 'No grave' }}</p>
           <p class="card-stat__desc">{{ a.resumen.grave ? nombreNivel(a.resumen.nivel_gravedad) : 'con lo informado' }}</p></div>
         <div class="card-stat"><p class="card-stat__label">Duplicado</p>
-          <p class="font-display text-[15px] font-semibold" [class]="a.resumen.posible_duplicado ? 'text-aviso' : 'text-forest'">{{ a.resumen.posible_duplicado ? 'Posible' : 'No' }}</p>
+          <p class="font-display text-lectura font-semibold" [class]="a.resumen.posible_duplicado ? 'text-aviso' : 'text-forest'">{{ a.resumen.posible_duplicado ? 'Posible' : 'No' }}</p>
           <p class="card-stat__desc">{{ !a.resumen.hay_evento ? 'sin evento' : 'frente a la base de muestra' }}</p></div>
         <div class="card-stat"><p class="card-stat__label">Plazo</p>
-          <p class="font-display text-[15px] font-semibold text-forest">{{ a.resumen.fecha_limite ?? 'Sin plazo' }}</p>
+          <p class="font-display text-lectura font-semibold text-forest">{{ a.resumen.fecha_limite ?? 'Sin plazo' }}</p>
           <p class="card-stat__desc">{{ etiquetaPlazo(a.resumen.plazo_estado) }}</p></div>
         <div class="card-stat"><p class="card-stat__label">Prioridad</p>
           <p class="mt-1"><span class="etiqueta text-sm" [class]="colorPrioridad[a.resumen.prioridad]">{{ a.resumen.prioridad }}</span></p>
           <p class="card-stat__desc">{{ a.resumen.ruta === 'bandeja' ? 'en la bandeja' : 'muestreo de descartes' }}</p></div>
-        <div class="card-stat border-aviso/50"><p class="card-stat__label">Revisión humana</p><p class="font-display text-[15px] font-semibold text-aviso">Obligatoria</p><p class="card-stat__desc">decisión pendiente</p></div>
+        <div class="card-stat border-aviso/50"><p class="card-stat__label">Revisión humana</p><p class="font-display text-lectura font-semibold text-aviso">Obligatoria</p><p class="card-stat__desc">decisión pendiente</p></div>
       </section>
 
       <div class="mt-6 grid items-start gap-6 xl:grid-cols-[1fr_24rem]">
@@ -117,29 +136,29 @@ const NOMBRE_CAMPO: Record<string, string> = {
           @for (p of pasosVisibles(); track p.id; let i = $index) {
             <li class="relative flex gap-4 pb-5 animate-fadeInUp">
               @if (i < a.pasos.length - 1) { <span class="absolute left-[1.05rem] top-9 -bottom-0 w-px bg-fog" aria-hidden="true"></span> }
-              <span class="z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-semibold" [class]="burbuja(p)">{{ p.numero }}</span>
+              <span class="z-(--capa-elevado) flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono text-etiqueta font-semibold" [class]="burbuja(p)">{{ p.numero }}</span>
               <article class="panel min-w-0 flex-1 !p-4" [class.opacity-70]="p.estado === 'omitido'">
                 <header class="flex flex-wrap items-start justify-between gap-2">
                   <div class="min-w-0">
-                    <h3 class="font-display text-[15px] font-semibold leading-tight text-forest">{{ p.titulo }}</h3>
+                    <h3 class="font-display text-lectura font-semibold leading-tight text-forest">{{ p.titulo }}</h3>
                     <p class="mt-0.5 text-sm text-evergreen">{{ p.resumen }}</p>
                   </div>
-                  <span class="etiqueta shrink-0 bg-acento-suave font-mono text-[10px] text-pine" [title]="'Herramienta de mercado que propone el documento'">{{ p.herramienta }}</span>
+                  <span class="etiqueta max-w-full break-words bg-acento-suave font-mono text-micro text-pine" [title]="'Herramienta de mercado que propone el documento'">{{ p.herramienta }}</span>
                 </header>
                 @if (p.items.length) {
                   <ul class="mt-3 grid gap-1">
                     @for (it of p.items; track $index) {
-                      <li class="grid grid-cols-[1.25rem_9.5rem_1fr_auto] items-start gap-x-2 rounded-md px-1 py-1 text-sm hover:bg-acento-suave/60"
+                      <li class="grid grid-cols-[1.25rem_minmax(0,1fr)_auto] items-start gap-x-2 rounded-md px-1 py-1 text-sm hover:bg-acento-suave/60 sm:grid-cols-[1.25rem_9.5rem_minmax(0,1fr)_auto]"
                           [class.bg-acento-suave]="esResaltado(it.evidencia)">
                         <app-icono [nombre]="iconoItem[it.estado]" clase="mt-0.5 h-4 w-4 {{ colorItem[it.estado] }}" />
-                        <span class="font-mono text-[11px] leading-5 text-moss">{{ it.etiqueta }}</span>
-                        <span class="min-w-0 break-words text-evergreen">{{ it.valor }}</span>
+                        <span class="col-start-2 row-start-1 min-w-0 break-words font-mono text-etiqueta leading-5 text-tenue">{{ it.etiqueta }}</span>
+                        <span class="col-span-2 col-start-2 row-start-2 min-w-0 break-words text-evergreen sm:col-span-1 sm:col-start-3 sm:row-start-1">{{ it.valor }}</span>
                         @if (it.evidencia; as evidencia) {
-                          <button type="button" class="whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[10px] text-forest underline underline-offset-2 hover:bg-acento-suave"
+                          <button type="button" class="col-start-3 row-start-1 min-h-6 whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-micro text-forest underline underline-offset-2 hover:bg-acento-suave sm:col-start-4"
                                   (click)="resaltar(evidencia)" [attr.aria-label]="'Ver evidencia de ' + it.etiqueta"
                                   [attr.aria-expanded]="esResaltado(evidencia)">Ver evidencia</button>
                           @if (esResaltado(evidencia)) {
-                            <p class="col-start-2 col-span-3 mt-1 break-words text-xs text-evergreen">{{ evidencia.texto }}</p>
+                            <p class="col-span-2 col-start-2 row-start-3 mt-1 break-words text-xs text-evergreen sm:col-span-3 sm:row-start-2">{{ evidencia.texto }}</p>
                           }
                         }
                       </li>
@@ -149,7 +168,7 @@ const NOMBRE_CAMPO: Record<string, string> = {
                 @for (n of p.notas; track $index) { <p class="mt-2 text-xs leading-relaxed text-tenue">{{ n }}</p> }
                 @if (p.texto_documento) {
                   <details class="mt-3 text-xs text-tenue">
-                    <summary class="cursor-pointer font-mono text-[10px] uppercase tracking-wider text-moss">Lo que dice el documento (paso {{ p.fase }})</summary>
+                    <summary class="min-h-6 cursor-pointer font-mono text-micro uppercase tracking-wider text-tenue">Lo que dice el documento (paso {{ p.fase }})</summary>
                     <p class="mt-1 border-l-2 border-fog pl-3 leading-relaxed">{{ p.texto_documento }}</p>
                   </details>
                 }
@@ -163,7 +182,7 @@ const NOMBRE_CAMPO: Record<string, string> = {
           <p class="text-xs text-tenue">Entrada por {{ a.entrada.canal_nombre.toLowerCase() }} el {{ a.entrada.fecha_recepcion }}.</p>
           @if (a.resumen.puntos_a_confirmar.length) {
             <div class="rounded-lg border border-aviso/40 bg-aviso-suave p-3">
-              <p class="mb-1 font-mono text-[10px] uppercase tracking-wider text-aviso">Lo que el especialista debe confirmar</p>
+              <p class="mb-1 font-mono text-micro uppercase tracking-wider text-aviso">Lo que el especialista debe confirmar</p>
               <ul class="grid gap-1 text-xs leading-relaxed text-evergreen">
                 @for (q of a.resumen.puntos_a_confirmar; track $index) { <li class="flex gap-2"><span class="text-aviso">•</span>{{ q }}</li> }
               </ul>
@@ -182,18 +201,18 @@ const NOMBRE_CAMPO: Record<string, string> = {
     <!-- Evaluación en lote -->
     <h2 class="seccion mt-12">3 · Medir el simulador con los casos de muestra</h2>
     <section class="card-hero !p-6 !text-left sm:!p-8" appRevelar>
-      <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/5 blur-2xl orbe"></div>
+      <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-panel/5 blur-2xl orbe"></div>
       <div class="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
         <div>
-          <p class="font-display text-xl font-semibold text-white">Evaluar los 12 casos de muestra en lote</p>
-          <p class="mt-1 max-w-2xl text-sm text-white/70">Un worker de Celery pasa los casos sintéticos por el simulador y compara cada resultado con la etiqueta que se escribió al redactar el caso.
+          <p class="font-display text-xl font-semibold text-sobre-acento">Evaluar los 12 casos de muestra en lote</p>
+          <p class="mt-1 max-w-2xl text-sm text-sobre-acento/70">Un worker de Celery pasa los casos sintéticos por el simulador y compara cada resultado con la etiqueta que se escribió al redactar el caso.
             Calcula los indicadores que propone el documento: sensibilidad del triage y exactitud por campo. Es una medición del simulador de demostración, no un resultado del piloto.</p>
         </div>
         <button type="button" (click)="evaluar()" [disabled]="evaluando()"
-                class="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-medium text-forest transition hover:-translate-y-px disabled:opacity-60">
+                class="inline-flex items-center justify-center gap-2 rounded-lg bg-panel px-5 py-2.5 text-sm font-medium text-forest transition hover:-translate-y-px disabled:opacity-60">
           <app-icono nombre="grafica" clase="h-4 w-4" /> {{ evaluando() ? 'Evaluando…' : 'Evaluar ahora' }}</button>
       </div>
-      @if (errorEval()) { <p class="relative mt-4 rounded-lg bg-white/10 px-3 py-2 text-sm text-red-200" role="alert">{{ errorEval() }}</p> }
+      @if (errorEval()) { <p class="relative mt-4 rounded-lg bg-panel/10 px-3 py-2 text-sm text-mal-texto-claro" role="alert">{{ errorEval() }}</p> }
     </section>
 
     @if (evaluacion()?.resultado; as e) {
@@ -210,7 +229,7 @@ const NOMBRE_CAMPO: Record<string, string> = {
           <thead><tr><th>Caso</th>@for (k of campos; track k) { <th class="!text-center">{{ nombreCampo[k] }}</th> }</tr></thead>
           <tbody>
             @for (f of e.casos; track f.id) {
-              <tr><td><span class="font-mono text-[11px] text-moss">{{ f.id }}</span> <span class="text-evergreen">{{ f.titulo }}</span></td>
+              <tr><td><span class="font-mono text-etiqueta text-tenue">{{ f.id }}</span> <span class="text-evergreen">{{ f.titulo }}</span></td>
                 @for (k of campos; track k) {
                   <td class="text-center">
                     <app-icono [nombre]="f.aciertos[k] ? 'check' : 'x'" clase="mx-auto h-4 w-4 {{ f.aciertos[k] ? 'text-bien' : 'text-mal' }}" />
@@ -228,7 +247,7 @@ const NOMBRE_CAMPO: Record<string, string> = {
 export class SimuladorPagina {
   private readonly http = inject(HttpClient);
   protected readonly c = inject(ContenidoServicio).recurso;
-  private readonly lista = httpResource<Caso[]>(() => '/api/casos');
+  protected readonly lista = sinLanzar(httpResource<Caso[]>(() => '/api/casos'));
   private temporizador: ReturnType<typeof setTimeout> | undefined;
   private sondeo: ReturnType<typeof setTimeout> | undefined;
 
@@ -300,14 +319,14 @@ export class SimuladorPagina {
 
   protected repetir() {
     this.resaltado.set(null);
-    this.revelar(true);
+    this.revelar();
   }
 
-  private revelar(forzar = false) {
+  private revelar() {
     clearTimeout(this.temporizador);
     const total = this.analisis()?.pasos.length ?? 0;
     if (!total) { this.visibles.set(0); return; }
-    if (sinMovimiento() && !forzar) { this.visibles.set(total); return; }
+    if (sinMovimiento()) { this.visibles.set(total); return; }
     this.visibles.set(1);
     const paso = () => {
       if (this.visibles() >= total) return;
@@ -321,7 +340,7 @@ export class SimuladorPagina {
   protected esResaltado(e: Evidencia | null) { return !!e && e === this.resaltado(); }
 
   protected burbuja(p: Paso) {
-    return { ok: 'bg-forest text-white', alerta: 'bg-aviso text-white', omitido: 'bg-fog text-moss', info: 'bg-moss text-white' }[p.estado];
+    return { ok: 'bg-forest text-sobre-acento', alerta: 'bg-aviso text-sobre-acento', omitido: 'bg-acento-suave text-tenue', info: 'bg-acento-suave text-forest' }[p.estado];
   }
   protected nombreNivel(n: string) {
     return n === 'mortal_o_amenaza_vital' ? 'muerte o amenaza vital' : n === 'grave' ? 'criterio de gravedad' : '';

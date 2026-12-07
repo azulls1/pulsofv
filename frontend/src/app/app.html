@@ -1,8 +1,8 @@
-<a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-forest focus:px-4 focus:py-2 focus:text-white">Saltar al contenido</a>
+<a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-(--capa-salto) focus:rounded-lg focus:bg-forest focus:px-4 focus:py-2 focus:text-sobre-acento">Saltar al contenido</a>
 
 <div class="min-h-dvh lg:grid lg:grid-cols-[15rem_1fr]">
   <!-- Barra lateral (Forest DS · iAgentek) -->
-  <header class="sticky top-0 z-30 flex flex-col border-b border-fog/60 bg-white lg:h-dvh lg:border-b-0 lg:border-r">
+  <header class="sticky top-0 z-(--capa-encabezado) flex flex-col border-b border-fog/60 bg-panel lg:h-dvh lg:border-b-0 lg:border-r">
     <div class="flex items-center justify-between gap-3 border-fog/60 px-4 py-3 lg:border-b lg:py-4">
       <a routerLink="/resumen" class="flex min-w-0 items-center gap-3">
         <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-forest shadow-sm">
@@ -10,7 +10,7 @@
         </span>
         <span class="flex min-w-0 flex-col leading-tight">
           <span class="truncate font-display text-sm font-semibold text-forest">Pulso FV</span>
-          <span class="truncate font-mono text-[10px] text-moss">Farmacovigilancia asistida por IA</span>
+          <span class="truncate font-mono text-micro text-tenue">Farmacovigilancia asistida por IA</span>
         </span>
       </a>
       <button type="button" class="rounded-lg border border-fog px-3 py-1.5 text-sm text-evergreen lg:hidden"
@@ -21,14 +21,14 @@
 
     <nav id="menu" class="flex-1 overflow-y-auto px-3 pb-3 lg:block lg:py-4" [class.hidden]="!menuAbierto()" aria-label="Secciones">
       @for (g of grupos; track g.titulo) {
-        <p class="mb-1 mt-4 px-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-moss first:mt-0">{{ g.titulo }}</p>
+        <p class="mb-1 mt-4 px-3 font-mono text-micro font-medium uppercase tracking-rotulo text-tenue first:mt-0">{{ g.titulo }}</p>
         <ul class="grid gap-0.5">
           @for (e of g.enlaces; track e.ruta) {
             <li>
               <a [routerLink]="e.ruta" routerLinkActive="active" ariaCurrentWhenActive="page" class="sidebar-link" (click)="menuAbierto.set(false)">
                 <app-icono [nombre]="e.icono" clase="sidebar-link__icon shrink-0" />
                 <span class="flex-1">{{ e.texto }}</span>
-                @if (e.criterio ?? insignias()[e.ruta]; as c) { <span class="font-mono text-[10px] text-moss">{{ c }}</span> }
+                @if (e.criterio ?? insignias()[e.ruta]; as c) { <span class="font-mono text-micro text-tenue">{{ c }}</span> }
               </a>
             </li>
           }
@@ -36,13 +36,13 @@
       }
     </nav>
 
-    <div class="hidden border-t border-fog/60 px-4 py-3 font-mono text-[10px] text-moss lg:block">
+    <div class="hidden border-t border-fog/60 px-4 py-3 font-mono text-micro text-tenue lg:block">
       <p class="mb-2 leading-snug text-pine">Adonai Samael Hernández Mata<br />Maestría en IA · UNIR México</p>
       <div class="-mx-1 mb-2 flex items-center gap-2 rounded bg-forest px-2 py-1.5">
         <img src="/images/logo_ia_withe.webp" alt="" class="h-5 w-auto" />
         <span class="flex flex-col leading-tight">
-          <span class="text-[8px] uppercase tracking-wider text-white/60">powered by</span>
-          <span class="font-display text-[11px] font-semibold text-white">iagentek</span>
+          <span class="text-minimo uppercase tracking-wider text-sobre-acento/70">powered by</span>
+          <span class="font-display text-etiqueta font-semibold text-sobre-acento">iagentek</span>
         </span>
       </div>
       <p>v1.0.0 · Maestría 2026</p>
@@ -50,22 +50,22 @@
   </header>
 
   <div class="flex min-w-0 flex-col">
-    <main id="contenido" class="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
+    <main id="contenido" tabindex="-1" class="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
       <router-outlet />
     </main>
 
-    <footer class="mt-8 bg-forest px-4 py-6 sm:px-8">
-      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 text-xs text-white/80">
+    <footer class="superficie-oscura mt-8 bg-forest px-4 py-6 sm:px-8">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 text-xs text-sobre-acento/80">
         <div class="flex items-center gap-3">
           <img src="/images/logo_ia_withe.webp" alt="iAgentek" class="h-8 w-auto" />
           <div class="flex flex-col leading-tight">
-            <span class="font-display text-sm font-semibold text-white">iagentek</span>
-            <span class="text-[11px] text-white/60">Desarrollado para la actividad académica · 2026</span>
+            <span class="font-display text-sm font-semibold text-sobre-acento">iagentek</span>
+            <span class="text-etiqueta text-sobre-acento/70">Desarrollado para la actividad académica · 2026</span>
           </div>
         </div>
         <div class="flex flex-col leading-tight sm:text-right">
           <span>Inteligencia Artificial y Computación Cognitiva · Actividad 1 individual</span>
-          <a href="https://github.com/azulls1/pulsofv" target="_blank" rel="noopener" class="font-mono text-white/60 hover:text-white">github.com/azulls1/pulsofv</a>
+          <a href="https://github.com/azulls1/pulsofv" target="_blank" rel="noopener" class="font-mono text-sobre-acento/70 hover:text-sobre-acento">github.com/azulls1/pulsofv</a>
         </div>
       </div>
     </footer>

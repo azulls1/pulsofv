@@ -13,7 +13,7 @@ const sinMovimiento = () => typeof matchMedia !== 'undefined' && matchMedia('(pr
       <div class="flex items-start justify-between gap-2">
         <p class="card-stat__label">{{ etiqueta() }}</p>
         @if (icono()) {
-          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-acento-suave text-pine transition group-hover:bg-forest group-hover:text-white">
+          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-acento-suave text-pine transition group-hover:bg-forest group-hover:text-sobre-acento">
             <app-icono [nombre]="icono()!" clase="h-4 w-4" />
           </span>
         }

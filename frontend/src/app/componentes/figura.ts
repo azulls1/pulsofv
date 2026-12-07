@@ -13,7 +13,7 @@ import { Icono } from './icono';
   template: `
     <figure class="panel !p-0 overflow-hidden">
       <iframe #marco [src]="rutaSegura()" [title]="titulo()" loading="lazy" (load)="cargada()"
-              class="block w-full border-0 bg-[#F7F8F7]" [style.height]="altura()"></iframe>
+              class="block w-full border-0 bg-fondo" [style.height]="altura()"></iframe>
       <figcaption class="flex flex-wrap items-center justify-between gap-2 border-t border-fog/60 px-4 py-2.5 text-xs text-tenue">
         <span class="flex items-center gap-2"><app-icono nombre="cubo" clase="h-4 w-4 text-pine" />{{ pie() }}</span>
         <a [href]="ruta()" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-forest underline underline-offset-2">Pantalla completa <app-icono nombre="flecha" clase="h-3 w-3" /></a>

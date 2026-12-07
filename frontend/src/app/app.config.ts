@@ -2,6 +2,7 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { HttpInterceptorFn, provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { NavigationError, provideRouter, withComponentInputBinding, withInMemoryScrolling, withNavigationErrorHandler, withViewTransitions } from '@angular/router';
 import { routes } from './app.routes';
+import { reintentarLecturas } from './core/reintentos';
 
 /**
  * Tras un despliegue, una pestaña abierta con la versión anterior pide archivos de página (chunks) que ya
@@ -26,7 +27,7 @@ const cabeceraPortal: HttpInterceptorFn = (req, next) =>
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideHttpClient(withFetch(), withInterceptors([cabeceraPortal])),
+    provideHttpClient(withFetch(), withInterceptors([cabeceraPortal, reintentarLecturas])),
     provideRouter(routes, withComponentInputBinding(), withInMemoryScrolling({ scrollPositionRestoration: 'top' }), withNavigationErrorHandler(recargarSiFaltaVersion),
       // Transición suave entre páginas (View Transitions API; los navegadores sin soporte cambian sin animación)
       withViewTransitions({ skipInitialTransition: true })),

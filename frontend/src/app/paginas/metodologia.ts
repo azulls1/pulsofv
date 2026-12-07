@@ -25,7 +25,7 @@ interface Documento { texto: string; ruta: string }
           de ahí salen el documento, el contenido del portal y la comprobación de cumplimiento. El portal no reescribe ni resume ese texto.</p>
       </article>
       <article class="panel">
-        <span class="etiqueta bg-forest text-white">Capa B · el portal</span>
+        <span class="etiqueta bg-forest text-sobre-acento">Capa B · el portal</span>
         <h3 class="mt-3 font-display text-lg font-semibold text-forest">Este software</h3>
         <p class="mt-1 text-sm leading-relaxed text-evergreen">Presenta el documento y agrega el simulador del flujo y la evaluación en lote. Lo que agrega se rotula siempre
           como <strong class="text-forest">demostración del diseño</strong>: no es una prueba de concepto del documento ni sustituye su contenido.</p>
@@ -36,8 +36,8 @@ interface Documento { texto: string; ruta: string }
     <ol class="grid gap-3 md:grid-cols-3" appRevelar>
       @for (p of ciclo; track p.t; let i = $index) {
         <li class="panel flex gap-3">
-          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-forest font-display text-sm font-semibold text-white">{{ i + 1 }}</span>
-          <span><span class="block font-display text-[15px] font-semibold text-forest">{{ p.t }}</span><span class="block text-xs leading-relaxed text-tenue">{{ p.x }}</span></span>
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-forest font-display text-sm font-semibold text-sobre-acento">{{ i + 1 }}</span>
+          <span><span class="block font-display text-lectura font-semibold text-forest">{{ p.t }}</span><span class="block text-xs leading-relaxed text-tenue">{{ p.x }}</span></span>
         </li>
       }
     </ol>
@@ -48,9 +48,9 @@ interface Documento { texto: string; ruta: string }
         <ul class="divide-y divide-fog/60">
           @for (d of g.docs; track d.ruta) {
             <li><a [href]="repo + '/' + d.ruta" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 px-4 py-3 transition hover:bg-acento-suave/60">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-acento-suave text-pine group-hover:bg-forest group-hover:text-white"><app-icono [nombre]="g.icono" clase="h-4 w-4" /></span>
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-acento-suave text-pine group-hover:bg-forest group-hover:text-sobre-acento"><app-icono [nombre]="g.icono" clase="h-4 w-4" /></span>
               <span class="flex-1 text-sm text-forest">{{ d.texto }}</span>
-              <span class="font-mono text-[10px] text-moss">{{ d.ruta }}</span></a></li>
+              <span class="font-mono text-micro text-tenue">{{ d.ruta }}</span></a></li>
           }
         </ul>
       </section>

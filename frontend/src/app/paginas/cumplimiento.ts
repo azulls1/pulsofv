@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { httpResource } from '@angular/common/http';
+import { sinLanzar } from '../core/recursos';
 import { RouterLink } from '@angular/router';
 import { Encabezado } from '../componentes/encabezado';
 import { Estado } from '../componentes/estado';
@@ -22,7 +23,7 @@ const GRUPOS: Record<string, string> = {
         las herramientas, la figura, las referencias APA, la extensión y el formato. Nada se marca a mano.</span>
     </app-encabezado>
 
-    <app-estado [cargando]="q.isLoading()" [error]="q.error()" [vacio]="!q.hasValue()" (reintentar)="q.reload()">
+    <app-estado [cargando]="q.isLoading()" [conDatos]="q.hasValue()" [error]="q.error()" [vacio]="!q.value()?.length" textoVacio="Todavía no hay requisitos disponibles." textoAccion="Cargar requisitos" (reintentar)="q.reload()">
       <section class="stagger-children grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Resumen">
         <app-kpi etiqueta="Comprobaciones" [valor]="cumplidos() + '/' + total()" detalle="en verde" icono="escudo" />
         <app-kpi etiqueta="Contenidos mínimos" valor="12" detalle="que pide el enunciado" icono="lista" />
@@ -38,10 +39,10 @@ const GRUPOS: Record<string, string> = {
               <li class="flex flex-wrap items-start gap-3 px-4 py-3">
                 <app-icono [nombre]="x.cumplido ? 'checkCirculo' : 'alerta'" clase="mt-0.5 h-5 w-5 shrink-0 {{ x.cumplido ? 'text-bien' : 'text-mal' }}" />
                 <span class="min-w-0 flex-1">
-                  <span class="flex flex-wrap items-baseline gap-2"><span class="font-mono text-[11px] text-moss">{{ x.id }}</span><span class="font-medium text-forest">{{ x.texto }}</span></span>
+                  <span class="flex flex-wrap items-baseline gap-2"><span class="font-mono text-etiqueta text-tenue">{{ x.id }}</span><span class="font-medium text-forest">{{ x.texto }}</span></span>
                   <span class="block text-xs text-tenue">{{ x.evidencia }}</span>
                 </span>
-                <a [routerLink]="x.ruta" class="font-mono text-[11px] text-forest underline underline-offset-2">ver en el portal</a>
+                <a [routerLink]="x.ruta" class="font-mono text-etiqueta text-forest underline underline-offset-2">ver en el portal</a>
               </li>
             }
           </ul>
@@ -67,7 +68,7 @@ const GRUPOS: Record<string, string> = {
   `,
 })
 export class CumplimientoPagina {
-  protected readonly q = httpResource<Requisito[]>(() => '/api/cumplimiento');
+  protected readonly q = sinLanzar(httpResource<Requisito[]>(() => '/api/cumplimiento'));
   protected readonly c = inject(ContenidoServicio).recurso;
   protected readonly total = computed(() => this.q.value()?.length ?? 0);
   protected readonly cumplidos = computed(() => (this.q.value() ?? []).filter((x) => x.cumplido).length);

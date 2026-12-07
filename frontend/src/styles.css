@@ -1,13 +1,21 @@
 @import "tailwindcss";
-/* Forest Design System (el mismo kit que portal-act3, etiqmorfsintac y designsystem de iAgentek) */
+/* Forest Design System (kit de diseño de iAgentek): componentes, página y utilidades. Sus fichas viven aquí. */
 @import "./forest/forest.css";
 
-/* ═══════════════════════════════════════════════════════════
-   Tokens de la app mapeados a la paleta Forest.
-   Reglas heredadas del Forest DS: solo modo claro, fondo #F7F8F7,
-   primario forest #04202C, Sora (títulos) · DM Sans (texto) · JetBrains Mono (datos).
-   ═══════════════════════════════════════════════════════════ */
-@theme {
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════
+   MAESTRO DE ESTILO GLOBAL — la única casa de color, tipografía, radio, sombra, capa y movimiento.
+   Fuera de este archivo y del kit `forest/` ningún archivo escribe un valor visual a mano: usa estas
+   fichas (clases `bg-panel`, `text-tenue`, `text-etiqueta`…, o `var(--color-…)` en los SVG).
+   El guardián `herramientas/revisa-estilo-global.mjs` lo hace cumplir y `backend/tests/test_diseno.py`
+   comprueba que docs/DISENO.md y este archivo digan lo mismo (incluido el contraste calculado).
+   Reglas del Forest DS: solo modo claro, fondo #F7F8F7, primario forest #04202C, Sora (títulos),
+   DM Sans (texto) y JetBrains Mono (datos).
+   ═══════════════════════════════════════════════════════════════════════════════════════════════ */
+@theme static {
+  /* La paleta de fábrica de Tailwind se apaga: solo existen las fichas de abajo (`bg-emerald-400` ya no compila). */
+  --color-*: initial;
+
+  /* Superficies, texto y bordes */
   --color-fondo: #F7F8F7;
   --color-panel: #FFFFFF;
   --color-borde: #DFE4E0;
@@ -15,47 +23,148 @@
   --color-tenue: #5B7065;
   --color-acento: #04202C;
   --color-acento-suave: #EFF2F0;
-  --color-bien: #059669;
+  --color-sobre-acento: #FFFFFF;
+  --color-foco: #04202C;
+  --color-control: #7D8F84;
+  --color-sombra: #000000;
+  /* Nombres del kit Forest (se conservan: el kit y las páginas los usan) */
+  --color-forest: #04202C;
+  --color-bark: #1A3036;
+  --color-evergreen: #304040;
+  --color-pine: #5B7065;
+  --color-moss: #9EADA3;
+  --color-fog: #C9D1C8;
+  --color-apagado: #7D8F84;
+  /* Estados (texto y relleno con contraste AA sobre su fondo suave) */
+  --color-bien: #047857;
   --color-bien-suave: #ECFDF5;
-  --color-mal: #DC2626;
+  --color-mal: #B91C1C;
   --color-mal-suave: #FEF2F2;
-  --color-aviso: #D97706;
+  --color-aviso: #B45309;
   --color-aviso-suave: #FFFBEB;
+  /* Estados sobre fondo oscuro (la tarjeta de portada y de acción) */
+  --color-bien-claro: #34D399;
+  --color-bien-texto-claro: #6EE7B7;
+  --color-mal-texto-claro: #FCA5A5;
+
+  /* Tipografía: familias y escala propia (la escala estándar de Tailwind, de `text-xs` a `text-4xl`, no cambia) */
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-display: "Sora", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --text-minimo: 0.5rem;
+  --text-micro: 0.625rem;
+  --text-etiqueta: 0.6875rem;
+  --text-nota: 0.78125rem;
+  --text-detalle: 0.8125rem;
+  --text-lectura: 0.9375rem;
+  --tracking-rotulo: 0.14em;
+  --tracking-seccion: 0.12em;
+
+  /* Espaciado: base de 4 px (clases `p-1` = 4 px, `p-4` = 16 px…) */
+  --spacing: 0.25rem;
+
+  /* Radios (los vigentes en producción: el kit Forest los fijó en 4, 8, 12 y 16 px) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Sombras */
+  --shadow-tarjeta: 0 1px 2px rgb(0 0 0 / 0.03), 0 4px 12px -2px rgb(0 0 0 / 0.04);
+  --shadow-tarjeta-hover: 0 1px 2px rgb(0 0 0 / 0.03), 0 8px 20px -4px rgb(4 32 44 / 0.1);
+  --shadow-boton: 0 4px 16px rgb(4 32 44 / 0.25);
+  --shadow-icono: 0 8px 24px -8px rgb(4 32 44 / 0.5);
+  --shadow-carta-elegida: 0 12px 24px -8px rgb(4 32 44 / 0.35);
+
+  /* Movimiento: curvas y duraciones (todo se apaga con prefers-reduced-motion) */
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root {
+  /* Capas (z-index) con nombre: se usan como `z-(--capa-encabezado)` */
+  --capa-elevado: 10;
+  --capa-encabezado: 30;
+  --capa-salto: 50;
+  /* Duraciones */
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --stagger-delay: 60ms;
+  /* Fichas semánticas que consume el kit Forest (referencian el color de arriba, no lo repiten) */
+  --color-bg-page: var(--color-fondo);
+  --color-bg-surface: var(--color-panel);
+  --color-bg-hover: var(--color-acento-suave);
+  --color-bg-muted: var(--color-fondo);
+  --color-border: var(--color-borde);
+  --color-border-subtle: var(--color-acento-suave);
+  --color-text-primary: var(--color-texto);
+  --color-text-secondary: var(--color-evergreen);
+  --color-text-muted: var(--color-tenue);
+  --color-text-placeholder: var(--color-tenue);
+  --color-text-accent: var(--color-tenue);
+  --color-focus-ring: var(--color-foco);
+}
+
+@layer base {
+  /* La barra lateral fija (en pantallas angostas, arriba) no debe tapar lo que recibe el foco al desplazarse (WCAG 2.4.11) */
+  html { scroll-padding-top: 5rem; }
+  @media (min-width: 1024px) { html { scroll-padding-top: 1rem; } }
+  /* Foco visible de 3 px en todo lo interactivo (WCAG 2.2 AA); sobre fondo oscuro, en blanco. */
+  :focus-visible { outline: 3px solid var(--color-foco); outline-offset: 2px; }
 }
 
 @layer components {
   .panel {
-    @apply min-w-0 rounded-xl border bg-panel p-5;
+    @apply min-w-0 rounded-xl border bg-panel p-5 shadow-tarjeta;
     border-color: var(--color-border-subtle);
-    box-shadow: 0 1px 2px rgba(0,0,0,0.03), 0 4px 12px -2px rgba(0,0,0,0.04);
     transition: box-shadow 0.25s var(--ease-apple);
   }
-  .panel:hover { box-shadow: 0 1px 2px rgba(0,0,0,0.03), 0 8px 20px -4px rgba(4,32,44,0.1); }
+  .panel:hover { box-shadow: var(--shadow-tarjeta-hover); }
   .titulo { @apply font-display text-2xl font-semibold tracking-tight text-forest; }
   .subtitulo { @apply text-sm text-tenue; }
-  .seccion { @apply mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-moss; }
+  .seccion { @apply mb-3 font-mono text-etiqueta font-medium uppercase tracking-seccion text-tenue; }
   .etiqueta { @apply inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium; }
   .tabla { @apply w-full text-sm; }
-  .tabla th { @apply border-b border-borde px-3 py-2 text-left font-mono text-[11px] font-medium uppercase tracking-wider text-tenue; }
+  .tabla th { @apply border-b border-borde px-3 py-2 text-left font-mono text-etiqueta font-medium uppercase tracking-wider text-tenue; }
   .tabla td { @apply border-b border-borde/60 px-3 py-2 align-top; }
   .boton {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-forest px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-forest px-4 py-2 text-sm font-medium text-sobre-acento disabled:cursor-not-allowed disabled:opacity-50;
     transition: all 150ms var(--ease-apple);
   }
-  .boton:hover:not(:disabled) { background-color: #1A3036; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(4,32,44,0.25); }
-  .boton:focus-visible { outline: none; box-shadow: 0 0 0 2px #F7F8F7, 0 0 0 4px #04202C; }
+  .boton:hover:not(:disabled) { background-color: var(--color-bark); transform: translateY(-1px); box-shadow: var(--shadow-boton); }
   .campo {
-    @apply w-full rounded-lg border border-borde bg-white px-3 py-2 text-sm text-forest outline-none placeholder:text-moss;
+    @apply w-full rounded-lg border border-control bg-panel px-3 py-2 text-sm text-forest placeholder:text-tenue;
     transition: all 150ms var(--ease-apple);
   }
-  .campo:focus { border-color: #04202C; box-shadow: 0 0 0 2px rgba(4,32,44,0.15); }
+  .campo:focus-visible { border-color: var(--color-foco); outline: 3px solid var(--color-foco); outline-offset: 2px; }
 }
 
 code, .mono { font-family: var(--font-mono); font-size: .85em; }
 h1, h2, h3 { font-family: var(--font-display); }
+
+
+/* El kit tiene estilos sin capa para algunos controles. El anillo del portal prevalece sobre ellos. */
+:where(a, button, input, select, textarea, summary, iframe, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 2px;
+}
+/* El selector de fecha nativo mueve el foco entre controles internos. */
+.campo-fecha:focus-within {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 2px;
+  border-radius: var(--radius-lg);
+}
+.campo-fecha .campo:focus-visible { outline: none; }
+app-figura iframe:focus, app-figura:focus-within iframe {
+  outline: 3px solid var(--color-foco);
+  outline-offset: -3px;
+}
+.card-hero :focus-visible, .superficie-oscura :focus-visible {
+  outline-color: var(--color-sobre-acento);
+}
+#contenido:focus { outline: none; }
 
 /* ─── Movimiento ─── */
 /* Cada página entra con un desplazamiento suave; las cuadrículas marcadas aparecen escalonadas. */
@@ -67,7 +176,7 @@ router-outlet + * { display: block; }
 .orbe--lento { animation-duration: 18s; animation-direction: reverse; }
 @keyframes aparecerToken { from { opacity: 0; transform: translateY(6px) scale(.9); } to { opacity: 1; transform: none; } }
 .token-entra { animation: aparecerToken 280ms var(--ease-spring) backwards; }
-@keyframes pulsoCapa { 0%, 100% { background-color: #EFF2F0; } 50% { background-color: #04202C; color: #fff; } }
+@keyframes pulsoCapa { 0%, 100% { background-color: var(--color-acento-suave); } 50% { background-color: var(--color-acento); color: var(--color-sobre-acento); } }
 .capa-activa { animation: pulsoCapa 700ms ease-in-out; }
 /* ─── Transición entre páginas (View Transitions) ─── */
 ::view-transition-old(root) { animation: 220ms var(--ease-apple) both salirPagina; }
@@ -99,7 +208,7 @@ router-outlet + * { display: block; }
 .carta__frente, .carta__dorso { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .carta__dorso { transform: rotateY(180deg); }
 .carta-elegible { transition: transform 200ms var(--ease-spring), box-shadow 200ms; }
-.carta-elegible:hover:not(:disabled), .carta-elegible:focus-visible { transform: translateY(-8px) rotate(-2deg); box-shadow: 0 12px 24px -8px rgba(4,32,44,.35); }
+.carta-elegible:hover:not(:disabled), .carta-elegible:focus-visible { transform: translateY(-8px) rotate(-2deg); box-shadow: var(--shadow-carta-elegida); }
 
 /* ─── Detalles juguetones ─── */
 @keyframes ondear { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
@@ -107,7 +216,7 @@ router-outlet + * { display: block; }
 @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
 .latido { animation: latido 2.4s ease-in-out infinite; }
 @keyframes brillo { from { background-position: -200% 0; } to { background-position: 200% 0; } }
-.brillo { background-image: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); background-size: 200% 100%; animation: brillo 3.5s linear infinite; }
+.brillo { background-image: linear-gradient(110deg, transparent 30%, color-mix(in srgb, var(--color-sobre-acento) 35%, transparent) 50%, transparent 70%); background-size: 200% 100%; animation: brillo 3.5s linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   .revelar { opacity: 1; transform: none; }

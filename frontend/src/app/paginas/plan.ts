@@ -13,18 +13,18 @@ import { ContenidoServicio } from '../core/contenido';
       <span entrada>Cinco etapas sin fechas ni costos, los indicadores con los que se medirá el valor, las mejoras futuras y las conclusiones del documento.</span>
     </app-encabezado>
 
-    <app-estado [cargando]="r.isLoading()" [error]="r.error()" [vacio]="!r.hasValue()" (reintentar)="r.reload()">
+    <app-estado [cargando]="r.isLoading()" [conDatos]="r.hasValue()" [error]="r.error()" [vacio]="!r.hasValue()" (reintentar)="r.reload()">
       @if (r.value(); as c) {
         <section class="panel border-l-4 border-l-forest" appRevelar>
-          <p class="text-[15px] leading-relaxed text-evergreen">{{ c.plan_intro }}</p>
+          <p class="text-lectura leading-relaxed text-evergreen">{{ c.plan_intro }}</p>
         </section>
 
         <h2 class="seccion mt-8">Implantación por etapas</h2>
         <ol class="stagger-children grid gap-3">
           @for (e of c.plan; track e.etapa) {
             <li class="panel flex gap-4">
-              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest font-display text-sm font-semibold text-white">{{ $index + 1 }}</span>
-              <span><h3 class="font-display text-[15px] font-semibold text-forest">{{ e.etapa }}</h3>
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest font-display text-sm font-semibold text-sobre-acento">{{ $index + 1 }}</span>
+              <span><h3 class="font-display text-lectura font-semibold text-forest">{{ e.etapa }}</h3>
                 <p class="mt-1 text-sm leading-relaxed text-evergreen">{{ e.texto }}</p></span>
             </li>
           }
@@ -35,7 +35,7 @@ import { ContenidoServicio } from '../core/contenido';
           @for (i of c.indicadores; track i.nombre) {
             <article class="card-stat h-full">
               <p class="card-stat__label">Indicador</p>
-              <p class="font-display text-[15px] font-semibold text-forest">{{ i.nombre }}</p>
+              <p class="font-display text-lectura font-semibold text-forest">{{ i.nombre }}</p>
               <p class="card-stat__desc !whitespace-normal">{{ i.descripcion }}</p>
             </article>
           }
@@ -51,7 +51,7 @@ import { ContenidoServicio } from '../core/contenido';
 
         <h2 class="seccion mt-8">Conclusiones</h2>
         <section class="panel border-l-4 border-l-forest grid gap-4" appRevelar>
-          @for (p of c.conclusiones; track $index) { <p class="text-[15px] leading-relaxed text-evergreen">{{ p }}</p> }
+          @for (p of c.conclusiones; track $index) { <p class="text-lectura leading-relaxed text-evergreen">{{ p }}</p> }
         </section>
       }
     </app-estado>

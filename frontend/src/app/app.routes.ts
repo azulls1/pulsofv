@@ -16,5 +16,5 @@ export const routes: Routes = [
   { path: 'cumplimiento', title: t('Cumplimiento'), loadComponent: () => import('./paginas/cumplimiento').then((m) => m.CumplimientoPagina) },
   { path: 'metodologia', title: t('Metodología'), loadComponent: () => import('./paginas/metodologia').then((m) => m.MetodologiaPagina) },
   { path: 'entregables', title: t('Entregables'), loadComponent: () => import('./paginas/entregables').then((m) => m.EntregablesPagina) },
-  { path: '**', redirectTo: 'resumen' },
+  { path: '**', title: t('Página no encontrada'), loadComponent: () => import('./paginas/no-encontrada').then((m) => m.NoEncontradaPagina) },
 ];

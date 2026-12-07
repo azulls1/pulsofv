@@ -1,0 +1,28 @@
+{
+  "globales": [
+    "src/styles.css",
+    "src/forest/forest.css",
+    "src/forest/forest-theme.css",
+    "src/forest/forest-layout.css",
+    "src/forest/forest-components.css",
+    "src/forest/forest-page.css",
+    "src/forest/forest-utilities.css",
+    "src/forest/forest-animations.css",
+    "src/forest/forest-print.css",
+    "src/forest/forest-dark-surface.css"
+  ],
+  "carpetas": [
+    "src"
+  ],
+  "excluir": [],
+  "topes": {
+    "color": 0,
+    "paleta": 0,
+    "arbitrario": 0,
+    "medida": 0,
+    "capa": 0,
+    "botonPropio": 0,
+    "enLinea": 0,
+    "fichaInexistente": 0
+  }
+}

@@ -14,12 +14,12 @@ interface Ref { texto: string; url: string | null }
       <span entrada>Las doce referencias del documento en formato APA 7, en orden alfabético. Cada una está citada en el texto.</span>
     </app-encabezado>
 
-    <app-estado [cargando]="r.isLoading()" [error]="r.error()" [vacio]="!r.hasValue()" (reintentar)="r.reload()">
+    <app-estado [cargando]="r.isLoading()" [conDatos]="r.hasValue()" [error]="r.error()" [vacio]="!refs().length" textoVacio="Todavía no hay referencias disponibles." textoAccion="Cargar referencias" (reintentar)="r.reload()">
       <ol class="panel grid gap-3" aria-label="Lista de referencias">
         @for (x of refs(); track $index) {
           <li class="border-b border-fog/60 pb-3 pl-8 -indent-8 text-sm leading-relaxed text-evergreen last:border-b-0 last:pb-0">
             {{ x.texto }}
-            @if (x.url) { <a [href]="x.url" target="_blank" rel="noopener noreferrer" class="break-all font-mono text-[12px] text-forest underline underline-offset-2">{{ x.url }}</a> }
+            @if (x.url) { <a [href]="x.url" target="_blank" rel="noopener noreferrer" class="break-all font-mono text-xs text-forest underline underline-offset-2">{{ x.url }}</a> }
           </li>
         }
       </ol>

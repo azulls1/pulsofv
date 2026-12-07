@@ -1,5 +1,6 @@
 import { Component, computed } from '@angular/core';
 import { httpResource } from '@angular/common/http';
+import { sinLanzar } from '../core/recursos';
 import { RouterLink } from '@angular/router';
 import { Estado } from '../componentes/estado';
 import { Icono, NombreIcono } from '../componentes/icono';
@@ -11,36 +12,36 @@ import { Resumen } from '../core/modelos';
   selector: 'app-resumen',
   imports: [Estado, Icono, Kpi, Revelar, RouterLink],
   template: `
-    <app-estado [cargando]="r.isLoading()" [error]="r.error()" [vacio]="!r.hasValue()" (reintentar)="r.reload()">
+    <app-estado [cargando]="r.isLoading()" [conDatos]="r.hasValue()" [error]="r.error()" [vacio]="!r.hasValue()" (reintentar)="r.reload()">
       @if (r.value(); as d) {
         <section class="card-hero !p-6 !text-left sm:!p-10 animate-fadeInUp">
           <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-            <div class="orbe absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#5B7065]/25 blur-3xl"></div>
-            <div class="orbe orbe--lento absolute -bottom-28 left-16 h-64 w-64 rounded-full bg-[#9EADA3]/15 blur-3xl"></div>
+            <div class="orbe absolute -right-24 -top-24 h-72 w-72 rounded-full bg-pine/25 blur-3xl"></div>
+            <div class="orbe orbe--lento absolute -bottom-28 left-16 h-64 w-64 rounded-full bg-moss/15 blur-3xl"></div>
           </div>
           <div class="relative grid gap-8 lg:grid-cols-[1fr_19rem] lg:items-end">
             <div>
-              <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1 font-mono text-[11px] text-white/85">
-                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span> Actividad 1 individual · {{ d.portada.alumno }}</span>
-              <h1 class="mt-4 font-display text-3xl font-semibold leading-tight text-white sm:text-4xl">{{ d.portada.titulo }}</h1>
-              <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/75">{{ d.portada.subtitulo }}.
-                <span class="text-white">La IA no decide: estructura y prioriza; cada sugerencia muestra el texto que la justifica y siempre revisa un especialista.</span></p>
+              <span class="inline-flex items-center gap-2 rounded-full border border-sobre-acento/10 bg-panel/10 px-3 py-1 font-mono text-etiqueta text-sobre-acento/85">
+                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-bien-claro"></span> Actividad 1 individual · {{ d.portada.alumno }}</span>
+              <h1 class="mt-4 font-display text-3xl font-semibold leading-tight text-sobre-acento sm:text-4xl">{{ d.portada.titulo }}</h1>
+              <p class="mt-4 max-w-2xl text-lectura leading-relaxed text-sobre-acento/75">{{ d.portada.subtitulo }}.
+                <span class="text-sobre-acento">La IA no decide: estructura y prioriza; cada sugerencia muestra el texto que la justifica y siempre revisa un especialista.</span></p>
               <div class="mt-6 flex flex-wrap gap-3">
-                <a routerLink="/simulador" class="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-forest shadow-lg transition hover:-translate-y-0.5">
+                <a routerLink="/simulador" class="inline-flex items-center gap-2 rounded-lg bg-panel px-5 py-2.5 text-sm font-semibold text-forest shadow-lg transition hover:-translate-y-0.5">
                   <app-icono nombre="simulacion" clase="h-4 w-4" /> Probar el flujo</a>
-                <a routerLink="/lienzo" class="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-2.5 text-sm text-white transition hover:bg-white/10">
+                <a routerLink="/lienzo" class="inline-flex items-center gap-2 rounded-lg border border-sobre-acento/25 px-5 py-2.5 text-sm text-sobre-acento transition hover:bg-panel/10">
                   <app-icono nombre="cuadricula" clase="h-4 w-4" /> Ver el lienzo</a>
-                <a routerLink="/entregables" class="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-2.5 text-sm text-white transition hover:bg-white/10">
+                <a routerLink="/entregables" class="inline-flex items-center gap-2 rounded-lg border border-sobre-acento/25 px-5 py-2.5 text-sm text-sobre-acento transition hover:bg-panel/10">
                   <app-icono nombre="descarga" clase="h-4 w-4" /> Descargar el documento</a>
               </div>
             </div>
-            <div class="rounded-xl border border-white/10 bg-white/5 p-4">
-              <p class="mb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">La propuesta en tres ideas</p>
+            <div class="rounded-xl border border-sobre-acento/10 bg-panel/5 p-4">
+              <p class="mb-3 font-mono text-micro uppercase tracking-rotulo text-sobre-acento/70">La propuesta en tres ideas</p>
               <ul class="grid gap-3 text-sm">
                 @for (v of ideas; track v.t; let i = $index) {
                   <li class="animate-slideInRight" [style.animation-delay.ms]="300 + i * 150">
-                    <span class="font-mono text-[10px] text-white/55">{{ v.t }}</span>
-                    <span class="block text-white">{{ v.x }}</span></li>
+                    <span class="font-mono text-micro text-sobre-acento/55">{{ v.t }}</span>
+                    <span class="block text-sobre-acento">{{ v.x }}</span></li>
                 }
               </ul>
             </div>
@@ -58,7 +59,7 @@ import { Resumen } from '../core/modelos';
 
         <h2 class="seccion mt-8">Resumen ejecutivo</h2>
         <section class="panel grid gap-4" appRevelar>
-          @for (p of d.resumen; track $index) { <p class="text-[15px] leading-relaxed text-evergreen">{{ p }}</p> }
+          @for (p of d.resumen; track $index) { <p class="text-lectura leading-relaxed text-evergreen">{{ p }}</p> }
         </section>
 
         <section class="panel mt-6" appRevelar>
@@ -66,10 +67,10 @@ import { Resumen } from '../core/modelos';
           <ul class="grid gap-1.5 md:grid-cols-2 xl:grid-cols-3">
             @for (c of criterios; track c.ruta) {
               <li><a [routerLink]="c.ruta" class="group flex items-center gap-3 rounded-lg px-2 py-2 transition hover:bg-acento-suave">
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-acento-suave text-pine group-hover:bg-forest group-hover:text-white">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-acento-suave text-pine group-hover:bg-forest group-hover:text-sobre-acento">
                   <app-icono [nombre]="c.icono" clase="h-4 w-4" /></span>
                 <span class="flex-1 text-sm text-forest">{{ c.texto }}</span>
-                <span class="font-mono text-[10px] text-moss">{{ c.id }}</span></a></li>
+                <span class="font-mono text-micro text-tenue">{{ c.id }}</span></a></li>
             }
           </ul>
         </section>
@@ -82,7 +83,7 @@ import { Resumen } from '../core/modelos';
   `,
 })
 export class ResumenPagina {
-  protected readonly r = httpResource<Resumen>(() => '/api/resumen');
+  protected readonly r = sinLanzar(httpResource<Resumen>(() => '/api/resumen'));
   protected readonly ideas = [
     { t: 'La IA no decide', x: 'Estructura y prioriza; el especialista conserva la responsabilidad regulatoria.' },
     { t: 'Todo es trazable', x: 'Cada sugerencia muestra su evidencia y cada decisión queda registrada.' },

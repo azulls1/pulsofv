@@ -28,7 +28,7 @@ const PASOS: Record<string, string[]> = {
         en el que actúa; el simulador enseña lo que haría en ese paso.</span>
     </app-encabezado>
 
-    <app-estado [cargando]="r.isLoading()" [error]="r.error()" [vacio]="!r.hasValue()" (reintentar)="r.reload()">
+    <app-estado [cargando]="r.isLoading()" [conDatos]="r.hasValue()" [error]="r.error()" [vacio]="!r.hasValue()" (reintentar)="r.reload()">
       @if (r.value(); as c) {
         <section class="stagger-children grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Cifras">
           <app-kpi etiqueta="Herramientas" [valor]="'' + c.herramientas.length" detalle="servicios y productos de mercado" icono="chip" />
@@ -38,7 +38,7 @@ const PASOS: Record<string, string[]> = {
         </section>
 
         <section class="panel mt-6 border-l-4 border-l-forest" appRevelar>
-          <p class="text-[15px] leading-relaxed text-evergreen">{{ c.herramientas_intro }}</p>
+          <p class="text-lectura leading-relaxed text-evergreen">{{ c.herramientas_intro }}</p>
         </section>
 
         <h2 class="seccion mt-8">Tabla 2 · Servicios y productos</h2>
@@ -47,9 +47,9 @@ const PASOS: Record<string, string[]> = {
             <article class="panel group flex flex-col gap-3 transition hover:-translate-y-0.5">
               <header class="flex items-start justify-between gap-3">
                 <span class="flex items-center gap-3">
-                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-acento-suave text-pine transition group-hover:bg-forest group-hover:text-white">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-acento-suave text-pine transition group-hover:bg-forest group-hover:text-sobre-acento">
                     <app-icono [nombre]="icono(i)" clase="h-5 w-5" /></span>
-                  <h3 class="font-display text-[15px] font-semibold leading-tight text-forest">{{ h.nombre }}</h3>
+                  <h3 class="font-display text-lectura font-semibold leading-tight text-forest">{{ h.nombre }}</h3>
                 </span>
                 <span class="etiqueta shrink-0 bg-acento-suave text-pine">{{ h.categoria }}</span>
               </header>
@@ -57,7 +57,7 @@ const PASOS: Record<string, string[]> = {
               <footer class="mt-auto flex flex-wrap items-center gap-2 border-t border-fog/60 pt-3 text-xs text-tenue">
                 <span>Actúa en el paso</span>
                 @for (p of pasos(h.nombre); track p) {
-                  <a routerLink="/simulador" class="rounded-full bg-forest px-2 py-0.5 font-mono text-[11px] text-white">{{ p }}</a>
+                  <a routerLink="/simulador" class="rounded-full bg-forest px-2 py-0.5 font-mono text-etiqueta text-sobre-acento">{{ p }}</a>
                 }
               </footer>
             </article>

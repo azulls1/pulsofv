@@ -10,7 +10,7 @@ import { Component, computed, effect, input, model } from '@angular/core';
   template: `
     @if (total() > opciones()[0] || paginas() > 1) {
       <nav class="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm" [attr.aria-label]="'Paginación de ' + etiqueta()">
-        <p class="font-mono text-[11px] text-moss tabular-nums" aria-live="polite">
+        <p class="font-mono text-etiqueta text-tenue tabular-nums" aria-live="polite">
           {{ desde() }}–{{ hasta() }} de {{ total() }} {{ etiqueta() }}
         </p>
         <div class="flex items-center gap-1">
@@ -20,7 +20,7 @@ import { Component, computed, effect, input, model } from '@angular/core';
           <span class="px-2 font-mono text-xs tabular-nums sm:hidden">{{ pagina() }} / {{ paginas() }}</span>
           @for (p of numeros(); track $index) {
             @if (p === 0) {
-              <span class="hidden w-6 text-center text-moss sm:inline" aria-hidden="true">…</span>
+              <span class="hidden w-6 text-center text-tenue sm:inline" aria-hidden="true">…</span>
             } @else {
               <button type="button" class="pag-btn hidden tabular-nums sm:inline-flex" [class.pag-btn--activa]="p === pagina()"
                       [attr.aria-current]="p === pagina() ? 'page' : null" [attr.aria-label]="'Página ' + p" (click)="ir(p)">{{ p }}</button>
@@ -41,12 +41,12 @@ import { Component, computed, effect, input, model } from '@angular/core';
     }
   `,
   styles: `
-    .pag-btn { display: inline-flex; height: 2rem; min-width: 2rem; align-items: center; justify-content: center; border-radius: 0.5rem;
-      border: 1px solid transparent; padding: 0 0.5rem; color: #04202C; transition: background-color .15s, border-color .15s; }
-    .pag-btn:hover:not(:disabled) { background: #EEF2EF; border-color: #DFE4E0; }
+    .pag-btn { display: inline-flex; height: 2rem; min-width: 2rem; align-items: center; justify-content: center; border-radius: var(--radius-md);
+      border: 1px solid transparent; padding: 0 0.5rem; color: var(--color-forest); transition: background-color .15s, border-color .15s; }
+    .pag-btn:hover:not(:disabled) { background: var(--color-acento-suave); border-color: var(--color-borde); }
     .pag-btn:disabled { opacity: .35; cursor: not-allowed; }
-    .pag-btn:focus-visible { outline: 2px solid #04202C; outline-offset: 2px; }
-    .pag-btn--activa, .pag-btn--activa:hover:not(:disabled) { background: #04202C; color: #fff; border-color: #04202C; }
+    .pag-btn:focus-visible { outline: 3px solid var(--color-foco); outline-offset: 2px; }
+    .pag-btn--activa, .pag-btn--activa:hover:not(:disabled) { background: var(--color-forest); color: var(--color-sobre-acento); border-color: var(--color-forest); }
   `,
 })
 export class Paginador {

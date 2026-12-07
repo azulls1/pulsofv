@@ -22,15 +22,15 @@ const CAPAS = [
       <span entrada>La Figura 1 del documento y los seis pasos del flujo, de que llega una comunicación a que un especialista decide.</span>
     </app-encabezado>
 
-    <app-estado [cargando]="r.isLoading()" [error]="r.error()" [vacio]="!r.hasValue()" (reintentar)="r.reload()">
+    <app-estado [cargando]="r.isLoading()" [conDatos]="r.hasValue()" [error]="r.error()" [vacio]="!r.hasValue()" (reintentar)="r.reload()">
       @if (r.value(); as c) {
         <section class="panel border-l-4 border-l-forest" appRevelar>
-          <p class="text-[15px] leading-relaxed text-evergreen">{{ c.arquitectura_intro }}</p>
+          <p class="text-lectura leading-relaxed text-evergreen">{{ c.arquitectura_intro }}</p>
         </section>
 
         <h2 class="seccion mt-8">Figura 1 · Arquitectura en cuatro capas</h2>
         <figure class="panel group !p-2" appRevelar>
-          <button type="button" class="block w-full cursor-zoom-in overflow-hidden rounded-lg bg-white" (click)="ampliada.set(true)" aria-label="Ampliar la Figura 1">
+          <button type="button" class="block w-full cursor-zoom-in overflow-hidden rounded-lg bg-panel" (click)="ampliada.set(true)" aria-label="Ampliar la Figura 1">
             <img src="/figuras/arquitectura.png" alt="Figura 1. Arquitectura de Pulso FV en cuatro capas: canales, procesamiento con IA, decisión humana y gobierno"
                  class="w-full transition duration-700 group-hover:scale-[1.01]" loading="lazy" />
           </button>
@@ -40,9 +40,9 @@ const CAPAS = [
           </figcaption>
         </figure>
         @if (ampliada()) {
-          <div class="fixed inset-0 z-50 flex items-center justify-center bg-forest/70 p-4 backdrop-blur-sm animate-fadeIn" role="dialog" aria-modal="true"
+          <div class="fixed inset-0 z-(--capa-salto) flex items-center justify-center bg-forest/70 p-4 backdrop-blur-sm animate-fadeIn" role="dialog" aria-modal="true"
                aria-label="Figura 1 ampliada" tabindex="-1" (click)="ampliada.set(false)" (keydown.escape)="ampliada.set(false)">
-            <figure class="max-h-full max-w-6xl overflow-auto rounded-xl bg-white p-3 animate-scaleIn" (click)="$event.stopPropagation()">
+            <figure class="max-h-full max-w-6xl overflow-auto rounded-xl bg-panel p-3 animate-scaleIn" (click)="$event.stopPropagation()">
               <img src="/figuras/arquitectura.png" alt="Figura 1 ampliada" class="w-full" />
               <button type="button" class="boton mt-3" (click)="ampliada.set(false)"><app-icono nombre="x" clase="h-4 w-4" /> Cerrar</button>
             </figure>
@@ -53,11 +53,11 @@ const CAPAS = [
           @for (k of capas; track k.n; let i = $index) {
             <article class="panel group flex flex-col gap-2 transition hover:-translate-y-0.5">
               <span class="flex items-center gap-2">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-acento-suave text-pine transition group-hover:bg-forest group-hover:text-white">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-acento-suave text-pine transition group-hover:bg-forest group-hover:text-sobre-acento">
                   <app-icono [nombre]="k.icono" clase="h-4 w-4" /></span>
-                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-moss">Capa {{ i + 1 }}</span>
+                <span class="font-mono text-micro uppercase tracking-seccion text-tenue">Capa {{ i + 1 }}</span>
               </span>
-              <h3 class="font-display text-[15px] font-semibold text-forest">{{ k.n }}</h3>
+              <h3 class="font-display text-lectura font-semibold text-forest">{{ k.n }}</h3>
               <p class="text-xs leading-relaxed text-tenue">{{ k.t }}</p>
             </article>
           }
@@ -72,8 +72,8 @@ const CAPAS = [
         <ol class="grid gap-3" appRevelar>
           @for (p of c.flujo; track $index; let i = $index) {
             <li class="panel flex gap-4">
-              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest font-display text-sm font-semibold text-white">{{ i + 1 }}</span>
-              <p class="text-[15px] leading-relaxed text-evergreen">{{ p }}</p>
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest font-display text-sm font-semibold text-sobre-acento">{{ i + 1 }}</span>
+              <p class="text-lectura leading-relaxed text-evergreen">{{ p }}</p>
             </li>
           }
         </ol>

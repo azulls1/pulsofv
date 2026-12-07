@@ -1,5 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { httpResource } from '@angular/common/http';
+import { sinLanzar } from './core/recursos';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Icono, NombreIcono } from './componentes/icono';
 import { Requisito } from './core/modelos';
@@ -18,7 +19,7 @@ interface Enlace {
 })
 export class App {
   protected readonly menuAbierto = signal(false);
-  private readonly cumplimiento = httpResource<Requisito[]>(() => '/api/cumplimiento');
+  private readonly cumplimiento = sinLanzar(httpResource<Requisito[]>(() => '/api/cumplimiento'));
   /** Insignia del menú calculada desde la API, no escrita a mano. */
   protected readonly insignias = computed<Record<string, string>>(() => {
     const c = this.cumplimiento.value();
