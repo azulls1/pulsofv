@@ -49,7 +49,7 @@ def leeme(c) -> str:
 
 | Archivo | Qué es |
 |---|---|
-| `{NOMBRE_DOC}.docx` | Documento de la actividad. Cuerpo Calibri 12 a 1.5, tablas de 10.5 pt y referencias a interlineado sencillo. |
+| `{NOMBRE_DOC}.docx` | Documento de la actividad. Cuerpo Calibri 12, interlineado 1.5 en cuerpo y referencias, y tablas de 10.5 pt. |
 | `{NOMBRE_DOC}.pdf` | El mismo documento en PDF |
 
 ## Dónde está cada criterio de la rúbrica
@@ -90,7 +90,7 @@ def main() -> None:
         shutil.rmtree(DESTINO)
     DESTINO.mkdir()
     agregar(doc / f"{NOMBRE_DOC}.docx", f"documento/{NOMBRE_DOC}.docx", "Documento de la actividad (Word)", "Documento",
-            "Entrega", "Propuesta completa · 10 páginas · cuerpo Calibri 12 a 1.5 · 21 referencias")
+            "Entrega", f"Propuesta completa · 10 páginas · cuerpo Calibri 12 a 1.5 · {len(C.REFERENCIAS)} referencias")
     agregar(doc / f"{NOMBRE_DOC}.pdf", f"documento/{NOMBRE_DOC}.pdf", "Documento de la actividad (PDF)", "PDF",
             "Entrega", "El mismo documento en PDF, listo para leer y subir al campus")
     zip_ruta = DESTINO / "documento" / f"{NOMBRE_DOC}_Entrega.zip"

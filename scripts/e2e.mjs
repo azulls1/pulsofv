@@ -199,7 +199,7 @@ try {
     const actores = pagina.getByRole('list', { name: 'Los seis pasos del documento' }).locator('strong');
     await actores.last().waitFor();
     assert.deepEqual(await actores.allTextContents(), ['[Sistema]', '[IA]', '[IA]', '[IA]', '[Persona]', '[Persona]']);
-    const figura = pagina.getByRole('img', { name: /muestreo humano, comprobación de duplicados/ });
+    const figura = pagina.getByRole('img', { name: /retorno del reentrenamiento al paso 3/ });
     await figura.scrollIntoViewIfNeeded();
     await pagina.waitForFunction(() => document.querySelector('img[src="/figuras/arquitectura.png"]')?.naturalWidth > 0);
 
@@ -212,14 +212,14 @@ try {
     assert.deepEqual(await pagina.locator('app-regulacion article p').allTextContents(), contenido.regulacion.map((n) => n.texto));
   });
 
-  await paso('Bibliografía completa con 21 títulos en cursiva y 19 enlaces', async () => {
+  await paso('Bibliografía completa con 17 títulos en cursiva y 15 enlaces', async () => {
     const contenido = await (await pagina.request.get(`${base}/api/contenido`)).json();
     await visitar('referencias');
     const lista = pagina.getByRole('list', { name: 'Lista de referencias' });
     await lista.waitFor();
-    assert.equal(await lista.getByRole('listitem').count(), 21);
+    assert.equal(await lista.getByRole('listitem').count(), 17);
     assert.deepEqual(await lista.locator('em').allTextContents(), contenido.referencias.map((r) => r.split('*')[1]));
-    assert.equal(await lista.getByRole('link').count(), 19);
+    assert.equal(await lista.getByRole('link').count(), 15);
     assert.deepEqual(await lista.getByRole('listitem').allTextContents(), contenido.referencias.map((r) => r.replaceAll('*', '')));
   });
 
@@ -340,6 +340,7 @@ try {
   await paso('análisis con evidencia normalizada y evaluación de los 12 casos accesible', async () => {
     await visitar('simulador');
     await elegir('C01');
+    await pagina.getByText('Día cero regulatorio', { exact: true }).waitFor();
     const reaccion = pagina.getByText('erupción cutánea · término sugerido: Rash', { exact: true });
     const evidencia = reaccion.locator('..').getByRole('button', { name: 'Ver evidencia de Reacción', exact: true });
     await evidencia.click();
@@ -412,7 +413,7 @@ try {
     await pagina.locator('app-kpi [aria-label="26/26"]').waitFor();
     const formato = pagina.getByRole('listitem').filter({ hasText: 'C5.2' });
     await formato.getByText('Aviso informativo').waitFor();
-    assert.match(await formato.textContent(), /Calibri 12 pt con interlineado 1\.5.*10\.5 pt.*interlineado sencillo/);
+    assert.match(await formato.textContent(), /Calibri 12 pt con interlineado 1\.5\. Referencias a interlineado 1\.5\. Aviso: tablas a 10\.5 pt\./);
   });
 
   await paso('una escritura fallida conserva el análisis anterior y se envía una sola vez', async () => {

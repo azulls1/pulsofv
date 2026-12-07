@@ -23,8 +23,8 @@ RESUMEN = [
      "texto y voz no estructurados: llamadas al centro de atención, correos de médicos y pacientes, formularios web y "
      "comentarios de los representantes médicos. Hoy un equipo pequeño las lee una por una, identifica los casos "
      "válidos, transcribe sus datos a la base de seguridad y codifica los términos médicos. Con el volumen "
-     "creciente, el riesgo es doble: casos que se reconocen tarde y se notifican fuera de plazo, y especialistas que "
-     "dedican su tiempo a capturar datos en lugar de evaluar la seguridad del paciente."),
+     "creciente, el riesgo es doble: casos que se reconocen tarde y fuera de plazo, y especialistas que capturan "
+     "datos en lugar de evaluar la seguridad del paciente."),
     ("La propuesta, Pulso FV, usa servicios de inteligencia artificial (IA) disponibles en el mercado para hacer el "
      "trabajo mecánico de esa cadena: transcribir las llamadas, ocultar los datos personales innecesarios, detectar las "
      "comunicaciones que probablemente contienen un evento adverso, extraer medicamento, síntomas, dosis y fechas, "
@@ -32,7 +32,7 @@ RESUMEN = [
      "Se apoya en Azure AI Speech, Azure AI Language, Azure OpenAI, una base de seguridad comercial y Power BI."),
     ("La decisión sigue siendo humana: ningún caso se notifica sin la revisión de un especialista de "
      "farmacovigilancia; lo que el sistema marca como «sin evento» no se borra y un muestreo humano periódico "
-     "verifica que no se esté perdiendo ningún caso. Cada sugerencia queda registrada con el fragmento de texto que la "
+     "estima cuántos casos se omiten y permite ajustar el umbral. Cada sugerencia queda registrada con el fragmento de texto que la "
      "justifica. La propuesta trata los datos de salud como datos personales sensibles (Ley Federal de Protección de "
      "Datos Personales en Posesión de los Particulares [LFPDPPP], 2025), se valida como sistema computarizado "
      "regulado y sigue los principios de riesgo, explicabilidad y gobierno del informe sobre IA en farmacovigilancia "
@@ -57,14 +57,14 @@ INTRODUCCION = [
      "nacional, un portafolio de medicamentos de prescripción y de venta libre, un centro de atención telefónica y una "
      "fuerza de ventas que visita médicos. La empresa es hipotética. El alcance se limita a la entrada de casos (de la "
      "comunicación recibida al borrador de caso revisado); la evaluación médica de causalidad, la detección de señales "
-     "y la notificación siguen en manos del equipo, aunque el diseño las deja preparadas para fases posteriores."),
+     "y la notificación siguen en manos del equipo."),
 ]
 
 PROBLEMA = [
     ("El problema de negocio no es la falta de información, sino su forma. Casi todo lo que recibe "
-     "el área llega como lenguaje natural: una paciente que llama porque le salió un sarpullido después de tomar un "
-     "antibiótico, un médico que escribe que dos de sus pacientes tuvieron mareo con una nueva presentación, un "
-     "comentario anotado por un representante médico tras una visita. Muchas de esas comunicaciones no son casos "
+     "el área llega como lenguaje natural: una paciente que llama por un sarpullido tras tomar un antibiótico, "
+     "un médico que escribe que dos pacientes tuvieron mareo con una nueva presentación, una nota de un "
+     "representante médico tras una visita. Muchas de esas comunicaciones no son casos "
      "(son dudas de precio, de disponibilidad o de dosis), y las que sí lo son mezclan datos relevantes con datos "
      "personales que no deberían circular."),
     ("El proceso manual tiene cuatro puntos débiles. Primero, el reconocimiento: una sospecha escondida en un correo "
@@ -84,10 +84,9 @@ VALOR = (
     "cadena de valor de la farmacovigilancia. En la recepción aporta más: transcribe, filtra, oculta datos personales, "
     "extrae y estructura. En la evaluación asiste: presenta el caso con evidencia resaltada, codificación sugerida y "
     "prioridad, pero el juicio de causalidad y de gravedad sigue siendo del especialista. En la notificación solo "
-    "prepara: la base de seguridad genera el informe E2B(R3) (ICH, s. f.; Oracle, 2026), que se envía con aprobación "
-    "humana. Para el laboratorio, significa más holgura en los plazos regulatorios y evidencia auditable de cada "
-    "decisión; para quien notifica, una atención más rápida. Son beneficios esperados, que el piloto comprobará "
-    "frente a la línea base."
+    "prepara: la base de seguridad genera el informe E2B(R3) (Oracle, 2026), que se envía con aprobación "
+    "humana. Para el laboratorio, se espera más holgura en los plazos regulatorios y evidencia auditable de cada "
+    "decisión; para quien notifica, una atención más rápida."
 )
 
 # Lienzo del caso de uso (los siete elementos que pide el enunciado)
@@ -126,7 +125,7 @@ HERRAMIENTAS_INTRO = (
     "no con desarrollos a medida (Universidad Internacional de La Rioja [UNIR], 2026): el trabajo propio es integrar, "
     "etiquetar datos y validar. Se toma Microsoft Azure como referencia porque reúne voz, lenguaje clínico en español, "
     "modelos de lenguaje y gobierno de modelos en una sola plataforma; AWS o Google Cloud serían una alternativa "
-    "válida. La región, la versión y la fecha de soporte de cada servicio se fijan en la validación del sistema. La "
+    "válida. La región y la versión de cada servicio se fijan en la validación del sistema. La "
     "tabla 2 indica la técnica de IA de cada servicio y por qué se eligió."
 )
 
@@ -143,7 +142,7 @@ HERRAMIENTAS = [
      "(Microsoft, s. f.-d)."),
     ("Text Analytics for health", "Extracción de entidades y relaciones (PLN clínico)",
      "Extrae medicamentos, dosis, síntomas y fechas, con relaciones y aserciones (negación, duda). Se elige por ser un "
-     "modelo clínico ya entrenado que admite español (Microsoft, s. f.-g)."),
+     "modelo clínico ya entrenado que admite español (Microsoft, s. f.-f)."),
     ("Azure OpenAI (salida estructurada)", "Modelo de lenguaje con salida estructurada",
      "Arma el borrador con los cuatro criterios mínimos y el texto fuente de cada campo. Se elige porque la salida "
      "estructurada fija un formato que la base recibe (Microsoft, s. f.-a)."),
@@ -151,11 +150,11 @@ HERRAMIENTAS = [
      "Valida los términos sugeridos contra el diccionario oficial de la ICH; el modelo propone, el diccionario "
      "decide (MedDRA Maintenance and Support Services Organization [MSSO], s. f.)."),
     ("Base de seguridad (Oracle Argus Safety o equivalente)", "Sistema de registro (reglas, sin IA)",
-     "Aloja el caso, la revisión y los informes E2B(R3), el formato que exige la NOM-220; es donde decide el "
-     "especialista (Secretaría de Salud, 2017; Oracle, 2026)."),
+     "Aloja el caso y la revisión; es donde decide el especialista. La base genera E2B(R3) como formato propuesto, "
+     "sujeto a las especificaciones del CNFV (Secretaría de Salud, 2017; Oracle, 2026)."),
     ("Azure Machine Learning y Power BI", "Gestión de modelos y analítica visual",
      "El primero versiona y monitorea modelos y deriva (Microsoft, s. f.-b); el tablero muestra volumen, plazos y "
-     "precisión (Microsoft, s. f.-f)."),
+     "precisión."),
 ]
 
 ARQUITECTURA_INTRO = (
@@ -169,7 +168,8 @@ ARQUITECTURA_INTRO = (
 FLUJO = [
     ("[Sistema]", "Los canales autorizados (centro de contacto, correo, formulario web y aplicación de la fuerza de "
      "ventas) depositan cada comunicación en una cola de entrada con su fecha y hora de recepción, que se sella antes "
-     "de transcribir nada: es el día cero de los plazos."),
+     "de transcribir nada. El sistema conserva el sello de recepción y registra por separado el día cero regulatorio, "
+     "que es el día en que el responsable de notificar conoce el caso (Secretaría de Salud, 2020)."),
     ("[IA]", "Las llamadas se transcriben y todo el texto pasa por la detección de datos personales: se conservan solo "
      "los datos mínimos del caso (iniciales, edad, sexo) y el original queda cifrado y con acceso restringido."),
     ("[IA]", "El clasificador propone si hay una posible reacción adversa; con duda, el mensaje va a la bandeja, porque "
@@ -194,17 +194,17 @@ ETICA_INTRO = [
      "artículo 9, fracción I: no se requiere consentimiento cuando una disposición jurídica lo dispone, y notificar las "
      "sospechas de reacciones adversas es una obligación de la NOM-220. El fundamento para recibir y notificar un caso "
      "es, entonces, esa obligación y no el consentimiento; el envío a la autoridad se apoya además en el art. 36, "
-     "fracc. V. La excepción no cubre usos adicionales, como reentrenar modelos, que se harían con datos disociados "
+     "fracc. V. Ambas excepciones se limitan al tratamiento y a la transferencia necesarios para cumplir la obligación "
+     "sanitaria y no cubren usos adicionales, como reentrenar modelos, que se harían con datos disociados "
      "(art. 9, fracc. III) o con otro fundamento. Rigen además la finalidad, la proporcionalidad y la seguridad (arts. "
      "11, 12 y 18): los modelos usan texto seudonimizado y el contrato con el proveedor prohíbe entrenar sus modelos "
      "con estos datos."),
     ("Como la solución forma parte de un proceso regulado, se valida como sistema computarizado con un enfoque de "
-     "riesgo y se garantiza la integridad de los datos con registros de auditoría inalterables. Son marcos voluntarios "
-     "o de referencia, no leyes vigentes en México: GAMP 5 (International Society for Pharmaceutical Engineering "
-     "[ISPE], 2022), el marco de riesgos de la IA del NIST (Tabassi, 2023), las pautas éticas de la OMS (World Health "
-     "Organization [WHO], 2021) y el informe CIOMS XIV (CIOMS, 2025). El Reglamento (UE) 2024/1689 sobre IA "
-     "(Reglamento (UE) 2024/1689, 2024) solo aplicaría si el laboratorio opera en Europa, donde añadiría obligaciones "
-     "de transparencia y supervisión humana. La tabla 3 resume los riesgos principales y sus controles."),
+     "riesgo y se garantiza la integridad de los datos con registros de auditoría inalterables. Son marcos voluntarios, "
+     "no leyes vigentes en México: GAMP 5 (International Society for Pharmaceutical Engineering "
+     "[ISPE], 2022) y el informe CIOMS XIV (CIOMS, 2025). Si el sistema o sus resultados "
+     "se utilizan en la Unión Europea, se evaluarán el ámbito de aplicación y las obligaciones que correspondan "
+     "(Reglamento (UE) 2024/1689, 2024). La tabla 3 resume los riesgos y sus controles."),
 ]
 
 RIESGOS = [
@@ -229,10 +229,10 @@ PLAN_INTRO = (
 
 PLAN = [
     ("1. Diagnóstico y gobierno",
-     "Canales y volúmenes, línea base del proceso actual (tiempo a caso, casos fuera de plazo, variabilidad de "
+     "Canales, volúmenes y línea base actual (tiempo a caso, casos fuera de plazo, variabilidad de "
      "codificación), evaluación de impacto en privacidad y comité de gobierno."),
     ("2. Datos y modelos",
-     "Histórico de casos seudonimizado y etiquetado; entrenamiento del clasificador y pruebas del borrador fuera de "
+     "Histórico etiquetado y previamente disociado, o tratado con un fundamento jurídico documentado; entrenamiento del clasificador y pruebas del borrador fuera de "
      "producción, con sensibilidad, precisión y exactitud por campo."),
     ("3. Piloto en paralelo",
      "El sistema sugiere y el equipo trabaja como hoy; se comparan ambos resultados sin afectar la notificación."),
@@ -251,9 +251,9 @@ INDICADORES = [
 ]
 
 MEJORAS = [
-    "Detección de señales sobre la base acumulada con análisis de desproporcionalidad y apoyo de modelos.",
+    "Detección de señales en la base acumulada, con análisis de desproporcionalidad y modelos.",
     "Revisión asistida de literatura científica y de fuentes digitales autorizadas.",
-    "Envío automático, con autorización y firma del responsable, del informe E2B(R3) que ya genera la base de "
+    "Envío automático, con firma del responsable, del informe E2B(R3) de la base de "
     "seguridad y de las solicitudes de seguimiento al notificador cuando faltan criterios mínimos.",
 ]
 
@@ -262,20 +262,17 @@ CONCLUSIONES = [
      "volumen creciente, el proceso tiene reglas claras (los cuatro criterios mínimos, la codificación MedDRA, los "
      "plazos) y el costo de equivocarse por omisión es alto. Las tecnologías necesarias ya existen como servicios "
      "comerciales: la propuesta integra, no investiga."),
-    ("El diseño se sostiene en tres decisiones. La IA no decide: propone, estructura y prioriza, y el especialista "
-     "conserva la responsabilidad regulatoria. Todo es trazable: cada sugerencia muestra su evidencia y cada decisión "
-     "queda registrada. Y el valor se demuestra, no se promete: el piloto en paralelo y la línea base permiten saber "
-     "si la herramienta mejora los plazos y la consistencia con una sensibilidad medida y vigilada. Con esos límites, "
-     "la IA libera al equipo de la captura y la transcripción para que dedique su criterio clínico a proteger al "
+    ("El diseño se sostiene en tres decisiones: la IA propone, estructura y prioriza, y el especialista conserva la "
+     "responsabilidad regulatoria; todo es trazable, con la evidencia de cada sugerencia y el registro de cada "
+     "decisión; y el valor se demuestra con el piloto en paralelo y la línea base, con una sensibilidad medida y "
+     "vigilada. Con esos límites, "
+     "se espera que la IA libere al equipo de la captura y la transcripción para que dedique su criterio clínico a proteger al "
      "paciente."),
 ]
 
 REFERENCIAS = [
     "Council for International Organizations of Medical Sciences. (2025). *Artificial intelligence in pharmacovigilance: "
     "Report of the CIOMS Working Group XIV*. https://doi.org/10.56759/cdob6397",
-    "International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use. (s. f.). "
-    "*ICH E2B(R3) implementation guide and Q&A*. Recuperado el 6 de diciembre de 2026 de "
-    "https://ich.org/guidelines-products/estri/ich-e2br3-implementation-guide-and-qa/",
     "International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use. (2025). "
     "*ICH harmonised guideline: Post-approval safety data: Definitions and standards for management and reporting of "
     "individual case safety reports E2D(R1)*. https://database.ich.org/sites/default/files/"
@@ -283,40 +280,31 @@ REFERENCIAS = [
     "International Society for Pharmaceutical Engineering. (2022). *GAMP 5 guide: A risk-based approach to compliant "
     "GxP computerized systems* (2.ª ed.). ISPE.",
     "Ley Federal de Protección de Datos Personales en Posesión de los Particulares. (2025, 20 de marzo). *Diario "
-    "Oficial de la Federación*. https://dof.gob.mx/nota_detalle.php?codigo=5752569&fecha=20/03/2025",
+    "Oficial de la Federación*. https://dof.gob.mx/nota_detalle.php?codigo=5752569",
     "Ley General de Salud. (1984, 7 de febrero). *Diario Oficial de la Federación*. Última reforma: 15 de enero de "
     "2026. https://www.diputados.gob.mx/LeyesBiblio/pdf/LGS.pdf",
-    "MedDRA Maintenance and Support Services Organization. (s. f.). *MedDRA*. Recuperado el 6 de diciembre de 2026 de "
+    "MedDRA Maintenance and Support Services Organization. (s. f.). *MedDRA*. "
     "https://www.meddra.org/",
     "Microsoft. (s. f.-a). *How to use structured outputs with Azure OpenAI in Microsoft Foundry Models*. Microsoft "
-    "Learn. Recuperado el 6 de diciembre de 2026 de "
+    "Learn. "
     "https://learn.microsoft.com/azure/ai-services/openai/how-to/structured-outputs",
-    "Microsoft. (s. f.-b). *What is Azure Machine Learning?* Microsoft Learn. Recuperado el 6 de diciembre de 2026 de "
+    "Microsoft. (s. f.-b). *What is Azure Machine Learning?* Microsoft Learn. "
     "https://learn.microsoft.com/azure/machine-learning/overview-what-is-azure-machine-learning",
-    "Microsoft. (s. f.-c). *What is Azure Speech?* Microsoft Learn. Recuperado el 6 de diciembre de 2026 de "
+    "Microsoft. (s. f.-c). *What is Azure Speech?* Microsoft Learn. "
     "https://learn.microsoft.com/azure/ai-services/speech-service/overview",
-    "Microsoft. (s. f.-d). *What is custom text classification?* Microsoft Learn. Recuperado el 6 de diciembre de "
-    "2026 de https://learn.microsoft.com/azure/ai-services/language-service/custom-text-classification/overview",
-    "Microsoft. (s. f.-e). *What is PII detection in Azure Language?* Microsoft Learn. Recuperado el 6 de diciembre "
-    "de 2026 de https://learn.microsoft.com/azure/ai-services/language-service/personally-identifiable-information/overview",
-    "Microsoft. (s. f.-f). *What is Power BI?* Microsoft Learn. Recuperado el 6 de diciembre de 2026 de "
-    "https://learn.microsoft.com/power-bi/fundamentals/power-bi-overview",
-    "Microsoft. (s. f.-g). *What is Text analytics for health in Azure Language?* Microsoft Learn. Recuperado el 6 de "
-    "diciembre de 2026 de https://learn.microsoft.com/azure/ai-services/language-service/text-analytics-for-health/overview",
+    "Microsoft. (s. f.-d). *What is custom text classification?* Microsoft Learn. https://learn.microsoft.com/azure/ai-services/language-service/custom-text-classification/overview",
+    "Microsoft. (s. f.-e). *What is PII detection in Azure Language?* Microsoft Learn. https://learn.microsoft.com/azure/ai-services/language-service/personally-identifiable-information/overview",
+    "Microsoft. (s. f.-f). *What is Text analytics for health in Azure Language?* Microsoft Learn. https://learn.microsoft.com/azure/ai-services/language-service/text-analytics-for-health/overview",
     "Oracle. (2026). *Oracle Life Sciences Argus Interchange user's guide: Release 2026.1.01* (G45994-01). "
     "https://docs.oracle.com/en/industries/life-sciences/argus-safety/2026.1.01/aeoba/"
     "oracle-life-sciences-argus-interchange-users-guide.pdf",
     "Reglamento (UE) 2024/1689 del Parlamento Europeo y del Consejo, de 13 de junio de 2024, por el que se establecen "
     "normas armonizadas en materia de inteligencia artificial. (2024, 12 de julio). *Diario Oficial de la Unión Europea*, L 2024/1689. https://eur-lex.europa.eu/eli/reg/2024/1689/oj/spa",
     "Secretaría de Salud. (2017, 19 de julio). Norma Oficial Mexicana NOM-220-SSA1-2016, Instalación y operación de la "
-    "farmacovigilancia. *Diario Oficial de la Federación*. https://dof.gob.mx/nota_detalle.php?codigo=5490830&fecha=19/07/2017",
+    "farmacovigilancia. *Diario Oficial de la Federación*. https://dof.gob.mx/nota_detalle.php?codigo=5490830",
     "Secretaría de Salud. (2020, 30 de septiembre). Modificación a la Norma Oficial Mexicana NOM-220-SSA1-2016, "
     "Instalación y operación de la farmacovigilancia. *Diario Oficial de la Federación*. "
-    "https://dof.gob.mx/nota_detalle.php?codigo=5601541&fecha=30/09/2020",
-    "Tabassi, E. (2023). *Artificial intelligence risk management framework (AI RMF 1.0)* (NIST AI 100-1). National "
-    "Institute of Standards and Technology. https://doi.org/10.6028/NIST.AI.100-1",
+    "https://dof.gob.mx/nota_detalle.php?codigo=5601541",
     "Universidad Internacional de La Rioja. (2026). *Inteligencia Artificial y Computación Cognitiva: Temas 2 y 3* "
     "[Material de la asignatura]. UNIR México.",
-    "World Health Organization. (2021). *Ethics and governance of artificial intelligence for health: WHO guidance*. "
-    "https://www.who.int/publications/i/item/9789240029200",
 ]

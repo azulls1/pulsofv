@@ -10,6 +10,7 @@ Uso:  python3 scripts/generar_semilla.py
 """
 import importlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -48,21 +49,26 @@ ENUNCIADO = {
     ],
 }
 
-# Parámetros del simulador. El plazo es de DEMOSTRACIÓN: el documento solo dice que los plazos de los casos graves se
-# cuentan en días naturales desde que la empresa conoce el caso; el valor vigente lo confirma el responsable sanitario.
+# El plazo de demostración usa la recepción. El documento registra aparte el día en que el responsable conoce el caso.
 PARAMETROS = {"plazo_grave_dias": 15, "dias_por_vencer": 3, "umbral_posible_evento": 0.70, "umbral_duda": 0.40, "umbral_duplicado": 0.75}
 
 
 def secciones_regulacion(parrafos: list[str]) -> list[dict]:
     """Agrupa el texto del documento por su ámbito y conserva cada frase de la fuente."""
-    mexico, referencias = parrafos
-    marcos, separador, europa = referencias.partition(" El Reglamento (UE)")
-    if not separador:
-        raise ValueError("Falta el apartado de aplicación del reglamento europeo")
+    mexico, *marcos_y_ue = parrafos
+    # La redacción cambia entre revisiones. La oración sobre la UE conserva el identificador de la norma.
+    oraciones = [
+        oracion
+        for parrafo in marcos_y_ue
+        for oracion in re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÜÑ])", parrafo)
+    ]
+    inicio_ue = next((i for i, oracion in enumerate(oraciones) if "2024/1689" in oracion), 0)
+    if not inicio_ue:
+        raise ValueError("Se esperaba la mención de 2024/1689 después de los marcos voluntarios")
     return [
         {"norma": "Obligaciones en México", "texto": mexico},
-        {"norma": "Marcos voluntarios o de referencia", "texto": marcos},
-        {"norma": "Aplicación condicionada en la Unión Europea", "texto": separador.lstrip() + europa},
+        {"norma": "Marcos voluntarios o de referencia", "texto": " ".join(oraciones[:inicio_ue])},
+        {"norma": "Aplicación condicionada en la Unión Europea", "texto": " ".join(oraciones[inicio_ue:])},
     ]
 
 

@@ -2,11 +2,11 @@
 begin;
 delete from pulsofv.entregables;
 insert into pulsofv.entregables (ruta, nombre, tipo, criterio, detalle, bytes, sha256, orden) values
-    ('documento/Actividad1_Individual_HernandezMata_Adonai.docx', 'Documento de la actividad (Word)', 'Documento', 'Entrega', 'Propuesta completa · 10 páginas · cuerpo Calibri 12 a 1.5 · 21 referencias', 374226, 'b712ad13a0ef7ec8ab9f311f3d5923a1593f6d78633a4b93e2c56c04a25176ed', 0),
-    ('documento/Actividad1_Individual_HernandezMata_Adonai.pdf', 'Documento de la actividad (PDF)', 'PDF', 'Entrega', 'El mismo documento en PDF, listo para leer y subir al campus', 548269, '6d1040d65c26c7cc83f4753ac1a28229e90cd8b6b569cec3babccc81c6b1cbee', 1),
-    ('documento/Actividad1_Individual_HernandezMata_Adonai_Entrega.zip', 'Paquete de entrega', 'Paquete', 'Entrega', 'Documento .docx + .pdf y un LEEME que ubica cada criterio de la rúbrica', 883054, 'e90f724e62acacf5b595fc533c9fad825d2a194213bd2f9486af3a92090e8d4a', 2),
+    ('documento/Actividad1_Individual_HernandezMata_Adonai.docx', 'Documento de la actividad (Word)', 'Documento', 'Entrega', 'Propuesta completa · 10 páginas · cuerpo Calibri 12 a 1.5 · 17 referencias', 377937, '3237da456d3c1f699f1783e93801d8d06cadb2602733dc1f338d010eb9a043c2', 0),
+    ('documento/Actividad1_Individual_HernandezMata_Adonai.pdf', 'Documento de la actividad (PDF)', 'PDF', 'Entrega', 'El mismo documento en PDF, listo para leer y subir al campus', 551824, '8f40006db75dcdaed36d2d6838913e77ed65bed3df44f9be010ec9923e06ec57', 1),
+    ('documento/Actividad1_Individual_HernandezMata_Adonai_Entrega.zip', 'Paquete de entrega', 'Paquete', 'Entrega', 'Documento .docx + .pdf y un LEEME que ubica cada criterio de la rúbrica', 888551, 'c3e27b1194746274ca568dc040eb083957efd1878cc8b0738f114f88485ad5f5', 2),
     ('datos/casos_de_muestra.csv', 'Casos de muestra del simulador', 'Datos', 'Simulador', '12 reportes SINTÉTICOS con su etiqueta esperada (evento, caso válido, gravedad, duplicado)', 4666, '87f664c4c404f611ca6c572c66eb7b3b5c21b882bfc98f58ba0681ea0ca1f0e8', 3),
-    ('figuras/arquitectura.png', 'Arquitectura de alto nivel (figura 1 del documento)', 'Figura', 'C4', 'Seis pasos con actores, rama de muestreo, revisión de duplicados y retorno', 337730, 'b8b7a08c786a5cf663f0f3cc9997264119e828c41b4ebdbdb8ef57282af70fc2', 4),
+    ('figuras/arquitectura.png', 'Arquitectura de alto nivel (figura 1 del documento)', 'Figura', 'C4', 'Seis pasos con actores, rama de muestreo, revisión de duplicados y retorno', 341454, '3cb173aa882bd08d4ff40024dca56e45dc0f1cb9f8a21f7951abec77e432d250', 4),
     ('figuras/arbol-gravedad.png', 'Arbol gravedad', 'Figura', 'Figuras', 'Diagrama · PNG 2x', 307648, '68ea159baa2922fe81f087c7b4c0775f66aeb605a61a12f457411a1a497d059f', 5),
     ('figuras/arquitectura-portal.png', 'Arquitectura portal', 'Figura', 'Figuras', 'Diagrama · PNG 2x', 339232, 'b4e05d36fe5b6a520553bb98b00ed77c59396147bac6aea50144ae88e3251354', 6),
     ('figuras/carriles-ia-humano.png', 'Carriles ia humano', 'Figura', 'Figuras', 'Diagrama · PNG 2x', 231804, '8be5b68feee83f82843cdf8129e0ba4b5b09dcc72d4c6e8935e883d41d352c92', 7),
@@ -19,18 +19,18 @@ insert into pulsofv.entregables (ruta, nombre, tipo, criterio, detalle, bytes, s
     ('figuras/anatomia-flujo.png', 'La línea de entrada de casos', 'Figura', 'Figuras', 'Figura isométrica interactiva · PNG 2x', 438036, 'a9874f0c25f7661d94e5c5be0579ae1b890d8ce9fbf9a09b2b0a6242d6b66adb', 14),
     ('figuras/anatomia-gravedad.png', 'El tablero de gravedad y plazo', 'Figura', 'Figuras', 'Figura isométrica interactiva · PNG 2x', 552812, 'c94f3be3b3e0eac8e21d5531d61d56929e04bfc141f17d0e0e656a946f2f939b', 15),
     ('especificaciones/specs/001-pulso-fv/checklists/accesibilidad-2026-12-06.md', 'accesibilidad-2026-12-06.md', 'Especificación', 'Spec Kit', 'specs/001-pulso-fv/checklists', 2038, '3d7d6b9adca8d6723835361d3fe16a7a18f114e1a00a3560ac64216262aa5f4a', 16),
-    ('especificaciones/specs/001-pulso-fv/checklists/requisitos.md', 'requisitos.md', 'Especificación', 'Spec Kit', 'specs/001-pulso-fv/checklists', 5592, '4a017d05395837b384e793bd84849a14c2997879f9896f9b010dab3b53b47235', 17),
-    ('especificaciones/specs/001-pulso-fv/contracts/api.md', 'api.md', 'Especificación', 'Spec Kit', 'specs/001-pulso-fv/contracts', 12481, '99424678a2a1b751658d95784ce20ae2517f202e4e20d9fd9a7b72ae59107df4', 18),
-    ('especificaciones/specs/001-pulso-fv/data-model.md', 'data-model.md', 'Especificación', 'Spec Kit', 'specs/001-pulso-fv', 10158, 'abef778653051b1d68d42bfaba90723994b16558516aff0c002ec21b13b59c1c', 19),
+    ('especificaciones/specs/001-pulso-fv/checklists/requisitos.md', 'requisitos.md', 'Especificación', 'Spec Kit', 'specs/001-pulso-fv/checklists', 5584, '4b436747255a7ce81f10fe51be51480f5937d9403d66941090e8e2e540f13182', 17),
+    ('especificaciones/specs/001-pulso-fv/contracts/api.md', 'api.md', 'Especificación', 'Spec Kit', 'specs/001-pulso-fv/contracts', 12630, 'ebb91478a5fc993e78ac71bb7ecce3c3327177f9ee5a4c5ab9db8e9652d2725b', 18),
+    ('especificaciones/specs/001-pulso-fv/data-model.md', 'data-model.md', 'Especificación', 'Spec Kit', 'specs/001-pulso-fv', 10250, 'a4009a2c5442605cdcbb90b87d3f5480de1b38942996b59c064d6211a8379888', 19),
     ('especificaciones/specs/001-pulso-fv/plan.md', 'plan.md', 'Especificación', 'Spec Kit', 'specs/001-pulso-fv', 10744, 'e2fb83774a8be10629f3fe28785540d5c58b1be126765827d905305e3128a444', 20),
     ('especificaciones/specs/001-pulso-fv/quickstart.md', 'quickstart.md', 'Especificación', 'Spec Kit', 'specs/001-pulso-fv', 3514, 'f069b1cc41c691ac504d7abe587fd3e22440cff718bfe4d916a9448290a0aeca', 21),
-    ('especificaciones/specs/001-pulso-fv/research.md', 'research.md', 'Especificación', 'Spec Kit', 'specs/001-pulso-fv', 10367, 'e7f1f6f7c6814ef6a9f3684544e33de8f551445d323f872b946a536c2ac3fb2d', 22),
-    ('especificaciones/specs/001-pulso-fv/spec.md', 'spec.md', 'Especificación', 'Spec Kit', 'specs/001-pulso-fv', 25990, 'eed909865b0ac74e7a56905485e8fc067c4eaf87e8471617574759f6545db77e', 23),
-    ('especificaciones/specs/001-pulso-fv/tasks.md', 'tasks.md', 'Especificación', 'Spec Kit', 'specs/001-pulso-fv', 15680, '931c7d963b2137396df3c7c72ae69fc397fd68bb9bf54c197869cb22d00f5c88', 24),
-    ('especificaciones/constitution.md', 'constitution.md', 'Especificación', 'Spec Kit', 'Principios del proyecto', 11967, '2cbbaea1c6e1b5ccb45ffdc332421964b44816afbc5088d9e33a4239303f4ec3', 25),
+    ('especificaciones/specs/001-pulso-fv/research.md', 'research.md', 'Especificación', 'Spec Kit', 'specs/001-pulso-fv', 10067, 'a7cec0f800917e602c73e8b05dd16bbb97855277b8326c18999962378a195147', 22),
+    ('especificaciones/specs/001-pulso-fv/spec.md', 'spec.md', 'Especificación', 'Spec Kit', 'specs/001-pulso-fv', 26083, 'ae1e2a4d6b8ac1740e8df4bd8edb7effd8a35c9f0e687fce846e163115f5b2fc', 23),
+    ('especificaciones/specs/001-pulso-fv/tasks.md', 'tasks.md', 'Especificación', 'Spec Kit', 'specs/001-pulso-fv', 15680, 'c9df59e9cdafd575d3946da87219e55e954365ecfc64725a38d945ac9a02b64b', 24),
+    ('especificaciones/constitution.md', 'constitution.md', 'Especificación', 'Spec Kit', 'Principios del proyecto', 11914, '893f62ad4e18e9cf2554e30b5b02593870f5ebfa3c08c0bb200b8dc2499f66db', 25),
     ('bmad/implementation-artifacts/sprint-status.yaml', 'sprint-status.yaml', 'BMad', 'BMad', 'implementation-artifacts', 2458, '4499a5d015f085a6a1541d2d50bd49a2262f9c2ddbd33f95f4181248bba40457', 26),
     ('bmad/planning-artifacts/architecture.md', 'architecture.md', 'BMad', 'BMad', 'planning-artifacts', 11878, '633444cacc522526866415364bc2e64027c3a06e3de68aafb59a7bc2ad11366f', 27),
-    ('bmad/planning-artifacts/epics.md', 'epics.md', 'BMad', 'BMad', 'planning-artifacts', 13148, '2c52687c8f7d9ac086efa8332c5161cff9489d11018ccb142336554890a2c45e', 28),
+    ('bmad/planning-artifacts/epics.md', 'epics.md', 'BMad', 'BMad', 'planning-artifacts', 13170, 'ca08e0fae995150fe6a323539c5b3666397414f4f4f5ee2a9b5ca8c6e0663279', 28),
     ('bmad/planning-artifacts/prd.md', 'prd.md', 'BMad', 'BMad', 'planning-artifacts', 6375, '98099a828fa60a79fb14068381d474b47f90f0de73a0623c79df1958f4a04648', 29),
-    ('bmad/planning-artifacts/product-brief.md', 'product-brief.md', 'BMad', 'BMad', 'planning-artifacts', 7163, '07af3c917e51db051d204c973b3407841cf1cd078f9df41f959886d66d0aafbc', 30);
+    ('bmad/planning-artifacts/product-brief.md', 'product-brief.md', 'BMad', 'BMad', 'planning-artifacts', 7152, '2b0c9266b540c408a93a2b7432634364fd562b7910d6116d3c9f773ffd49960b', 30);
 commit;
