@@ -1,0 +1,127 @@
+[
+  {
+    "archivo": "01-resumen.png",
+    "titulo": "Resumen",
+    "pie": "Presentación de Pulso FV, cifras clave y la rúbrica con el lugar de cada criterio"
+  },
+  {
+    "archivo": "02-propuesta.png",
+    "titulo": "Introducción y problema",
+    "pie": "Contexto del laboratorio, problema de negocio y propuesta de valor de la farmacovigilancia asistida por IA"
+  },
+  {
+    "archivo": "03-lienzo.png",
+    "titulo": "Lienzo del caso de uso",
+    "pie": "Socios, actividades, recursos, propuesta de valor, clientes, canales y experiencia en un solo lienzo"
+  },
+  {
+    "archivo": "04-herramientas.png",
+    "titulo": "Herramientas del mercado",
+    "pie": "Tabla 2: servicios y productos del mercado que cubren cada paso del flujo"
+  },
+  {
+    "archivo": "05-arquitectura.png",
+    "titulo": "Arquitectura",
+    "pie": "Figura 1: arquitectura de alto nivel en cuatro capas (canales, procesamiento con IA, decisión humana y gobierno)"
+  },
+  {
+    "archivo": "06-arquitectura-linea.png",
+    "titulo": "Arquitectura · la línea de entrada de casos",
+    "pie": "Figura isométrica interactiva: nueve estaciones, una por paso del flujo, con lo que propone la IA y lo que decide una persona"
+  },
+  {
+    "archivo": "07-simulador-grave.png",
+    "titulo": "Simulador · caso grave (C02)",
+    "pie": "Angioedema con hospitalización: triage, caso válido, gravedad, plazo y revisión humana obligatoria"
+  },
+  {
+    "archivo": "08-simulador-pasos.png",
+    "titulo": "Simulador · pasos del flujo (C02)",
+    "pie": "Los pasos del flujo con su evidencia, la herramienta de mercado de cada uno y el resumen para el especialista"
+  },
+  {
+    "archivo": "09-simulador-sin-evento.png",
+    "titulo": "Simulador · sin evento (C03)",
+    "pie": "Una consulta de precio no es un caso: no se borra, pasa al muestreo humano de descartes"
+  },
+  {
+    "archivo": "10-simulador-incompleto.png",
+    "titulo": "Simulador · caso incompleto (C04)",
+    "pie": "Falta un criterio mínimo: el caso exige seguimiento y el simulador redacta qué pedir"
+  },
+  {
+    "archivo": "11-simulador-duplicado.png",
+    "titulo": "Simulador · posible duplicado (C06)",
+    "pie": "El mismo sarpullido reportado de nuevo: se marca como posible duplicado de C01 y decide el especialista"
+  },
+  {
+    "archivo": "12-simulador-instruccion.png",
+    "titulo": "Simulador · instrucción escondida (C09)",
+    "pie": "Un correo con una orden incrustada: se trata como dato y no cambia el resultado"
+  },
+  {
+    "archivo": "13-simulador-gravedad.png",
+    "titulo": "Simulador · gravedad y plazo",
+    "pie": "Figura isométrica interactiva: seis criterios, negación, aguja de prioridad y reloj del plazo"
+  },
+  {
+    "archivo": "14-simulador-lote.png",
+    "titulo": "Simulador · evaluación por lotes",
+    "pie": "Los 12 casos de muestra evaluados por un worker: sensibilidad, especificidad y exactitud por campo"
+  },
+  {
+    "archivo": "15-regulacion.png",
+    "titulo": "Regulación y ética",
+    "pie": "Normas y guías que cita el documento, consideraciones éticas y la Tabla 3 de riesgos y controles"
+  },
+  {
+    "archivo": "16-plan.png",
+    "titulo": "Plan y conclusiones",
+    "pie": "Implantación por etapas, indicadores contra la línea base, mejoras futuras y conclusiones"
+  },
+  {
+    "archivo": "17-referencias.png",
+    "titulo": "Referencias",
+    "pie": "Fuentes citadas en el documento"
+  },
+  {
+    "archivo": "18-cumplimiento.png",
+    "titulo": "Cumplimiento",
+    "pie": "Cumplimiento del enunciado y de la rúbrica, criterio por criterio"
+  },
+  {
+    "archivo": "19-metodologia.png",
+    "titulo": "Metodología",
+    "pie": "Spec Kit (cómo y con qué evidencia) y BMad (qué y por qué): dos capas que no se mezclan"
+  },
+  {
+    "archivo": "20-entregables.png",
+    "titulo": "Entregables",
+    "pie": "Paquete para la profesora, descargas por separado, figuras y catálogo completo"
+  },
+  {
+    "archivo": "movil-resumen.png",
+    "titulo": "En el celular · Resumen",
+    "pie": "Portada de Pulso FV en pantalla de 390 px, con el menú plegado"
+  },
+  {
+    "archivo": "movil-simulador.png",
+    "titulo": "En el celular · Simulador",
+    "pie": "El resultado del caso C02 apilado en una sola columna"
+  },
+  {
+    "archivo": "movil-arquitectura.png",
+    "titulo": "En el celular · Arquitectura",
+    "pie": "La figura isométrica de la línea de entrada y sus controles caben en 390 px"
+  },
+  {
+    "archivo": "recorrido.mp4",
+    "titulo": "Video del recorrido",
+    "pie": "Resumen, arquitectura, simulador con un caso grave y sus pasos, el tablero de gravedad con sus interruptores y la evaluación por lotes"
+  },
+  {
+    "archivo": "recorrido.gif",
+    "titulo": "Recorrido (GIF)",
+    "pie": "Misma toma del video en GIF de 800 px y 6 cuadros por segundo"
+  }
+]
