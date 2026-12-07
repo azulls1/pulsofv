@@ -39,12 +39,13 @@ def asignar_tarea_evaluacion(eid: str, task_id: str) -> None:
 def completar_evaluacion(eid: str, resultado: dict) -> None:
     from psycopg.types.json import Jsonb
     uno("""update pulsofv.evaluaciones set estado = 'completada', resultado = %s, duracion_ms = %s,
-           completado_en = now() where id = %s returning id""", (Jsonb(resultado), resultado["duracion_ms"], eid))
+           completado_en = now() where id = %s and estado = 'pendiente' returning id""",
+        (Jsonb(resultado), resultado["duracion_ms"], eid))
 
 
 def fallar_evaluacion(eid: str, error: str) -> None:
     uno("""update pulsofv.evaluaciones set estado = 'error', error = %s, completado_en = now()
-           where id = %s returning id""", (error, eid))
+           where id = %s and estado = 'pendiente' returning id""", (error, eid))
 
 
 _COLS_EVAL = "id::text, estado, resultado, error, duracion_ms, creado_en, completado_en"
@@ -72,6 +73,9 @@ def entregable_por_ruta(ruta: str) -> dict | None:
     return uno("select ruta from pulsofv.entregables where ruta = %s", (ruta,))
 
 
+VIGENCIA_PAQUETE_SEGUNDOS = 180  # Mayor que los 120 s de visibilidad del mensaje ante la pérdida de un worker.
+
+
 def reservar_paquete() -> tuple[dict, bool]:
     """Devuelve el paquete pendiente y si esta petición obtuvo la reserva."""
     with cursor() as cur, cur.connection.transaction():
@@ -79,9 +83,9 @@ def reservar_paquete() -> tuple[dict, bool]:
                        error = 'La reserva del paquete expiró.'
                        where id in (
                            select id from pulsofv.paquetes
-                           where estado = 'pendiente' and creado_en <= now() - interval '2 minutes'
+                           where estado = 'pendiente' and creado_en <= now() - make_interval(secs => %s)
                            for update skip locked
-                       )""")
+                       )""", (VIGENCIA_PAQUETE_SEGUNDOS,))
         while True:
             cur.execute("""insert into pulsofv.paquetes default values
                            on conflict ((true)) where estado = 'pendiente' do nothing
@@ -127,8 +131,8 @@ def paquete(pid: str) -> dict | None:
 
 def paquete_en_curso() -> dict | None:
     return uno(f"""select {_COLS_PAQUETE} from pulsofv.paquetes
-                   where estado = 'pendiente' and creado_en > now() - interval '2 minutes'
-                   order by creado_en desc limit 1""")
+                   where estado = 'pendiente' and creado_en > now() - make_interval(secs => %s)
+                   order by creado_en desc limit 1""", (VIGENCIA_PAQUETE_SEGUNDOS,))
 
 
 def ultimo_paquete() -> dict | None:

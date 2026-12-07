@@ -27,7 +27,7 @@ services:
       update_config: { order: start-first, failure_action: rollback }
       labels:
         - traefik.enable=true
-        - traefik.docker.network=iagenteknet
+        - traefik.swarm.network=iagenteknet
         - traefik.http.routers.pulsofv-api.rule=Host(`${DOMINIO}`) && PathPrefix(`/api`)
         - traefik.http.routers.pulsofv-api.entrypoints=websecure
         - traefik.http.routers.pulsofv-api.tls.certresolver=letsencryptresolver
@@ -103,7 +103,7 @@ services:
       update_config: { order: start-first, failure_action: rollback }
       labels:
         - traefik.enable=true
-        - traefik.docker.network=iagenteknet
+        - traefik.swarm.network=iagenteknet
         - traefik.http.routers.pulsofv-web.rule=Host(`${DOMINIO}`)
         - traefik.http.routers.pulsofv-web.entrypoints=websecure
         - traefik.http.routers.pulsofv-web.tls.certresolver=letsencryptresolver

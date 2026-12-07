@@ -88,5 +88,12 @@ alter table pulsofv.entregables enable row level security;
 alter table pulsofv.paquetes enable row level security;
 revoke all on schema pulsofv from public, anon, authenticated;
 revoke all on all tables in schema pulsofv from public, anon, authenticated;
+do $$
+begin
+    if exists (select 1 from pg_roles where rolname = 'service_role') then
+        revoke all on schema pulsofv from service_role;
+        revoke all on all tables in schema pulsofv from service_role;
+    end if;
+end $$;
 
 commit;
