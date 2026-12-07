@@ -21,9 +21,7 @@ from . import lexico as L
 
 VERSION_REGLAS = "1.0"
 
-# Parámetros de demostración. El plazo es un PARÁMETRO: el documento solo dice que los plazos de los casos graves se
-# cuentan en días naturales desde que la empresa conoce el caso; el valor vigente lo confirma el responsable sanitario
-# con el texto de la NOM-220-SSA1-2016.
+# La demostración calcula el plazo desde la recepción. El documento registra aparte el día cero regulatorio.
 PARAMETROS = {
     "plazo_grave_dias": 15,
     "dias_por_vencer": 3,
@@ -604,8 +602,9 @@ def _paso_recepcion(canal, recepcion, texto):
     return _paso("recepcion", 1, "1", "Recepción en la cola de entrada", "Conectores de canal y cola de entrada", "ok",
                  f"Comunicación recibida por {L.CANALES[canal].lower()} el {recepcion.isoformat()}.",
                  [_item("Canal", L.CANALES[canal], "ok"), _item("Fecha de recepción", recepcion.isoformat(), "ok"),
+                  _item("Día cero regulatorio", "Por confirmar: día en que el responsable de notificar conoce el caso", "info"),
                   _item("Tamaño", f"{len(texto)} caracteres · {len(texto.split())} palabras", "info")],
-                 ["La fecha y hora de recepción es la que cuenta para los plazos."])
+                 ["El cálculo de demostración usa la fecha de recepción."])
 
 
 def _paso_privacidad(pii, tri):
@@ -637,7 +636,7 @@ def _paso_triage(tri):
         items.append(_item("Consulta comercial", "precio, disponibilidad o factura", "info", tri["evidencia_comercial"]))
     notas = ["El umbral se ajusta para no perder casos aunque aumenten las revisiones: con duda, el mensaje va a la bandeja."]
     if tri["veredicto"] == "sin_evento":
-        notas.append("Un mensaje sin evento no se borra: pasa al muestreo humano periódico de descartes.")
+        notas.append("El mensaje sin evento no se borra. El muestreo humano estima cuántos casos se omiten y permite ajustar el umbral.")
     return _paso("triage", 3, "3", "Triage: ¿hay una posible reacción adversa?", "Azure AI Language: clasificación personalizada",
                  "ok", nombres[tri["veredicto"]] + f" (puntaje {tri['puntaje']:.2f}).", items, notas)
 
@@ -728,17 +727,18 @@ def _paso_plazo(p, g, omitido):
         return _paso("plazo", 4, "4.5", "Plazo de notificación", "Reglas de plazo (NOM-220-SSA1-2016)", "ok",
                      "No es grave: sin plazo individual acelerado en este simulador.",
                      [_item("Fecha de recepción", p["fecha_recepcion"], "ok"), _item("Plazo individual", "no aplica (no grave con lo informado)", "info")],
-                     ["El caso se evalúa y se incluye en el seguimiento periódico; si el especialista lo reclasifica como grave, el plazo empieza a correr desde la recepción."])
+                     ["El caso se evalúa y se incluye en el seguimiento periódico. Si se reclasifica como grave, "
+                      "el responsable confirma el día cero regulatorio."])
     nombres = {"en_plazo": "En plazo", "por_vencer": "Por vencer", "vencido": "Vencido"}
-    items = [_item("Fecha de recepción (día cero)", p["fecha_recepcion"], "ok"),
+    items = [_item("Fecha de recepción", p["fecha_recepcion"], "ok"),
              _item("Plazo", f"{p['dias_plazo']} días naturales (parámetro de demostración)", "info"),
              _item("Fecha límite", p["fecha_limite"], "alerta" if p["estado"] != "en_plazo" else "ok"),
              _item("Días transcurridos", str(p["dias_transcurridos"]), "info"),
              _item("Días restantes", str(p["dias_restantes"]), "alerta" if p["estado"] != "en_plazo" else "ok")]
     return _paso("plazo", 4, "4.5", "Plazo de notificación", "Reglas de plazo (NOM-220-SSA1-2016)",
                  "ok" if p["estado"] == "en_plazo" else "alerta", f"{nombres[p['estado']]}: vence el {p['fecha_limite']}.", items,
-                 ["Los días son naturales y se cuentan desde que la empresa conoce el caso (la recepción). El valor del plazo es un parámetro de "
-                  "demostración: lo confirma el responsable sanitario con el texto vigente de la NOM-220."])
+                 ["La demostración cuenta días naturales desde la recepción. El día cero regulatorio se registra "
+                  "por separado, cuando el responsable de notificar conoce el caso."])
 
 
 def _paso_revision(prio, puntos, tri, omitido):
@@ -760,7 +760,7 @@ def _paso_mejora(omitido):
                  "Lo que se registraría para medir y recalibrar.",
                  [_item("Registro", "sugerencia del sistema, evidencia y decisión humana", "info"),
                   _item("Indicadores", "sensibilidad del triage, tiempo a caso estructurado, cumplimiento de plazos y exactitud por campo", "info"),
-                  _item("Correcciones", "alimentan la evaluación periódica y el reentrenamiento controlado", "info")],
+                  _item("Correcciones", "alimentan la evaluación periódica y pueden motivar el reentrenamiento del clasificador del paso 3", "info")],
                  ["En esta demostración no se guarda nada del texto."])
 
 

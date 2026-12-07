@@ -56,6 +56,22 @@ def test_los_textos_del_portal_son_los_del_documento(contenido):
     assert [mexico, f"{marcos} {europa}"] == C.ETICA_INTRO
 
 
+@pytest.mark.parametrize(("europa", "parrafo_separado"), [
+    ("Si el sistema se usa en la Unión Europea, se evaluarán las obligaciones (Reglamento (UE) 2024/1689, 2024).", False),
+    ("La operación en otro territorio requiere revisar el Reglamento (UE) 2024/1689.", True),
+])
+def test_la_semilla_separa_la_regulacion_aunque_se_reescriba_la_frase_europea(europa, parrafo_separado):
+    from generar_semilla import secciones_regulacion
+
+    mexico = "La NOM-220 obliga en México."
+    marcos = "Se valida con enfoque de riesgo. GAMP 5 se usa como marco voluntario."
+    cierre = "La tabla 3 resume los controles."
+    parrafos = [mexico, marcos, f"{europa} {cierre}"] if parrafo_separado else [mexico, f"{marcos} {europa} {cierre}"]
+    bloques = secciones_regulacion(parrafos)
+
+    assert [bloque["texto"] for bloque in bloques] == [mexico, marcos, f"{europa} {cierre}"]
+
+
 def test_la_figura_del_portal_y_del_catalogo_es_la_del_word():
     docx = next((DEV / "entregables" / "documento").glob("*.docx"))
     with zipfile.ZipFile(docx) as word:
@@ -72,12 +88,12 @@ def test_el_formato_compacto_se_informa_y_las_paginas_se_leen_del_pdf(sin_base):
     formato = requisitos["C5.2"]
     assert formato["cumplido"] and formato["aviso"]
     assert "Calibri 12" in formato["evidencia"]
-    assert "10.5 pt" in formato["evidencia"]
-    assert "interlineado sencillo" in formato["evidencia"]
+    assert "Referencias a interlineado 1.5." in formato["evidencia"]
+    assert formato["evidencia"].split("Aviso: ")[1] == "tablas a 10.5 pt."
 
 
-@pytest.mark.parametrize("cambio", ["tamaño", "fuente", "interlineado"])
-def test_mide_el_formato_real_del_cuerpo_aunque_el_estilo_normal_siga_correcto(
+@pytest.mark.parametrize("cambio", ["tamaño", "fuente", "interlineado", "interlineado de referencias"])
+def test_mide_el_formato_real_aunque_el_estilo_normal_siga_correcto(
     sin_base, monkeypatch, tmp_path, cambio
 ):
     from app import config, cumplimiento
@@ -93,11 +109,16 @@ def test_mide_el_formato_real_del_cuerpo_aunque_el_estilo_normal_siga_correcto(
     with zipfile.ZipFile(docx) as entrada, zipfile.ZipFile(destino / docx.name, "w") as salida:
         documento = ET.fromstring(entrada.read("word/document.xml"))
         parrafos = documento.findall("w:body/w:p", ns)
-        indice = next(i for i, p in enumerate(parrafos) if "".join(p.itertext()).strip() == "Resumen ejecutivo")
+        seccion = "Referencias" if cambio == "interlineado de referencias" else "Resumen ejecutivo"
+        indice = next(i for i, p in enumerate(parrafos) if "".join(p.itertext()).strip() == seccion)
         parrafo = parrafos[indice + 1]
-        if cambio == "interlineado":
+        if cambio.startswith("interlineado"):
             propiedades = parrafo.find("w:pPr", ns)
-            ET.SubElement(propiedades, w + "spacing", {w + "line": "240", w + "lineRule": "auto"})
+            espaciado = propiedades.find("w:spacing", ns)
+            if espaciado is None:
+                espaciado = ET.SubElement(propiedades, w + "spacing")
+            espaciado.set(w + "line", "240")
+            espaciado.set(w + "lineRule", "auto")
         else:
             corrida = parrafo.find("w:r", ns)
             propiedades = ET.Element(w + "rPr")

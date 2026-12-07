@@ -146,11 +146,13 @@ def _formato_documento(doc: dict | None) -> tuple[bool, bool, str]:
     cuerpo = doc["formato_cuerpo"]
     puntos_tablas = doc["formato_tablas"]["puntos"]
     lineas_refs = doc["formato_referencias"]["interlineados"]
-    bien = cuerpo == {"fuentes": {"Calibri"}, "puntos": {12}, "interlineados": {1.5}}
+    bien = cuerpo == {"fuentes": {"Calibri"}, "puntos": {12}, "interlineados": {1.5}} and lineas_refs == {1.5}
     evidencia = (f"Cuerpo en {_detallar(cuerpo['fuentes'])} {_detallar(cuerpo['puntos'])} pt con interlineado "
-                 f"{_detallar(cuerpo['interlineados'])}. Tablas a {_detallar(puntos_tablas)} pt. "
-                 f"Referencias a interlineado {'sencillo' if lineas_refs == {1} else _detallar(lineas_refs)}.")
-    return bien, bool(puntos_tablas or lineas_refs), evidencia
+                 f"{_detallar(cuerpo['interlineados'])}. Referencias a interlineado {_detallar(lineas_refs)}.")
+    aviso = bool(puntos_tablas and puntos_tablas != {12})
+    if aviso:
+        evidencia += f" Aviso: tablas a {_detallar(puntos_tablas)} pt."
+    return bien, aviso, evidencia
 
 
 def _referencias_sin_cita(referencias: list[str], texto: str) -> list[str]:
@@ -241,7 +243,7 @@ def requisitos() -> list[dict]:
                     f"{paginas} páginas en el PDF entregado" if paginas is not None else "No se encontró el PDF",
                     "/entregables"))
     formato_ok, formato_aviso, evidencia_formato = _formato_documento(doc)
-    out.append(_req("C5.2", "C5", "Cuerpo en Calibri 12 con interlineado 1,5",
+    out.append(_req("C5.2", "C5", "Cuerpo en Calibri 12 y referencias, ambos a 1,5",
                     formato_ok, evidencia_formato, "/entregables", formato_aviso))
     refs = c["referencias"]
     sin_cita = _referencias_sin_cita(refs, cuerpo_sin_refs)

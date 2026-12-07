@@ -167,7 +167,7 @@ def test_evaluacion_en_lote_por_la_api(cliente):
 
 def test_resumen_y_cumplimiento(cliente):
     r = cliente.get("/api/resumen").json()
-    assert (r["n_herramientas"], r["n_pasos"], r["n_referencias"], r["n_casos"]) == (8, 6, 21, 12)
+    assert (r["n_herramientas"], r["n_pasos"], r["n_referencias"], r["n_casos"]) == (8, 6, 17, 12)
     assert r["cumplimiento"]["cumplidos"] == r["cumplimiento"]["total"]
 
 
@@ -178,11 +178,15 @@ def test_el_contenido_publica_la_tecnica_y_razon_de_la_tabla_2(cliente):
     assert [(h["nombre"], h["tecnica"], h["descripcion"]) for h in herramientas] == HERRAMIENTAS
 
 
-def test_el_contenido_publica_las_21_referencias_con_cursivas_y_urls(cliente):
+def test_el_contenido_publica_las_17_referencias_con_cursivas_y_urls(cliente):
+    from contenido import REFERENCIAS
+
     referencias = cliente.get("/api/contenido").json()["referencias"]
-    assert len(referencias) == 21
+    assert referencias == REFERENCIAS
+    assert len(referencias) == 17
     assert all(r.count("*") == 2 for r in referencias)
-    assert sum("https://" in r for r in referencias) == 19
+    assert sum("https://" in r for r in referencias) == 15
+    assert all("Recuperado el" not in r for r in referencias)
 
 
 def test_actores_del_documento_en_contenido_y_simulacion(cliente):
@@ -190,6 +194,15 @@ def test_actores_del_documento_en_contenido_y_simulacion(cliente):
     assert cliente.get("/api/contenido").json()["actores_flujo"] == actores
     pasos = cliente.post("/api/flujo/analizar", json={"texto": TEXTO}).json()["pasos"]
     assert [p["actor_documento"] for p in pasos] == [actores[p["fase"] - 1] for p in pasos]
+
+
+def test_la_recepcion_y_el_dia_cero_regulatorio_se_muestran_por_separado(cliente):
+    pasos = cliente.post("/api/flujo/analizar", json={"texto": TEXTO, "fecha_recepcion": "2026-12-06"}).json()["pasos"]
+    recepcion = {dato["etiqueta"]: dato["valor"] for dato in pasos[0]["items"]}
+    assert recepcion["Fecha de recepción"] == "2026-12-06"
+    assert "responsable de notificar" in recepcion["Día cero regulatorio"]
+    assert "conoce el caso" in recepcion["Día cero regulatorio"]
+    assert "registra por separado el día cero regulatorio" in pasos[0]["texto_documento"]
 
 
 def test_descarga_solo_de_rutas_del_catalogo(cliente):
