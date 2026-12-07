@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Encabezado } from '../componentes/encabezado';
 import { Estado } from '../componentes/estado';
+import { Figura } from '../componentes/figura';
 import { Icono } from '../componentes/icono';
 import { Revelar } from '../componentes/revelar';
 import { ContenidoServicio } from '../core/contenido';
@@ -15,7 +16,7 @@ const CAPAS = [
 
 @Component({
   selector: 'app-arquitectura',
-  imports: [Encabezado, Estado, Icono, Revelar, RouterLink],
+  imports: [Encabezado, Estado, Figura, Icono, Revelar, RouterLink],
   template: `
     <app-encabezado titulo="Arquitectura de alto nivel y flujo" icono="capas" etiqueta="C4 · Arquitectura · 20 %">
       <span entrada>La Figura 1 del documento y los seis pasos del flujo, de que llega una comunicación a que un especialista decide.</span>
@@ -61,6 +62,11 @@ const CAPAS = [
             </article>
           }
         </section>
+
+        <h2 class="seccion mt-8">La línea de entrada de casos, estación por estación</h2>
+        <p class="mb-3 max-w-3xl text-sm text-tenue">Los nueve pasos del flujo como estaciones de una banda: avanza de una en una y mira dónde propone la IA y dónde decide una persona.</p>
+        <app-figura carpeta="anatomia-flujo" titulo="La línea de entrada de casos de Pulso FV: nueve estaciones, una por paso del flujo" alto="62rem"
+                    pie="Figura interactiva · usa las flechas del teclado para avanzar de estación" />
 
         <h2 class="seccion mt-8">El flujo en seis pasos</h2>
         <ol class="grid gap-3" appRevelar>

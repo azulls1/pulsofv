@@ -1,6 +1,7 @@
 import { Component, DestroyRef, computed, effect, inject, signal } from '@angular/core';
 import { HttpClient, httpResource } from '@angular/common/http';
 import { Encabezado } from '../componentes/encabezado';
+import { Figura } from '../componentes/figura';
 import { Icono, NombreIcono } from '../componentes/icono';
 import { Kpi } from '../componentes/kpi';
 import { Revelar } from '../componentes/revelar';
@@ -22,7 +23,7 @@ const NOMBRE_CAMPO: Record<string, string> = {
  */
 @Component({
   selector: 'app-simulador',
-  imports: [Encabezado, Icono, Kpi, Revelar],
+  imports: [Encabezado, Figura, Icono, Kpi, Revelar],
   template: `
     <app-encabezado titulo="Probar el flujo" icono="simulacion" etiqueta="Demostración del diseño · casos sintéticos">
       <span entrada>Elige un reporte de muestra o pega uno inventado y mira cada paso de la propuesta: qué datos se ocultan, si es un caso, qué entidades se
@@ -171,6 +172,12 @@ const NOMBRE_CAMPO: Record<string, string> = {
         </aside>
       </div>
     }
+
+    <!-- Gravedad y plazo a mano -->
+    <h2 class="seccion mt-12">Gravedad y plazo, criterio por criterio</h2>
+    <p class="mb-3 max-w-3xl text-sm text-tenue">Los pasos 4.3 y 4.5 del resultado, con interruptores: enciende los criterios, niégalos con «No» y mueve los días desde la recepción.</p>
+    <app-figura carpeta="anatomia-gravedad" titulo="Tablero de gravedad y plazo: seis criterios, negación, aguja de prioridad y reloj del plazo" alto="76rem"
+                pie="Figura interactiva · 1 a 6 alternan el criterio, Mayús + 1 a 6 el «No», y las flechas cambian los días" />
 
     <!-- Evaluación en lote -->
     <h2 class="seccion mt-12">3 · Medir el simulador con los casos de muestra</h2>
