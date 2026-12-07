@@ -167,8 +167,29 @@ def test_evaluacion_en_lote_por_la_api(cliente):
 
 def test_resumen_y_cumplimiento(cliente):
     r = cliente.get("/api/resumen").json()
-    assert (r["n_herramientas"], r["n_pasos"], r["n_referencias"], r["n_casos"]) == (8, 6, 12, 12)
+    assert (r["n_herramientas"], r["n_pasos"], r["n_referencias"], r["n_casos"]) == (8, 6, 21, 12)
     assert r["cumplimiento"]["cumplidos"] == r["cumplimiento"]["total"]
+
+
+def test_el_contenido_publica_la_tecnica_y_razon_de_la_tabla_2(cliente):
+    from contenido import HERRAMIENTAS
+
+    herramientas = cliente.get("/api/contenido").json()["herramientas"]
+    assert [(h["nombre"], h["tecnica"], h["descripcion"]) for h in herramientas] == HERRAMIENTAS
+
+
+def test_el_contenido_publica_las_21_referencias_con_cursivas_y_urls(cliente):
+    referencias = cliente.get("/api/contenido").json()["referencias"]
+    assert len(referencias) == 21
+    assert all(r.count("*") == 2 for r in referencias)
+    assert sum("https://" in r for r in referencias) == 19
+
+
+def test_actores_del_documento_en_contenido_y_simulacion(cliente):
+    actores = ["[Sistema]", "[IA]", "[IA]", "[IA]", "[Persona]", "[Persona]"]
+    assert cliente.get("/api/contenido").json()["actores_flujo"] == actores
+    pasos = cliente.post("/api/flujo/analizar", json={"texto": TEXTO}).json()["pasos"]
+    assert [p["actor_documento"] for p in pasos] == [actores[p["fase"] - 1] for p in pasos]
 
 
 def test_descarga_solo_de_rutas_del_catalogo(cliente):

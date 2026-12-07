@@ -157,8 +157,11 @@ def analizar(p: PeticionFlujo):
 
 def _con_documento(pasos: list[dict], c: dict) -> list[dict]:
     """A cada paso se le agrega lo que dice el documento (el texto de la fase del flujo), para que se lea al lado."""
+    actores = c.get("actores_flujo", [])
     for p in pasos:
-        p["texto_documento"] = c["flujo"][p["fase"] - 1] if 0 < p["fase"] <= len(c["flujo"]) else None
+        i = p["fase"] - 1
+        p["texto_documento"] = c["flujo"][i] if 0 <= i < len(c["flujo"]) else None
+        p["actor_documento"] = actores[i] if 0 <= i < len(actores) else None
     return pasos
 
 
