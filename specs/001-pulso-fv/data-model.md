@@ -42,14 +42,14 @@ Estructura de `datos` (la arma `generar_semilla.construir()`):
 | `valor` | propuesta de valor y etapas de la cadena de valor | `contenido.VALOR` |
 | `lienzo` | 7 × `{elemento, texto}` | `contenido.LIENZO` |
 | `herramientas_intro`, `herramientas` | introducción y 8 × `{nombre, tecnica, categoria, descripcion}` con `categoria` como alias de `tecnica` | `contenido.HERRAMIENTAS*` |
-| `arquitectura_intro`, `flujo`, `actores_flujo` | introducción, 6 pasos del flujo y 6 etiquetas de actor en el mismo orden | `contenido.ARQUITECTURA_INTRO`, `FLUJO` |
+| `arquitectura_intro`, `flujo`, `actores_flujo` | introducción, 6 pasos del flujo y 6 etiquetas de actor en el mismo orden. El paso 1 distingue el sello de recepción del día cero regulatorio | `contenido.ARQUITECTURA_INTRO`, `FLUJO` |
 | `etica_intro`, `riesgos` | 2 párrafos y 6 × `{riesgo, control}` | `contenido.ETICA_INTRO`, `RIESGOS` |
-| `regulacion` | 3 × `{norma, texto}` con las obligaciones en México, los marcos voluntarios y la aplicación condicionada en la UE | `contenido.ETICA_INTRO`, agrupado por `generar_semilla.secciones_regulacion` |
+| `regulacion` | 3 × `{norma, texto}` con las obligaciones en México, los marcos voluntarios y la aplicación condicionada en la UE | `contenido.ETICA_INTRO`, agrupado por párrafos y por la oración con el identificador `2024/1689` |
 | `plan_intro`, `plan` | introducción y 5 × `{etapa, texto}` | `contenido.PLAN*` |
 | `indicadores` | 4 × `{nombre, descripcion}` | `contenido.INDICADORES` |
 | `mejoras` | 4 textos | `contenido.MEJORAS` |
 | `conclusiones` | 3 párrafos | `contenido.CONCLUSIONES` |
-| `referencias` | 21 cadenas en APA 7 con segmentos en cursiva delimitados por `*` y 19 URL al final de sus entradas | `contenido.REFERENCIAS` |
+| `referencias` | 17 cadenas en APA 7 con segmentos en cursiva delimitados por `*` y 15 URL al final de sus entradas | `contenido.REFERENCIAS` |
 | `enunciado` | 12 contenidos mínimos, extensión, fuera de alcance y rúbrica C1–C5 con puntos y peso | `generar_semilla.ENUNCIADO` |
 | `parametros` | `plazo_grave_dias` 15, `dias_por_vencer` 3, `umbral_posible_evento` 0,70, `umbral_duda` 0,40, `umbral_duplicado` 0,75 | `generar_semilla.PARAMETROS` |
 | `casos` | 12 casos de muestra sintéticos: `id`, `orden`, `canal`, `fecha_recepcion`, `titulo`, `texto`, `esperado` | `fuente/casos_muestra.py` |

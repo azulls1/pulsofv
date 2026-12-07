@@ -75,14 +75,14 @@ documento para esa fase.
 
 | Paso | Qué hace el simulador | Herramienta del documento |
 |---|---|---|
-| 1 · Recepción | Registra canal, fecha de recepción, caracteres y palabras | Conectores de canal y cola de entrada |
+| 1 · Recepción | Muestra canal, fecha de recepción, día cero regulatorio por confirmar, caracteres y palabras | Conectores de canal y cola de entrada |
 | 2 · Privacidad | Sustituye correo, URL, CURP, teléfono, dirección, fecha de nacimiento y nombres por marcadores; separa iniciales del paciente; distingue autonotificación de terceros | Azure AI Speech (llamadas) y Azure AI Language: PII |
 | 3 · Triage | Puntaje y veredicto `posible_evento` (≥ 0,70), `duda` (≥ 0,40) o `sin_evento`; detecta consulta comercial e instrucciones incrustadas | Azure AI Language: clasificación personalizada |
 | 4.1 · Entidades | Paciente, notificador, medicamentos con dosis y frecuencia, reacciones afirmadas, dudosas y negadas, fechas y desenlace | Text Analytics for health |
 | 4.2 · Criterios mínimos | Paciente, notificador, medicamento y reacción; qué falta y qué seguimiento se pediría | Modelo de lenguaje con salida estructurada (herramienta 5 de la Tabla 2) |
 | 4.3 · Gravedad | Seis criterios (muerte, amenaza para la vida, hospitalización, discapacidad, anomalía congénita, evento médicamente importante) con negación; muestra los descartados | Modelo de lenguaje con salida estructurada (herramienta 5 de la Tabla 2) |
 | 4.4 · Duplicado | Similitud ponderada contra los casos recibidos antes (umbral 0,75) | Base de seguridad (Oracle Argus Safety o equivalente) |
-| 4.5 · Plazo | Días naturales desde la recepción; estados en plazo, por vencer (3 días o menos) y vencido | Reglas de plazo (NOM-220-SSA1-2016) |
+| 4.5 · Plazo | Días naturales desde la recepción sintética; estados en plazo, por vencer (3 días o menos) y vencido | Reglas de plazo (NOM-220-SSA1-2016) |
 | 5 · Revisión humana | Prioridad (urgente, alta, media, normal), ruta y puntos a confirmar; **decisión siempre `pendiente`** | Base de seguridad (Oracle Argus Safety o equivalente) |
 | 6 · Mejora continua | Indicadores que alimentaría el caso | Azure Machine Learning y Power BI |
 
@@ -94,9 +94,8 @@ Reglas transversales:
 - **Negación y duda:** ventana de hasta 42 caracteres dentro del mismo enunciado; lo negado se descarta y se
   muestra, lo dudoso se acepta marcado.
 - **Instrucciones incrustadas:** se tratan como dato, se señalan y no cambian el resultado.
-- **Plazo de demostración:** el documento dice «días naturales desde que la empresa conoce el caso»; los 15
-  días son un parámetro (`plazo_grave_dias`) que confirma el responsable sanitario con la NOM-220-SSA1-2016. Se
-  rotula así en la interfaz y no se calcula plazo individual para un caso no grave.
+- **Plazo de demostración:** la interfaz usa 15 días desde la recepción sintética (`plazo_grave_dias`) en los casos
+  graves. El documento registra por separado el día en que el responsable de notificar conoce el caso.
 - **Términos en inglés:** el término sugerido de una reacción es un ejemplo de demostración, no una codificación
   oficial.
 
@@ -113,7 +112,7 @@ Doce rutas con carga diferida, agrupadas en la barra lateral:
 | La propuesta | `/arquitectura` | Figura 1, cuatro capas y seis pasos con etiquetas de actor | C4 |
 | La propuesta | `/regulacion` | Obligaciones en México, marcos voluntarios, aplicación condicionada en la UE y seis riesgos con su control | C2 |
 | La propuesta | `/plan` | Plan por etapas, indicadores, mejoras y conclusiones | C5 |
-| La propuesta | `/referencias` | 21 referencias en APA 7 con cursivas y 19 enlaces | C5 |
+| La propuesta | `/referencias` | 17 referencias en APA 7 con cursivas y 15 enlaces | C5 |
 | En vivo | `/simulador` | Probar el flujo y evaluación en lote | demostración |
 | Entrega | `/cumplimiento` | 26 comprobaciones contra el .docx y el .pdf | — |
 | Entrega | `/metodologia` | Dos capas, Spec Kit y BMad | — |

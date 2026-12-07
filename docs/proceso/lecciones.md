@@ -35,3 +35,10 @@
 - Comando ejecutado en `backend/`. `TMPDIR=/private/tmp .venv/bin/python -m pytest -q tests/test_cumplimiento.py tests/test_api.py -k 'formato or tecnica or referencias or actores or resumen_y_cumplimiento' --tb=short`.
 - Fallaron ocho regresiones. La lectura del estilo Normal dejó pasar tres cambios directos en el cuerpo y la API todavía publicaba la bibliografía de 12 entradas.
 - El verificador ahora mide el formato efectivo de los párrafos y fragmentos del cuerpo. Las regresiones conservan el estilo Normal y alteran por separado fuente, tamaño e interlineado. También se cotejan la Tabla 2 y las 21 referencias con el Word.
+
+## 6-dic-2026 · Separación de los apartados de regulación
+
+- Revisión inicial `edea0c4`.
+- Comando ejecutado en `backend/`. `TMPDIR=/private/tmp .venv/bin/python -m pytest -q tests/test_api.py tests/test_cumplimiento.py -k 'regulacion_aunque or formato_compacto or dia_cero_regulatorio or 17_referencias or resumen_y_cumplimiento' --tb=short`.
+- Fallaron seis pruebas. El generador lanzó `ValueError: Falta el apartado de aplicación del reglamento europeo` con dos redacciones de la misma disposición. La semilla seguía publicando 21 referencias.
+- El generador separa la oración sobre la Unión Europea por el identificador de la norma. Las pruebas cubren dos redacciones, las 17 referencias, el interlineado medido y el día cero regulatorio separado de la recepción.

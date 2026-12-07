@@ -66,9 +66,9 @@ se omiten y que el mensaje va al muestreo de descartes sin borrarse.
 6. **Given** cualquier caso con evento, **When** se llega al paso 5, **Then** la decisión es `pendiente`, las
    acciones son aceptar, corregir o rechazar, y se listan los «puntos a confirmar» (dosis ausente, fechas,
    desenlace, gravedad, duplicado).
-7. **Given** un caso grave, **When** se calcula el plazo, **Then** se muestran la fecha de recepción como día
-   cero, el plazo de 15 días naturales **rotulado como parámetro de demostración**, la fecha límite, los días
-   transcurridos y restantes y el estado (en plazo, por vencer, vencido).
+7. **Given** un caso grave, **When** se calcula el plazo, **Then** se muestran la fecha de recepción, el plazo
+   de 15 días naturales **rotulado como parámetro de demostración**, la fecha límite, los días transcurridos
+   y restantes y el estado. El paso 1 identifica por separado el día cero regulatorio por confirmar.
 8. **Given** la misma entrada, **When** se analiza dos veces en el mismo día, **Then** la salida y la
    huella son idénticas.
 
@@ -105,11 +105,11 @@ propuesta.
 ### User Story 3 - Revisar regulación, ética, plan y referencias (Priority: P2)
 
 La profesora abre *Regulación y ética*, *Plan* y *Referencias* y ve las obligaciones en México, los marcos voluntarios y las condiciones de aplicación del reglamento europeo, los seis riesgos con su control, las cinco etapas sin fechas ni costos, los cuatro
-indicadores, las cuatro mejoras futuras, las conclusiones y las 21 referencias en APA 7.
+indicadores, las cuatro mejoras futuras, las conclusiones y las 17 referencias en APA 7.
 
 **Why this priority**: completa C5 y respalda la plausibilidad (C2); es contenido ya escrito.
 
-**Independent Test**: contar 3 bloques regulatorios, 6 riesgos, 5 etapas, 4 indicadores, 4 mejoras y 21 referencias, y
+**Independent Test**: contar 3 bloques regulatorios, 6 riesgos, 5 etapas, 4 indicadores, 4 mejoras y 17 referencias, y
 comprobar que cada referencia aparece citada en el texto del documento.
 
 **Acceptance Scenarios**:
@@ -119,8 +119,8 @@ comprobar que cada referencia aparece citada en el texto del documento.
    y la aplicación condicionada del Reglamento (UE) 2024/1689. Se conserva la Tabla 3 de riesgos y controles.
 2. **Given** *Plan*, **When** se abre, **Then** las etapas aparecen sin fechas, costos ni equipos y los
    indicadores se presentan contra una línea base, sin cifras prometidas.
-3. **Given** *Referencias*, **When** se abre, **Then** las 21 referencias aparecen en orden alfabético, con un segmento
-   en cursiva en cada una y 19 enlaces.
+3. **Given** *Referencias*, **When** se abre, **Then** las 17 referencias aparecen en orden alfabético, con un segmento
+   en cursiva en cada una y 15 enlaces.
 
 ---
 
@@ -142,8 +142,8 @@ correspondiente pasa a rojo (`backend/tests/test_cumplimiento.py`).
    listan 26 comprobaciones agrupadas (Mínimos M.1–M.12, C1, C2, C3, C4, C5 y Portal P.1), cada una con
    evidencia medida y un enlace a la página donde está.
 2. **Given** el PDF y el .docx, **When** se evalúa C5, **Then** C5.1 lee las páginas del PDF contra el máximo
-   de 10, C5.2 mide Calibri 12 e interlineado 1,5 en el cuerpo e informa el formato compacto de tablas y
-   referencias. C5.3 comprueba que cada referencia en APA está citada en el cuerpo.
+   de 10, C5.2 mide Calibri 12 en el cuerpo e interlineado 1,5 en el cuerpo y las referencias. El
+   aviso de formato informa el tamaño de las tablas. C5.3 comprueba que cada referencia en APA está citada en el cuerpo.
 3. **Given** el menú lateral, **When** carga, **Then** la insignia de *Cumplimiento* muestra cumplidos/total
    calculados por la API, no escritos a mano.
 
@@ -250,7 +250,7 @@ Spec Kit y BMad.
   condicionada del reglamento europeo, y mostrar los seis riesgos con su control.
 - **FR-006**: El portal MUST mostrar las cinco etapas del plan sin fechas ni costos, los cuatro
   indicadores, las cuatro mejoras y las conclusiones.
-- **FR-007**: El portal MUST mostrar las 21 referencias en APA 7 en orden alfabético con cursivas y los enlaces del documento.
+- **FR-007**: El portal MUST mostrar las 17 referencias en APA 7 en orden alfabético con cursivas y los enlaces del documento.
 
 **Simulador del flujo (demostración)**
 
@@ -277,8 +277,8 @@ Spec Kit y BMad.
   la negación y mostrando los criterios descartados.
 - **FR-015**: El paso 4.4 MUST comparar con los casos de la base de demostración recibidos hasta la fecha
   de recepción, con umbral 0,75, y mostrar hasta tres coincidencias con los posibles duplicados al inicio.
-- **FR-016**: El paso 4.5 MUST calcular el plazo de un caso grave en días naturales desde la recepción y
-  MUST rotular el valor (15 días) como **parámetro de demostración** que confirma el responsable sanitario;
+- **FR-016**: El paso 4.5 MUST calcular el plazo de demostración de un caso grave desde la recepción sintética
+  y rotular los 15 días como **parámetro de demostración**. El paso 1 distingue el día cero regulatorio;
   un caso no grave MUST indicar que no tiene plazo individual en el simulador.
 - **FR-017**: El paso 5 MUST dejar siempre la decisión `pendiente`, la prioridad (urgente, alta, media o
   normal), la ruta (bandeja o muestreo de descartes) y los puntos a confirmar; MUST NOT existir salida que
@@ -294,8 +294,8 @@ Spec Kit y BMad.
 - **FR-020**: La API MUST evaluar 26 comprobaciones (M.1–M.12, C1.1, C1.2, C2.1, C2.2, C3.1–C3.3, C4.1, C4.2,
   C5.1–C5.4 y P.1) contra el contenido y el .docx/.pdf entregados, con evidencia medida y estado.
 - **FR-021**: La API MUST leer del documento las páginas (PDF), la fuente, el tamaño y el interlineado efectivos
-  del cuerpo del .docx y las imágenes incrustadas. El tamaño de tablas y el interlineado de las referencias se
-  reportan como información.
+  del cuerpo del .docx y las imágenes incrustadas. También MUST verificar el interlineado de las referencias
+  y reportar como aviso informativo el tamaño de las tablas.
 - **FR-022**: La evaluación en lote MUST ejecutarse en la cola (Celery) y quedar registrada con estado y
   resultado; se conservan las 100 más recientes. El resultado MUST incluir sensibilidad y especificidad del
   triage, criterios mínimos, gravedad, duplicados y exactitud por campo, y la nota de que no es desempeño real.
