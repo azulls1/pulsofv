@@ -151,8 +151,10 @@ const NOMBRE_CAMPO: Record<string, string> = {
                       <li class="grid grid-cols-[1.25rem_minmax(0,1fr)_auto] items-start gap-x-2 rounded-md px-1 py-1 text-sm hover:bg-acento-suave/60 sm:grid-cols-[1.25rem_9.5rem_minmax(0,1fr)_auto]"
                           [class.bg-acento-suave]="esResaltado(it.evidencia)">
                         <app-icono [nombre]="iconoItem[it.estado]" clase="mt-0.5 h-4 w-4 {{ colorItem[it.estado] }}" />
-                        <span class="col-start-2 row-start-1 min-w-0 break-words font-mono text-etiqueta leading-5 text-tenue">{{ it.etiqueta }}</span>
-                        <span class="col-span-2 col-start-2 row-start-2 min-w-0 break-words text-evergreen sm:col-span-1 sm:col-start-3 sm:row-start-1">{{ it.valor }}</span>
+                        <span class="col-start-2 row-start-1 min-w-0 break-words leading-5 text-tenue"
+                              [class]="p.id === 'duplicado' ? 'col-span-2 font-sans sm:col-span-3' : 'font-mono text-etiqueta'">{{ it.etiqueta }}</span>
+                        <span class="col-span-2 col-start-2 row-start-2 min-w-0 break-words text-evergreen"
+                              [class]="p.id === 'duplicado' ? 'sm:col-span-3' : 'sm:col-span-1 sm:col-start-3 sm:row-start-1'">{{ it.valor }}</span>
                         @if (it.evidencia; as evidencia) {
                           <button type="button" class="col-start-3 row-start-1 min-h-6 whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-micro text-forest underline underline-offset-2 hover:bg-acento-suave sm:col-start-4"
                                   (click)="resaltar(evidencia)" [attr.aria-label]="'Ver evidencia de ' + it.etiqueta"
@@ -229,7 +231,7 @@ const NOMBRE_CAMPO: Record<string, string> = {
           <thead><tr><th>Caso</th>@for (k of campos; track k) { <th class="!text-center">{{ nombreCampo[k] }}</th> }</tr></thead>
           <tbody>
             @for (f of e.casos; track f.id) {
-              <tr><td><span class="font-mono text-etiqueta text-tenue">{{ f.id }}</span> <span class="text-evergreen">{{ f.titulo }}</span></td>
+              <tr><td><span class="font-mono text-etiqueta text-tenue">{{ f.id }}</span>&ngsp;<span class="text-evergreen">{{ f.titulo }}</span></td>
                 @for (k of campos; track k) {
                   <td class="text-center">
                     <app-icono [nombre]="f.aciertos[k] ? 'check' : 'x'" clase="mx-auto h-4 w-4 {{ f.aciertos[k] ? 'text-bien' : 'text-mal' }}" />

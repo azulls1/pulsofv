@@ -114,6 +114,59 @@ try {
     await pagina.getByRole('heading', { name: /Resultado del análisis/ }).waitFor();
   };
 
+  await paso('las seis descripciones de las cifras de Resumen se leen completas a 1440 y 390 px', async () => {
+    try {
+      for (const width of [1440, 390]) {
+        await pagina.setViewportSize({ width, height: 900 });
+        await visitar('resumen');
+        const cifras = pagina.getByRole('region', { name: 'Cifras clave' }).locator('.card-stat__desc');
+        await cifras.first().waitFor();
+        assert.equal(await cifras.count(), 6);
+        const recortadas = await cifras.evaluateAll((nodos) => nodos.filter((e) => {
+          const estilo = getComputedStyle(e);
+          return estilo.textOverflow === 'ellipsis' || e.scrollWidth > e.clientWidth || e.scrollHeight > e.clientHeight;
+        }).map((e) => e.textContent));
+        assert.deepEqual(recortadas, [], `Resumen a ${width} px`);
+      }
+    } finally {
+      await pagina.setViewportSize({ width: 1440, height: 900 });
+    }
+  });
+
+  await paso('el contenido del ZIP queda dentro de su tarjeta y envuelve los nombres largos', async () => {
+    try {
+      for (const width of [1440, 390]) {
+        await pagina.setViewportSize({ width, height: 900 });
+        await visitar('entregables');
+        const panel = pagina.getByText(/^Contenido · \d+ archivos$/).locator('..');
+        await panel.waitFor();
+        const geometria = await panel.evaluate((e) => ({
+          exceso: e.getBoundingClientRect().right - e.closest('.card-hero').getBoundingClientRect().right,
+          nombres: [...e.querySelectorAll('li li')].filter((n) => n.scrollWidth > n.clientWidth || getComputedStyle(n).textOverflow === 'ellipsis')
+            .map((n) => n.textContent),
+        }));
+        assert(geometria.exceso <= 1, `El panel rebasa la tarjeta a ${width} px`);
+        assert.deepEqual(geometria.nombres, [], `Nombres recortados a ${width} px`);
+      }
+    } finally {
+      await pagina.setViewportSize({ width: 1440, height: 900 });
+    }
+  });
+
+  await paso('la coincidencia del paso 4.4 tiene ancho completo y tipografía de lectura', async () => {
+    await visitar('simulador');
+    await elegir('C06');
+    const fila = pagina.locator('article').getByText(/^C01 · Sarpullido/);
+    await fila.waitFor();
+    const etiqueta = await fila.evaluate((e) => {
+      const rango = document.createRange();
+      rango.selectNodeContents(e);
+      return { familia: getComputedStyle(e).fontFamily, lineas: rango.getClientRects().length, ancho: e.clientWidth };
+    });
+    assert(!/JetBrains Mono/.test(etiqueta.familia), etiqueta.familia);
+    assert(etiqueta.lineas <= 2 && etiqueta.ancho > 152, JSON.stringify(etiqueta));
+  });
+
   await paso('12 rutas, idioma es-MX, título propio y un encabezado principal', async () => {
     const titulos = new Set();
     for (const ruta of RUTAS) {
@@ -250,6 +303,8 @@ try {
     await pagina.getByRole('button', { name: 'Evaluar ahora' }).click();
     await pagina.getByRole('row', { name: /^C01/ }).waitFor();
     assert.equal(await pagina.locator('tbody tr').count(), 12);
+    const titulo = await pagina.getByRole('row', { name: /^C01/ }).locator('td').first().textContent();
+    assert.match(titulo, /^C01\s+Sarpullido/);
     assert.match(await pagina.getByRole('row', { name: /^C01/ }).ariaSnapshot(), /cell "Sí, acierto"/);
   });
 

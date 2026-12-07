@@ -42,11 +42,11 @@ const NOMBRE_CRITERIO: Record<string, string> = {
               <div class="orbe absolute -right-20 -top-20 h-64 w-64 rounded-full bg-pine/25 blur-3xl"></div>
               <div class="orbe orbe--lento absolute -bottom-24 left-10 h-56 w-56 rounded-full bg-moss/15 blur-3xl"></div>
             </div>
-            <div class="relative grid gap-6 lg:grid-cols-[1fr_22rem]">
+            <div class="relative grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
               <div>
                 <span class="inline-flex items-center gap-2 rounded-full border border-sobre-acento/10 bg-panel/10 px-3 py-1 text-etiqueta text-sobre-acento/85">
                   <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-bien-claro"></span> Listo para entregar</span>
-                <p class="mt-4 font-display text-2xl font-semibold text-sobre-acento">{{ z.ruta }}</p>
+                <p class="mt-4 font-display text-2xl font-semibold wrap-anywhere text-sobre-acento">{{ z.ruta }}</p>
                 <p class="mt-2 max-w-xl text-sm text-sobre-acento/70">Lo que se entrega: el documento en .docx y .pdf,
                   con un LEEME que ubica cada criterio de la rúbrica en el documento y en este portal. Se regenera en cada despliegue a partir de los archivos reales.</p>
                 <div class="mt-5 flex flex-wrap gap-3">
@@ -63,11 +63,13 @@ const NOMBRE_CRITERIO: Record<string, string> = {
                 <ul class="grid gap-1 font-mono text-etiqueta text-sobre-acento/85">
                   @for (g of arbol(); track g.carpeta; let k = $index) {
                     <li class="animate-fadeInUp" [style.animation-delay.ms]="200 + k * 90">
-                      <span class="flex items-center gap-1.5"><app-icono [nombre]="g.carpeta ? 'paquete' : 'archivo'" clase="h-3.5 w-3.5 text-bien-texto-claro" />
-                        {{ g.carpeta || g.archivos[0].nombre }}@if (g.carpeta) {/ <span class="text-sobre-acento/70">· {{ g.archivos.length }}</span>}</span>
+                      <span class="flex items-start gap-1.5">
+                        <app-icono [nombre]="g.carpeta ? 'paquete' : 'archivo'" clase="mt-0.5 h-3.5 w-3.5 shrink-0 text-bien-texto-claro" />
+                        <span class="min-w-0 wrap-anywhere">{{ g.carpeta || g.archivos[0].nombre }}@if (g.carpeta) {/ <span class="text-sobre-acento/70">· {{ g.archivos.length }}</span>}</span>
+                      </span>
                       @if (g.carpeta) {
                         <ul class="ml-5 mt-0.5 grid gap-0.5 border-l border-sobre-acento/10 pl-2 text-sobre-acento/70">
-                          @for (a of g.archivos.slice(0, 3); track a.nombre) { <li class="truncate">{{ a.nombre.split('/').pop() }}</li> }
+                          @for (a of g.archivos.slice(0, 3); track a.nombre) { <li class="wrap-anywhere">{{ a.nombre.split('/').pop() }}</li> }
                           @if (g.archivos.length > 3) { <li class="text-sobre-acento/70">… {{ g.archivos.length - 3 }} más</li> }
                         </ul>
                       }

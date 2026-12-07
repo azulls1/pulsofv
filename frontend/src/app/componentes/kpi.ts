@@ -20,7 +20,7 @@ const sinMovimiento = () => typeof matchMedia !== 'undefined' && matchMedia('(pr
       </div>
       <p class="card-stat__value font-display tabular-nums" [attr.aria-label]="valor()">{{ mostrado() }}</p>
       @if (detalle()) {
-        <p class="card-stat__desc truncate" [title]="detalle()">{{ detalle() }}</p>
+        <p class="card-stat__desc wrap-anywhere">{{ detalle() }}</p>
       }
       <span class="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-forest transition-transform duration-500 group-hover:scale-x-100"></span>
     </div>
