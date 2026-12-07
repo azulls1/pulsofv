@@ -1,0 +1,17 @@
+# Betterleaks (sucesor de gitleaks, de sus mismos autores): reglas por omisión + excepciones. También lo lee gitleaks.
+# Un hallazgo se ARREGLA y la credencial se ROTA: borrarla del archivo no la saca del historial.
+# Solo un falso positivo comprobado se excepciona aquí, acotado, con porqué y fecha.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Falsos positivos comprobados (6-dic-2026): hoy, solo las huellas de integridad de los lockfiles"
+condition = "AND"
+regexTarget = "line"
+paths = [
+  '''(^|/)package-lock\.json$''',
+]
+regexes = [
+  '''^\s*"integrity": "sha(?:1|256|384|512)-[A-Za-z0-9+/=]+",?\s*$''',
+]

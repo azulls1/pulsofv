@@ -27,8 +27,14 @@ def instalar(consultas, contenido: dict, raiz: Path) -> dict:
     consultas.crear_evaluacion = lambda: E.setdefault(i := str(uuid.uuid4()), {
         "id": i, "estado": "pendiente", "resultado": None, "error": None, "duracion_ms": None, "creado_en": ahora(), "completado_en": None})
     consultas.asignar_tarea_evaluacion = lambda eid, t: None
-    consultas.completar_evaluacion = lambda eid, r: E[eid].update(estado="completada", resultado=r, duracion_ms=r["duracion_ms"], completado_en=ahora())
-    consultas.fallar_evaluacion = lambda eid, e: E[eid].update(estado="error", error=e)
+
+    def terminar_evaluacion(eid, estado, **campos):
+        fila = E.get(eid)
+        if fila and fila["estado"] == "pendiente":
+            fila.update(estado=estado, completado_en=ahora(), **campos)
+
+    consultas.completar_evaluacion = lambda eid, r: terminar_evaluacion(eid, "completada", resultado=r, duracion_ms=r["duracion_ms"])
+    consultas.fallar_evaluacion = lambda eid, e: terminar_evaluacion(eid, "error", error=e)
     consultas.evaluacion = lambda eid: E.get(eid)
     consultas.ultima_evaluacion = lambda: next((e for e in reversed(E.values()) if e["estado"] == "completada"), None)
     consultas.purgar_evaluaciones = lambda conservar=100: None
@@ -45,7 +51,7 @@ def instalar(consultas, contenido: dict, raiz: Path) -> dict:
 
     def paquete_en_curso():
         with bloqueo:
-            limite = ahora() - timedelta(minutes=2)
+            limite = ahora() - timedelta(seconds=consultas.VIGENCIA_PAQUETE_SEGUNDOS)
             return next((p for p in P.values() if p["estado"] == "pendiente" and p["creado_en"] > limite), None)
 
     def reservar_paquete():

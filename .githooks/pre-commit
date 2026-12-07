@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Se activa una vez por clon:  git config core.hooksPath .githooks   (ver docs/METODO.md)
+# Frena el commit si lo preparado trae un secreto, nombra herramientas de asistencia o rompe el guardián de estilo.
+set -uo pipefail
+raiz="$(git rev-parse --show-toplevel)"
+cd "$raiz" || exit 1
+fallo=0
+
+# 1) Menciones prohibidas, solo sobre lo preparado
+bash scripts/menciones_prohibidas.sh --staged || fallo=1
+
+# 2) Guardián de estilo, si se toca el frontend (corre sobre el árbol de trabajo, igual que en el CI)
+if git diff --cached --name-only | grep -qE '^frontend/(src|herramientas)/|^frontend/\.estilo-global\.json$'; then
+  (cd frontend && node herramientas/revisa-estilo-global.mjs) || { echo "✗ estilo global: usa las fichas de frontend/src/styles.css (docs/DISENO.md)"; fallo=1; }
+fi
+
+# 3) Secretos en lo preparado (si hay escáner instalado; el CI revisa todo el historial de todos modos)
+if command -v betterleaks >/dev/null; then
+  betterleaks git . --pre-commit --staged --redact --no-banner -c .betterleaks.toml \
+    || { echo "✗ posible secreto en lo preparado (betterleaks): quítalo y ROTA la credencial."; fallo=1; }
+elif command -v gitleaks >/dev/null; then
+  gitleaks git . --pre-commit --staged --redact --no-banner -c .betterleaks.toml \
+    || { echo "✗ posible secreto en lo preparado (gitleaks): quítalo y ROTA la credencial."; fallo=1; }
+else
+  echo "aviso: sin betterleaks ni gitleaks instalados; el CI revisará los secretos."
+fi
+
+exit "$fallo"
