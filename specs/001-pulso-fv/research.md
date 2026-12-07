@@ -105,13 +105,12 @@ Alternativas.
 
 ## R9. Cumplimiento comprobado contra el documento con pypdf
 
-- **Decisión**: `cumplimiento.py` lee el .docx (`word/document.xml`, estilo Normal, imágenes) con `zipfile` y
-  el .pdf con `pypdf`; las comprobaciones buscan el texto del contenido en los párrafos del documento y leen
-  páginas, fuente, tamaño e interlineado reales. Los apartados del documento (`1. Introducción y contexto de
+- **Decisión**: `cumplimiento.py` lee el .docx con `zipfile` y `ElementTree` y cuenta las páginas del PDF con `pypdf`.
+  La comprobación de formato resuelve las propiedades directas y las heredadas de cada párrafo y fragmento
+  del cuerpo. El tamaño de las tablas y el interlineado de las referencias se miden y se reportan en un aviso. Los apartados del documento (`1. Introducción y contexto de
   negocio`, …) están declarados en el propio módulo porque los escribe `../fuente/construir.py`.
 - **Justificación**: el enunciado pide 12 contenidos mínimos, extensión de 10 páginas y formato Calibri 12 a
-  1,5; comprobarlos contra el archivo entregado (y no contra el contenido que lo generó) detecta cualquier
-  divergencia entre portal y documento (P.1).
+  1,5; comprobarlos contra el archivo entregado permite detectar divergencias entre el portal y el archivo entregado (P.1).
 - **Alternativas**: checklist manual (se desactualiza); depender de python-docx en la imagen (peso extra).
 
 ## R10. Servidor local sin base ni cola

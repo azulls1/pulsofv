@@ -28,3 +28,10 @@
 - Comando visual: `node scripts/e2e.mjs` con el build de producción y Chromium disponibles. La prueba detectó descripciones truncadas, el panel del ZIP fuera de la tarjeta y el ID adyacente al título. La etiqueta de duplicado usaba el ancho fijo y la fuente monoespaciada del resto de las filas.
 - Comando de fechas: `cd backend && .venv/bin/python -m pytest -q tests/test_api.py -k 'desplazan or conserva_la_fecha'`. Fallaron dos fechas de referencia porque `GET /api/casos` seguía devolviendo las recepciones de 2026.
 - Corrección: el recorrido mide el recorte y la etiqueta de coincidencia en las pantallas reales. La API, la base de duplicados y el lote comparten el desplazamiento del calendario. Las pruebas fijan dos días de referencia y conservan el caso de un reporte editado.
+
+## 6-dic-2026 · Formato efectivo del documento académico
+
+- Revisión inicial `2b0f9fd`.
+- Comando ejecutado en `backend/`. `TMPDIR=/private/tmp .venv/bin/python -m pytest -q tests/test_cumplimiento.py tests/test_api.py -k 'formato or tecnica or referencias or actores or resumen_y_cumplimiento' --tb=short`.
+- Fallaron ocho regresiones. La lectura del estilo Normal dejó pasar tres cambios directos en el cuerpo y la API todavía publicaba la bibliografía de 12 entradas.
+- El verificador ahora mide el formato efectivo de los párrafos y fragmentos del cuerpo. Las regresiones conservan el estilo Normal y alteran por separado fuente, tamaño e interlineado. También se cotejan la Tabla 2 y las 21 referencias con el Word.

@@ -108,12 +108,12 @@ Doce rutas con carga diferida, agrupadas en la barra lateral:
 |---|---|---|---|
 | Principal | `/resumen` | Portada, resumen ejecutivo, KPI y mapa de la rúbrica | — |
 | La propuesta | `/propuesta` | Introducción y problema | C1 |
-| La propuesta | `/lienzo` | Lienzo de siete elementos | C1 |
-| La propuesta | `/herramientas` | Ocho herramientas del mercado | C3 |
-| La propuesta | `/arquitectura` | Figura 1, cuatro capas y seis pasos | C4 |
-| La propuesta | `/regulacion` | Ocho normas, ética y seis riesgos con su control | C2 |
+| La propuesta | `/lienzo` | Cadena de valor y lienzo de siete elementos | C1 |
+| La propuesta | `/herramientas` | Ocho herramientas del mercado, con su técnica o función y motivo de elección | C3 |
+| La propuesta | `/arquitectura` | Figura 1, cuatro capas y seis pasos con etiquetas de actor | C4 |
+| La propuesta | `/regulacion` | Obligaciones en México, marcos voluntarios, aplicación condicionada en la UE y seis riesgos con su control | C2 |
 | La propuesta | `/plan` | Plan por etapas, indicadores, mejoras y conclusiones | C5 |
-| La propuesta | `/referencias` | Doce referencias en APA 7 | C5 |
+| La propuesta | `/referencias` | 21 referencias en APA 7 con cursivas y 19 enlaces | C5 |
 | En vivo | `/simulador` | Probar el flujo y evaluación en lote | demostración |
 | Entrega | `/cumplimiento` | 26 comprobaciones contra el .docx y el .pdf | — |
 | Entrega | `/metodologia` | Dos capas, Spec Kit y BMad | — |

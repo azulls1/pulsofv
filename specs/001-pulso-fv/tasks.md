@@ -92,11 +92,11 @@ página o componente), `fuente/`, `db/migraciones/`, `scripts/`, `deploy/`.
 **Goal**: C1, C3 y C4 con el texto exacto del documento. **Independent Test**: comparación con el .pdf entregado.
 
 - [X] T037 [US2] `GET /api/contenido` y `GET /api/resumen`: contenido sin los casos, canales, conteos y cumplimiento
-- [X] T038 [P] [US2] `paginas/resumen.ts`: portada, tres párrafos del resumen ejecutivo, KPI (8 herramientas, 6 pasos, 12 referencias, 12 casos), mapa de la rúbrica con enlace a cada página y acceso directo al simulador
+- [X] T038 [P] [US2] `paginas/resumen.ts`: portada, tres párrafos del resumen ejecutivo, KPI (8 herramientas, 6 pasos, 21 referencias, 12 casos), mapa de la rúbrica con enlace a cada página y acceso directo al simulador
 - [X] T039 [P] [US2] `paginas/propuesta.ts`: introducción, problema y propuesta de valor, tal cual
 - [X] T040 [P] [US2] `paginas/lienzo.ts`: los siete elementos del lienzo
-- [X] T041 [P] [US2] `paginas/herramientas.ts`: las ocho herramientas con categoría y descripción, introducción y alternativas de proveedor
-- [X] T042 [US2] `paginas/arquitectura.ts` con la Figura 1 (`docs/figuras/arquitectura.png`, publicada en `/figuras`), las cuatro capas y los seis pasos del flujo con enlace al simulador
+- [X] T041 [P] [US2] `paginas/herramientas.ts`: las ocho herramientas con técnica o función, motivo de elección, introducción y alternativas de proveedor
+- [X] T042 [US2] `paginas/arquitectura.ts` con la Figura 1 (`docs/figuras/arquitectura.png`, publicada en `/figuras`), las cuatro capas y los seis pasos del flujo con sus actores y enlace al simulador
 - [X] T043 [P] [US2] `app.routes.ts`: 12 rutas con carga diferida y títulos en español
 - [X] T044 [P] [US2] `componentes/revelar.ts` y `core/movimiento.ts`: aparición al desplazar y `sinMovimiento()` (FR-029)
 - [X] T045 [US2] Revisión de que cada texto del frontend viene de la API y ninguno está escrito a mano (FR-001)
@@ -106,16 +106,16 @@ página o componente), `fuente/`, `db/migraciones/`, `scripts/`, `deploy/`.
 
 ## Phase 5: User Story 3 — Revisar regulación, ética, plan y referencias (P2)
 
-- [X] T047 [P] [US3] `paginas/regulacion.ts`: las 8 normas con ámbito, cita y lo que el documento dice de cada una; los dos párrafos de ética; la Tabla 3 de seis riesgos y controles (FR-005)
+- [X] T047 [P] [US3] `paginas/regulacion.ts`: obligaciones en México, marcos voluntarios y aplicación condicionada en la Unión Europea, con el texto del documento y los seis riesgos y controles de la Tabla 3 (FR-005)
 - [X] T048 [P] [US3] `paginas/plan.ts`: cinco etapas sin fechas ni costos, cuatro indicadores contra línea base, cuatro mejoras y las conclusiones (FR-006)
-- [X] T049 [P] [US3] `paginas/referencias.ts`: las 12 referencias en APA con enlaces
+- [X] T049 [P] [US3] `paginas/referencias.ts`: las 21 referencias en APA con cursivas y 19 enlaces
 - [X] T050 [US3] Enlaces cruzados: cada riesgo y cada norma apuntan al paso del simulador donde se ve su control
 
 ---
 
 ## Phase 6: User Story 4 — Verificar el cumplimiento del enunciado y la rúbrica (P2)
 
-- [X] T051 [US4] `backend/app/cumplimiento.py`: lee el .docx (párrafos, estilo Normal, imágenes) y el .pdf (páginas) y evalúa 26 comprobaciones M.1–M.12, C1.1–C5.4 y P.1 (FR-020, FR-021, R9)
+- [X] T051 [US4] `backend/app/cumplimiento.py`: lee el .docx (párrafos, formato efectivo del cuerpo, tablas, referencias e imágenes) y el .pdf (páginas) y evalúa 26 comprobaciones M.1–M.12, C1.1–C5.4 y P.1 (FR-020, FR-021, R9)
 - [X] T052 [P] [US4] `backend/tests/test_cumplimiento.py`: todo cumple y una divergencia entre portal y documento se detecta
 - [X] T053 [US4] `GET /api/cumplimiento`
 - [X] T054 [P] [US4] `paginas/cumplimiento.ts`: requisitos agrupados con evidencia, enlace a la página y anillo de progreso; insignia en el menú

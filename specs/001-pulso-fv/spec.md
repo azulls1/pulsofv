@@ -78,7 +78,7 @@ se omiten y que el mensaje va al muestreo de descartes sin borrarse.
 
 La profesora abre *Resumen*, *Propuesta*, *Lienzo*, *Herramientas* y *Arquitectura* y lee, con el texto
 literal del documento, el contexto de negocio, el problema (cuatro puntos débiles del proceso manual), el
-lienzo de siete elementos, las ocho herramientas de mercado con su categoría, la Figura 1 de arquitectura en
+lienzo de siete elementos, las ocho herramientas de mercado con su técnica o función y el motivo de elección, la Figura 1 de arquitectura en
 cuatro capas y los seis pasos del flujo.
 
 **Why this priority**: C1, C3 y C4 suman el 60 % de la calificación; sin esto el portal no presenta la
@@ -94,34 +94,33 @@ propuesta.
 2. **Given** *Lienzo*, **When** se abre, **Then** se ven los siete elementos del enunciado (socios y
    proveedores, actividades principales, recursos y herramientas de IA, propuesta de valor añadido,
    clientes y usuarios, canales de implementación, experiencia del cliente).
-3. **Given** *Herramientas*, **When** se abre, **Then** se ven las ocho herramientas con categoría y
-   descripción, la introducción que explica por qué se usan servicios de mercado y no desarrollos a medida, y
+3. **Given** *Herramientas*, **When** se abre, **Then** se ven las ocho herramientas con técnica o función y
+   motivo de elección, la introducción que explica por qué se usan servicios de mercado y no desarrollos a medida, y
    la mención de AWS y Google Cloud como alternativas.
 4. **Given** *Arquitectura*, **When** se abre, **Then** se ven la Figura 1, la introducción de las cuatro
-   capas y los seis pasos del flujo numerados, cada uno con un enlace al simulador.
+   capas y los seis pasos del flujo numerados y con la etiqueta de quién actúa. Hay un enlace al simulador.
 
 ---
 
 ### User Story 3 - Revisar regulación, ética, plan y referencias (Priority: P2)
 
-La profesora abre *Regulación y ética*, *Plan* y *Referencias* y ve las normas que cita el documento y qué
-exige cada una, los seis riesgos con su control, las cinco etapas sin fechas ni costos, los cuatro
-indicadores, las cuatro mejoras futuras, las conclusiones y las 12 referencias en APA 7.
+La profesora abre *Regulación y ética*, *Plan* y *Referencias* y ve las obligaciones en México, los marcos voluntarios y las condiciones de aplicación del reglamento europeo, los seis riesgos con su control, las cinco etapas sin fechas ni costos, los cuatro
+indicadores, las cuatro mejoras futuras, las conclusiones y las 21 referencias en APA 7.
 
 **Why this priority**: completa C5 y respalda la plausibilidad (C2); es contenido ya escrito.
 
-**Independent Test**: contar 8 normas, 6 riesgos, 5 etapas, 4 indicadores, 4 mejoras y 12 referencias, y
+**Independent Test**: contar 3 bloques regulatorios, 6 riesgos, 5 etapas, 4 indicadores, 4 mejoras y 21 referencias, y
 comprobar que cada referencia aparece citada en el texto del documento.
 
 **Acceptance Scenarios**:
 
-1. **Given** *Regulación y ética*, **When** se abre, **Then** se ven NOM-220-SSA1-2016, ICH E2D(R1), LFPDPPP,
-   GAMP 5, NIST AI RMF, ética de la IA para la salud de la OMS, CIOMS XIV y el Reglamento (UE) 2024/1689, cada
-   una con su ámbito y lo que el documento dice de ella, más la Tabla 3 de riesgos y controles.
+1. **Given** *Regulación y ética*, **When** se abre, **Then** se distinguen las obligaciones
+   en México (NOM-220 y su modificación, Ley General de Salud y LFPDPPP), los marcos voluntarios o de referencia
+   y la aplicación condicionada del Reglamento (UE) 2024/1689. Se conserva la Tabla 3 de riesgos y controles.
 2. **Given** *Plan*, **When** se abre, **Then** las etapas aparecen sin fechas, costos ni equipos y los
    indicadores se presentan contra una línea base, sin cifras prometidas.
-3. **Given** *Referencias*, **When** se abre, **Then** las 12 referencias aparecen en orden alfabético con su
-   enlace cuando lo tienen.
+3. **Given** *Referencias*, **When** se abre, **Then** las 21 referencias aparecen en orden alfabético, con un segmento
+   en cursiva en cada una y 19 enlaces.
 
 ---
 
@@ -143,8 +142,8 @@ correspondiente pasa a rojo (`backend/tests/test_cumplimiento.py`).
    listan 26 comprobaciones agrupadas (Mínimos M.1–M.12, C1, C2, C3, C4, C5 y Portal P.1), cada una con
    evidencia medida y un enlace a la página donde está.
 2. **Given** el PDF y el .docx, **When** se evalúa C5, **Then** C5.1 lee las páginas del PDF contra el máximo
-   de 10, C5.2 lee Calibri 12 e interlineado 1,5 del estilo Normal y C5.3 comprueba que cada referencia en
-   APA está citada en el cuerpo.
+   de 10, C5.2 mide Calibri 12 e interlineado 1,5 en el cuerpo e informa el formato compacto de tablas y
+   referencias. C5.3 comprueba que cada referencia en APA está citada en el cuerpo.
 3. **Given** el menú lateral, **When** carga, **Then** la insignia de *Cumplimiento* muestra cumplidos/total
    calculados por la API, no escritos a mano.
 
@@ -243,14 +242,15 @@ Spec Kit y BMad.
 - **FR-001**: El portal MUST mostrar el texto académico exactamente como está en `fuente/contenido.py`
   (portada, resumen, introducción, problema, valor).
 - **FR-002**: El portal MUST mostrar el lienzo con los siete elementos del enunciado.
-- **FR-003**: El portal MUST mostrar las ocho herramientas con nombre, categoría y descripción, y la
+- **FR-003**: El portal MUST mostrar las ocho herramientas con nombre, técnica o función y motivo de elección, y la
   introducción que justifica los servicios de mercado.
 - **FR-004**: El portal MUST mostrar la Figura 1 de arquitectura, las cuatro capas y los seis pasos del
-  flujo del documento.
-- **FR-005**: El portal MUST mostrar las normas que cita el documento y los seis riesgos con su control.
+  flujo del documento con los actores.
+- **FR-005**: El portal MUST distinguir las obligaciones en México, los marcos voluntarios y la aplicación
+  condicionada del reglamento europeo, y mostrar los seis riesgos con su control.
 - **FR-006**: El portal MUST mostrar las cinco etapas del plan sin fechas ni costos, los cuatro
   indicadores, las cuatro mejoras y las conclusiones.
-- **FR-007**: El portal MUST mostrar las 12 referencias en APA 7 en orden alfabético.
+- **FR-007**: El portal MUST mostrar las 21 referencias en APA 7 en orden alfabético con cursivas y los enlaces del documento.
 
 **Simulador del flujo (demostración)**
 
@@ -293,8 +293,9 @@ Spec Kit y BMad.
 
 - **FR-020**: La API MUST evaluar 26 comprobaciones (M.1–M.12, C1.1, C1.2, C2.1, C2.2, C3.1–C3.3, C4.1, C4.2,
   C5.1–C5.4 y P.1) contra el contenido y el .docx/.pdf entregados, con evidencia medida y estado.
-- **FR-021**: La API MUST leer del documento las páginas (PDF), la fuente, el tamaño y el interlineado del
-  estilo Normal (.docx) y las imágenes incrustadas.
+- **FR-021**: La API MUST leer del documento las páginas (PDF), la fuente, el tamaño y el interlineado efectivos
+  del cuerpo del .docx y las imágenes incrustadas. El tamaño de tablas y el interlineado de las referencias se
+  reportan como información.
 - **FR-022**: La evaluación en lote MUST ejecutarse en la cola (Celery) y quedar registrada con estado y
   resultado; se conservan las 100 más recientes. El resultado MUST incluir sensibilidad y especificidad del
   triage, criterios mínimos, gravedad, duplicados y exactitud por campo, y la nota de que no es desempeño real.

@@ -22,7 +22,7 @@ farmacéutico: detectar, estructurar y priorizar sospechas de reacciones adversa
 comunicaciones no estructuradas (llamadas, correos, formularios y notas de visita).
 
 El documento entregado (resumen ejecutivo, lienzo, ocho herramientas, arquitectura de cuatro capas, ética y
-riesgos, plan por etapas y 12 referencias) describe un diseño, pero es estático: no deja ver cómo se
+riesgos, plan por etapas y 21 referencias) describe un diseño, pero es estático: no deja ver cómo se
 comportaría el flujo con un reporte concreto ni comprobar que el texto cumple el enunciado y la rúbrica. El
 portal toma **exactamente** el mismo contenido, comprueba 26 requisitos contra el .docx y el .pdf entregados y
 deja **recorrer el flujo de diez pasos con un simulador determinista y local**, siempre con casos sintéticos.

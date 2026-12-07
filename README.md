@@ -19,15 +19,15 @@
 
 | Sector | Caso de uso | Documento | Portal | Cumplimiento | Pruebas |
 |---|---|---|---|---|---|
-| 🏭 Laboratorio farmacéutico mexicano (hipotético) | 💊 Convertir llamadas, correos, formularios y notas de ventas en **casos estructurados, priorizados y trazables** | 📄 **10** páginas · Calibri 12 · interlineado 1,5 · **1** figura · **3** tablas · **12** referencias APA 7 | 🌐 **12** páginas · **2** figuras isométricas · **9** diagramas | ✅ **26/26** comprobaciones | 🧪 **132** pruebas del backend · **18** del recorrido con navegador |
+| 🏭 Laboratorio farmacéutico mexicano (hipotético) | 💊 Convertir llamadas, correos, formularios y notas de ventas en **casos estructurados, priorizados y trazables** | 📄 **10** páginas · Calibri 12 · interlineado 1,5 · **1** figura · **3** tablas · **21** referencias APA 7 | 🌐 **12** páginas · **2** figuras isométricas · **9** diagramas | ✅ **26/26** comprobaciones | 🧪 **141** pruebas del backend · **20** del recorrido con navegador |
 
 | Rúbrica | Peso | Cómo lo cubre la propuesta |
 |---|---|---|
 | **C1** · Problema y sector | 10 % | Farmacovigilancia en un laboratorio: contexto regulatorio, cuatro puntos débiles del proceso manual y el lienzo de 7 elementos |
 | **C2** · Plausibilidad de la IA | 20 % | La IA estructura y prioriza; la decisión es siempre del especialista, y el valor se mide contra una línea base sin prometer cifras |
 | **C3** · Recursos y herramientas | **30 %** | Ocho servicios y productos del mercado (Azure AI Speech, Azure AI Language, Azure OpenAI, MedDRA, Oracle Argus Safety, Azure ML y Power BI), sin desarrollos a medida |
-| **C4** · Arquitectura | 20 % | Figura 1 en cuatro capas (canales, procesamiento con IA, decisión humana y gobierno) y el flujo de seis pasos |
-| **C5** · Coherencia, formato, conclusiones y referencias | 20 % | 10 páginas, Calibri 12, interlineado 1,5, conclusiones y 12 referencias APA 7, todas citadas |
+| **C4** · Arquitectura | 20 % | Figura 1 y flujo de seis pasos con etiquetas de quién actúa, muestreo, detección de duplicados y retorno |
+| **C5** · Coherencia, formato, conclusiones y referencias | 20 % | 10 páginas, cuerpo Calibri 12 a 1,5, conclusiones y 21 referencias APA 7, todas citadas |
 
 La idea central cabe en una frase: **la IA no decide, estructura y prioriza**. Cada sugerencia muestra el texto que la justifica y
 ningún caso se notifica ni se descarta sin la revisión de un especialista de farmacovigilancia.
@@ -151,13 +151,14 @@ en el .docx.
 ### Las herramientas del mercado y el paso donde actúa la IA
 
 El criterio de mayor peso (C3, 30 %) pide herramientas de mercado y no desarrollos a medida. Las **ocho** de la Tabla 2 son servicios o
-productos comerciales (C3.1 y C3.2 lo comprueban) y el documento nombra a AWS y Google Cloud como alternativas válidas (C3.3).
+productos comerciales. La tabla del portal conserva la técnica o función y el motivo de elección de cada servicio.
+El documento nombra a AWS y Google Cloud como alternativas.
 
-| Herramienta (Tabla 2) | Función | Paso del flujo donde actúa |
+| Herramienta (Tabla 2) | Uso | Paso del flujo donde actúa |
 |---|---|---|
 | **Azure AI Speech** | Voz a texto con marcas de tiempo | 2 · Privacidad (transcribe las llamadas antes de ocultar datos) |
 | **Azure AI Language: PII** | Detecta y oculta identificadores innecesarios | 2 · Privacidad |
-| **Azure AI Language: clasificación personalizada** | Decide si hay una posible reacción adversa | 3 · Triage |
+| **Azure AI Language: clasificación personalizada** | Propone «posible evento» o «sin evento» con umbral ajustable | 3 · Triaje |
 | **Text Analytics for health** | Extrae medicamentos, dosis, síntomas y fechas con negación y duda; admite español | 4.1 · Entidades |
 | **Azure OpenAI (salida estructurada)** | Arma el borrador con los cuatro criterios y la gravedad sugerida, con el texto fuente de cada campo | 4.2 · Criterios mínimos y 4.3 · Gravedad |
 | **Diccionario MedDRA (licencia MSSO)** | Valida los términos sugeridos: el modelo propone, el diccionario decide | 4.1 a 4.3 (codificación) |
@@ -172,7 +173,7 @@ El documento describe la arquitectura en **cuatro capas** (canales, procesamient
 
 | Quién | Pasos | Qué hace |
 |---|---|---|
-| 🤖 **La IA propone** | 2 · Privacidad, 3 · Triage, 4.1 · Entidades, 4.2 · Criterios mínimos y 4.3 · Gravedad | Oculta datos personales, clasifica, extrae, revisa los cuatro criterios y sugiere la gravedad |
+| 🤖 **La IA propone** | 2 · Privacidad, 3 · Triaje, 4.1 · Entidades, 4.2 · Criterios mínimos y 4.3 · Gravedad | Oculta datos personales, clasifica, extrae, revisa los cuatro criterios y sugiere la gravedad |
 | ⚙️ **El sistema aplica reglas y compara** | 1 · Recepción, 4.4 · Duplicado, 4.5 · Plazo y 6 · Mejora continua | Registra la recepción (día cero del plazo), compara con la base, cuenta los días naturales y alimenta los indicadores |
 | 🧑‍⚕️ **Solo la persona decide** | 5 · Revisión humana | El especialista acepta, corrige o rechaza; la decisión del simulador siempre queda `pendiente` |
 
@@ -180,13 +181,14 @@ Un mensaje sin evento **no se borra**: pasa al muestreo humano de descartes.
 
 ### La regulación aplicable
 
-Ocho referencias, cada una con el aspecto que cubre ([`matriz-regulacion`](docs/figuras/diagramas/matriz-regulacion.png)). Solo la NOM-220 y la
-LFPDPPP obligan en México; el resto son guías y estándares que sigue el diseño.
+El apartado 5 del documento distingue las obligaciones en México, los marcos voluntarios o de referencia y
+la aplicación condicionada del reglamento europeo. La matriz complementaria ilustra una selección de fuentes.
 
 | Norma o guía | Qué aporta al diseño | ¿Obliga? |
 |---|---|---|
-| **NOM-220-SSA1-2016** | Obligación de notificar al Centro Nacional de Farmacovigilancia; la IA asiste y la persona decide | Sí, en México |
-| **LFPDPPP (2025)** | Datos de salud como datos sensibles: consentimiento expreso, aviso de privacidad y seguridad reforzada | Sí, en México |
+| **NOM-220-SSA1-2016 y modificación de 2020** | El titular y su responsable sanitario evalúan y notifican los casos. | Sí, en México |
+| **Ley General de Salud** | Fundamenta la farmacovigilancia tras el registro sanitario y exige un responsable en los establecimientos que procesan medicamentos. | Sí, en México |
+| **LFPDPPP (2025)** | Protege los datos de salud como sensibles. El documento explica la excepción de consentimiento para recibir y notificar por obligación jurídica. | Sí, en México |
 | **ICH E2D(R1)** | Los cuatro criterios mínimos del caso válido | Guía internacional |
 | **GAMP 5** | Validación como sistema computarizado con enfoque de riesgo e integridad de datos | Estándar de la industria |
 | **NIST AI RMF 1.0** | Gestión de riesgos de la IA | Marco voluntario |
@@ -213,12 +215,12 @@ LFPDPPP obligan en México; el resto son guías y estándares que sigue el dise�
 | Requisito | Comprobación | Estado |
 |---|---|---|
 | **Extensión máxima de 10 páginas** | C5.1 lee las páginas del PDF exportado por Word; el validador independiente lee el límite del propio enunciado | ✅ 10 páginas |
-| **Calibri 12, interlineado 1,5** | C5.2 lee fuente, tamaño e interlineado del estilo Normal del .docx; el validador revisa también que toda la letra sea Calibri y que el PDF solo incruste Calibri | ✅ |
+| **Calibri 12, interlineado 1,5** | C5.2 mide la fuente, el tamaño y el interlineado efectivos de los párrafos del cuerpo del .docx | ✅ Cuerpo conforme. Aviso por tablas a 10,5 pt y referencias a interlineado sencillo. |
 | **Sin análisis financiero** | C5.4 busca cifras monetarias en el documento | ✅ |
-| **Referencias APA 7, cada una citada** | C5.3 comprueba el formato y busca la cita de cada una de las 12 en el texto | ✅ |
+| **Referencias APA 7, cada una citada** | C5.3 coteja las 21 referencias con el .docx y busca la cita de cada una en el texto | ✅ |
 
 La **validación independiente** (`../fuente/validar_entregables.py`) no importa el contenido: lee el enunciado oficial, el .docx y el
-.pdf y comprueba cada mínimo, el lienzo, las herramientas, la figura, las citas APA y el formato. Resultado del 6-dic-2026: **42 OK, 1
+.pdf y comprueba cada mínimo, el lienzo, las herramientas, la figura, las citas APA y el formato. Resultado del 6-dic-2026: **48 OK, 1
 aviso y 0 fallas**; el aviso es informativo, porque las tablas usan 10,5 pt e interlineado sencillo y el cuerpo, Calibri 12 a 1,5.
 
 <details>
@@ -245,10 +247,10 @@ aviso y 0 fallas**; el aviso es informativo, porque las tablas usan 10,5 pt e in
 </tr>
 <tr>
 <td><img src="docs/readme/03-lienzo.png" alt="Lienzo del caso de uso"><br><sub><b>Lienzo del caso de uso</b> · Socios, actividades, recursos, propuesta de valor, clientes, canales y experiencia en un solo lienzo</sub></td>
-<td><img src="docs/readme/04-herramientas.png" alt="Herramientas del mercado"><br><sub><b>Herramientas del mercado</b> · Tabla 2: servicios y productos del mercado que cubren cada paso del flujo</sub></td>
+<td><img src="docs/readme/04-herramientas.png" alt="Herramientas del mercado"><br><sub><b>Herramientas del mercado</b> · Tabla 2: servicios y productos, su técnica o función y el motivo de elección</sub></td>
 </tr>
 <tr>
-<td><img src="docs/readme/05-arquitectura.png" alt="Arquitectura"><br><sub><b>Arquitectura</b> · Figura 1: arquitectura de alto nivel en cuatro capas (canales, procesamiento con IA, decisión humana y gobierno)</sub></td>
+<td><img src="docs/readme/05-arquitectura.png" alt="Arquitectura"><br><sub><b>Arquitectura</b> · Figura 1: actores, muestreo humano, comprobación de duplicados y retorno de las métricas</sub></td>
 <td><img src="docs/readme/06-arquitectura-linea.png" alt="Arquitectura, la línea de entrada de casos"><br><sub><b>Arquitectura · la línea de entrada de casos</b> · Figura isométrica interactiva: nueve estaciones, una por paso del flujo, con lo que propone la IA y lo que decide una persona</sub></td>
 </tr>
 <tr>
@@ -272,7 +274,7 @@ aviso y 0 fallas**; el aviso es informativo, porque las tablas usan 10,5 pt e in
 <td><img src="docs/readme/16-plan.png" alt="Plan y conclusiones"><br><sub><b>Plan y conclusiones</b> · Implantación por etapas, indicadores contra la línea base, mejoras futuras y conclusiones</sub></td>
 </tr>
 <tr>
-<td><img src="docs/readme/17-referencias.png" alt="Referencias"><br><sub><b>Referencias</b> · Fuentes citadas en el documento</sub></td>
+<td><img src="docs/readme/17-referencias.png" alt="Referencias"><br><sub><b>Referencias</b> · 21 fuentes citadas en el documento</sub></td>
 <td><img src="docs/readme/18-cumplimiento.png" alt="Cumplimiento"><br><sub><b>Cumplimiento</b> · Cumplimiento del enunciado y de la rúbrica, criterio por criterio</sub></td>
 </tr>
 <tr>
@@ -378,7 +380,7 @@ movimiento**, y las figuras traen un control para detenerlas.
 <td><img src="docs/figuras/diagramas/lienzo-propuesta.png" alt="Lienzo del caso de uso: los siete elementos de Pulso FV"><br><sub><b>Lienzo del caso de uso: los siete elementos de Pulso FV</b> · Los siete elementos del lienzo, con la propuesta de valor de la IA al centro: estructurar y priorizar para que el especialista decida con evidencia, sin que ninguna sospecha se quede sin leer.</sub></td>
 </tr>
 <tr>
-<td><img src="docs/figuras/diagramas/matriz-regulacion.png" alt="Matriz de regulación aplicable a Pulso FV"><br><sub><b>Matriz de regulación aplicable a Pulso FV</b> · Ocho referencias del documento y el aspecto que cubre cada una. Solo la NOM-220 y la LFPDPPP obligan en México; las demás son guías y estándares que sigue el diseño, y el reglamento europeo solo si se opera en Europa.</sub></td>
+<td><img src="docs/figuras/diagramas/matriz-regulacion.png" alt="Matriz de regulación aplicable a Pulso FV"><br><sub><b>Matriz de regulación aplicable a Pulso FV</b> · Selección de fuentes y su función en el diseño. El apartado 5 del documento actualizado explica el alcance de las obligaciones y los marcos voluntarios.</sub></td>
 <td><img src="docs/figuras/diagramas/linea-tiempo-plazo.png" alt="Línea de tiempo de un caso grave: de la recepción a la notificación"><br><sub><b>Línea de tiempo de un caso grave: de la recepción a la notificación</b> · El plazo de un caso grave se cuenta en días naturales desde la recepción. En el simulador son 15, con tres estados: en plazo, por vencer (restan tres días o menos) y vencido; el valor vigente lo confirma el responsable sanitario.</sub></td>
 </tr>
 <tr>
@@ -389,7 +391,7 @@ movimiento**, y las figuras traen un control para detenerlas.
 
 **La Figura 1 del documento** (la entregada en el .docx y el .pdf):
 
-<img src="docs/figuras/arquitectura.png" alt="Figura 1. Arquitectura de Pulso FV en cuatro capas: canales, procesamiento con IA, decisión humana y gobierno" width="100%">
+<img src="docs/figuras/arquitectura.png" alt="Figura 1. Flujo de Pulso FV con el actor de cada paso, muestreo humano, comprobación de duplicados y retorno de las métricas." width="100%">
 
 ## 🏗️ Arquitectura
 
@@ -487,7 +489,7 @@ Un solo comando, **`bash scripts/verificar.sh`**, corre los mismos pasos que el 
 | Paso | Qué comprueba | Resultado |
 |---|---|---|
 | **backend · lint de Python** | Errores de sintaxis y nombres con `ruff` | OK |
-| **backend · pytest** | Simulador, evaluación por lotes, API, cumplimiento, despliegue, diseño y base nueva, sin base de datos | **132 pruebas en verde** |
+| **backend · pytest** | Simulador, evaluación por lotes, API, cumplimiento, despliegue, diseño y base nueva, sin base de datos | **141 pruebas en verde** |
 | **frontend · tipos y plantillas** | `ngc --noEmit` sobre las plantillas de Angular | OK |
 | **frontend · `ng build`** | Compilación de producción de Angular | OK |
 | **frontend · guardián de estilo** | Nada de estilos escritos a mano fuera del maestro y del kit Forest | OK |
@@ -495,7 +497,7 @@ Un solo comando, **`bash scripts/verificar.sh`**, corre los mismos pasos que el 
 | **base · PostgreSQL desechable** | Migraciones y permisos (RLS, `anon`, `authenticated`) sobre una base descartable | OK |
 | **scripts · `bash -n`** | Sintaxis de todos los `.sh` y de los ganchos | OK |
 | **repositorio · menciones prohibidas** | `grep` sobre `git ls-files` de lo que no debe nombrarse en lo versionado | OK |
-| **e2e · recorrido con navegador** (`--e2e`) | 12 rutas con título e idioma, 404, reflujo de 360 a 1440 px, teclado, movimiento reducido, simulador, evaluación de los 12 casos, ZIP, reintentos y errores de red | **18 de 18** |
+| **e2e · recorrido con navegador** (`--e2e`) | 12 rutas con título e idioma, 404, reflujo de 360 a 1440 px, teclado, movimiento reducido, simulador, evaluación de los 12 casos, ZIP, reintentos, errores de red y contenido académico sincronizado | **20 de 20** |
 
 - **CI** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)): el verificador, el recorrido con navegador (Playwright), las
   migraciones en PostgreSQL 15, el escaneo de secretos sobre **todo el historial** (Betterleaks fijado por versión y checksum, salida

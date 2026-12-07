@@ -21,7 +21,7 @@
 - [x] CHK008 C2 (plausibilidad del uso de la IA, 20 %): el flujo de seis pasos del documento se puede recorrer en el simulador, con la herramienta de cada paso, y la regulación, la ética y los riesgos con su control están a la vista [FR-005, FR-009, US1]
 - [x] CHK009 C3 (recursos y herramientas, 30 %): las ocho herramientas con categoría y descripción, la introducción y las alternativas de proveedor [FR-003]
 - [x] CHK010 C4 (arquitectura de alto nivel, 20 %): la Figura 1, las cuatro capas y los seis pasos [FR-004]
-- [x] CHK011 C5 (coherencia, formato, conclusiones y referencias, 20 %): plan por etapas, indicadores, mejoras, conclusiones y 12 referencias en APA 7, y el formato leído del archivo [FR-006, FR-007, FR-021]
+- [x] CHK011 C5 (coherencia, formato, conclusiones y referencias, 20 %): plan por etapas, indicadores, mejoras, conclusiones y 21 referencias en APA 7, y el formato leído del archivo [FR-006, FR-007, FR-021]
 - [x] CHK012 La extensión, la fuente y el interlineado del documento se leen del archivo entregado, no del contenido que lo generó [FR-021, P.1]
 - [x] CHK013 El origen único del contenido está definido (`fuente/contenido.py`) y nada académico se escribe en el frontend [FR-001]
 - [x] CHK014 Los diez pasos del simulador, su numeración y la herramienta del documento que haría cada uno están fijados [FR-009, data-model]
