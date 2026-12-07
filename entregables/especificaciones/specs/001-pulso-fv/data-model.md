@@ -39,17 +39,17 @@ Estructura de `datos` (la arma `generar_semilla.construir()`):
 | `resumen` | tres párrafos del resumen ejecutivo | `contenido.RESUMEN` |
 | `introduccion` | tres párrafos | `contenido.INTRODUCCION` |
 | `problema` | dos párrafos (cuatro puntos débiles del proceso manual) | `contenido.PROBLEMA` |
-| `valor` | propuesta de valor | `contenido.VALOR` |
+| `valor` | propuesta de valor y etapas de la cadena de valor | `contenido.VALOR` |
 | `lienzo` | 7 × `{elemento, texto}` | `contenido.LIENZO` |
-| `herramientas_intro`, `herramientas` | introducción y 8 × `{nombre, categoria, descripcion}` | `contenido.HERRAMIENTAS*` |
-| `arquitectura_intro`, `flujo` | introducción y 6 pasos del flujo (texto) | `contenido.ARQUITECTURA_INTRO`, `FLUJO` |
+| `herramientas_intro`, `herramientas` | introducción y 8 × `{nombre, tecnica, categoria, descripcion}` con `categoria` como alias de `tecnica` | `contenido.HERRAMIENTAS*` |
+| `arquitectura_intro`, `flujo`, `actores_flujo` | introducción, 6 pasos del flujo y 6 etiquetas de actor en el mismo orden | `contenido.ARQUITECTURA_INTRO`, `FLUJO` |
 | `etica_intro`, `riesgos` | 2 párrafos y 6 × `{riesgo, control}` | `contenido.ETICA_INTRO`, `RIESGOS` |
-| `regulacion` | 8 × `{norma, ambito, cita, texto}`; cada texto parafrasea lo que el documento dice de la norma | `generar_semilla.REGULACION` |
+| `regulacion` | 3 × `{norma, texto}` con las obligaciones en México, los marcos voluntarios y la aplicación condicionada en la UE | `contenido.ETICA_INTRO`, agrupado por `generar_semilla.secciones_regulacion` |
 | `plan_intro`, `plan` | introducción y 5 × `{etapa, texto}` | `contenido.PLAN*` |
 | `indicadores` | 4 × `{nombre, descripcion}` | `contenido.INDICADORES` |
 | `mejoras` | 4 textos | `contenido.MEJORAS` |
 | `conclusiones` | 3 párrafos | `contenido.CONCLUSIONES` |
-| `referencias` | 12 referencias en APA 7 | `contenido.REFERENCIAS` |
+| `referencias` | 21 cadenas en APA 7 con segmentos en cursiva delimitados por `*` y 19 URL al final de sus entradas | `contenido.REFERENCIAS` |
 | `enunciado` | 12 contenidos mínimos, extensión, fuera de alcance y rúbrica C1–C5 con puntos y peso | `generar_semilla.ENUNCIADO` |
 | `parametros` | `plazo_grave_dias` 15, `dias_por_vencer` 3, `umbral_posible_evento` 0,70, `umbral_duda` 0,40, `umbral_duplicado` 0,75 | `generar_semilla.PARAMETROS` |
 | `casos` | 12 casos de muestra sintéticos: `id`, `orden`, `canal`, `fecha_recepcion`, `titulo`, `texto`, `esperado` | `fuente/casos_muestra.py` |
@@ -140,7 +140,7 @@ No se almacena. Estructura de la respuesta (`flujo.analizar` + `main._con_docume
 
 **Paso**: `id`, `fase` (1–6 del documento), `numero` (`"1"`, `"2"`, `"3"`, `"4.1"`…`"4.5"`, `"5"`, `"6"`),
 `titulo`, `herramienta` (la del documento), `estado` (`ok` | `alerta` | `omitido` | `info`), `resumen`,
-`items[]`, `notas[]` y `texto_documento` (el texto de la fase en `flujo`).
+`items[]`, `notas[]` y `texto_documento` y `actor_documento` (el texto y la etiqueta de la fase en `flujo` y `actores_flujo`).
 
 | id | numero | Herramienta del documento |
 |---|---|---|

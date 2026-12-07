@@ -50,13 +50,14 @@ El contenido de `pulsofv.contenido` **sin** `casos` (véase `/casos`), más `act
   "introduccion": ["…"], "problema": ["…"], "valor": "…",
   "lienzo": [ { "elemento": "Socios y proveedores", "texto": "…" } ],
   "herramientas_intro": "…",
-  "herramientas": [ { "nombre": "Azure AI Speech", "categoria": "Voz a texto", "descripcion": "…" } ],
+  "herramientas": [ { "nombre": "Azure AI Speech", "tecnica": "Reconocimiento automático de voz", "categoria": "Reconocimiento automático de voz", "descripcion": "…" } ],
   "arquitectura_intro": "…", "flujo": ["…", "…", "…", "…", "…", "…"],
+  "actores_flujo": ["[Sistema]", "[IA]", "[IA]", "[IA]", "[Persona]", "[Persona]"],
   "etica_intro": ["…"], "riesgos": [ { "riesgo": "…", "control": "…" } ],
-  "regulacion": [ { "norma": "NOM-220-SSA1-2016", "ambito": "Farmacovigilancia en México", "cita": "Secretaría de Salud, 2017", "texto": "…" } ],
+  "regulacion": [ { "norma": "Obligaciones en México", "texto": "…" } ],
   "plan_intro": "…", "plan": [ { "etapa": "1. Diagnóstico y gobierno", "texto": "…" } ],
   "indicadores": [ { "nombre": "Sensibilidad del triage", "descripcion": "…" } ],
-  "mejoras": ["…"], "conclusiones": ["…"], "referencias": ["…"],
+  "mejoras": ["…"], "conclusiones": ["…"], "referencias": ["Autor. (2026). *Título en cursiva*. https://example.org/…"],
   "enunciado": { "minimos": ["…"], "extension": "…", "fuera_de_alcance": "…", "rubrica": [ { "criterio": "C1", "descripcion": "…", "puntos": 1, "peso": 10 } ] },
   "parametros": { "plazo_grave_dias": 15, "dias_por_vencer": 3, "umbral_posible_evento": 0.7, "umbral_duda": 0.4, "umbral_duplicado": 0.75 },
   "canales": { "llamada": "Centro de contacto (llamada)", "correo": "Correo corporativo", "formulario": "Formulario web", "visita": "Aplicación de la fuerza de ventas" },
@@ -69,7 +70,7 @@ El contenido de `pulsofv.contenido` **sin** `casos` (véase `/casos`), más `act
 ```json
 {
   "portada": { "…": "…" }, "resumen": ["…"],
-  "n_herramientas": 8, "n_pasos": 6, "n_referencias": 12, "n_casos": 12,
+  "n_herramientas": 8, "n_pasos": 6, "n_referencias": 21, "n_casos": 12,
   "cumplimiento": { "cumplidos": 26, "total": 26 },
   "analisis": 0,
   "evaluacion": null
@@ -88,8 +89,8 @@ Arreglo de requisitos calculados en el servidor (ver `checklists/requisitos.md`)
     "aviso": false, "evidencia": "Adonai Samael Hernández Mata", "ruta": "/resumen" } ]
 ```
 
-Ids: `M.1`–`M.12`, `C1.1`, `C1.2`, `C2.1`, `C2.2`, `C3.1`–`C3.3`, `C4.1`, `C4.2`, `C5.1`–`C5.4` (`C5.1` y
-`C5.2` solo si se encuentra el .docx) y `P.1`.
+Ids: `M.1`–`M.12`, `C1.1`, `C1.2`, `C2.1`, `C2.2`, `C3.1`–`C3.3`, `C4.1`, `C4.2`, `C5.1`–`C5.4` y `P.1`. C5.2 puede devolver `cumplido: true`
+con `aviso: true` para informar el formato de las tablas y las referencias.
 
 ## GET `/casos`
 
@@ -139,7 +140,7 @@ Respuesta 200: el modelo de salida de `data-model.md` (`huella`, `entrada`, `cam
   "pasos": [ { "id": "recepcion", "fase": 1, "numero": "1", "titulo": "Recepción en la cola de entrada",
                "herramienta": "Conectores de canal y cola de entrada", "estado": "ok", "resumen": "…",
                "items": [ { "etiqueta": "Canal", "valor": "Centro de contacto (llamada)", "estado": "ok", "evidencia": null } ],
-               "notas": ["…"], "texto_documento": "Los canales autorizados (centro de contacto, …" } ]
+               "notas": ["…"], "texto_documento": "Los canales autorizados (centro de contacto, …", "actor_documento": "[Sistema]" } ]
 }
 ```
 
