@@ -311,8 +311,8 @@ Spec Kit y BMad.
 
 - **FR-026**: Toda la interfaz y los mensajes de error MUST estar en español de México.
 - **FR-027**: Las escrituras MUST exigir `X-Requested-With: portal-pulsofv` y estar limitadas por IP.
-- **FR-028**: Cada vista MUST tener estados de carga, vacío y error con reintento.
-- **FR-029**: El portal MUST cumplir WCAG 2.1 AA, ser usable desde 360 px y anular toda animación con
+- **FR-028**: Cada lectura MUST distinguir carga inicial, vacío con acción, error con reintento y actualización con el último valor disponible. Solo GET a la API reintenta 429 y 503, hasta dos veces.
+- **FR-029**: El portal MUST cumplir WCAG 2.2 AA, tener foco visible de 3 px, ser usable desde 360 px y anular toda animación con
   `prefers-reduced-motion: reduce`; el estado de un paso MUST comunicarse también con texto o icono.
 - **FR-030**: El portal MUST exponer `/api/health` con el estado de la base y de Redis.
 
@@ -346,7 +346,7 @@ Spec Kit y BMad.
 - **SC-007**: Una consulta con la llave `anon` de Supabase a cualquier tabla del esquema `pulsofv` devuelve
   0 filas o error de permisos.
 - **SC-008**: Un despliegue con `deploy/deploy.sh` deja los 4 servicios 1/1 con la imagen del commit y el
-  dominio responde con TLS válido y `/api/health` en `ok` (verificable cuando exista el registro DNS).
+  dominio responde con TLS válido y `/api/health` en `ok`. El portal responde en su URL pública desde el 6-dic-2026.
 - **SC-009**: Con `prefers-reduced-motion: reduce` no se ejecuta ninguna animación y todas las páginas
   muestran su contenido completo.
 - **SC-010**: Tras analizar un texto, ninguna tabla de `pulsofv` contiene fragmentos de ese texto.
@@ -365,5 +365,4 @@ Spec Kit y BMad.
 - La profesora evalúa el documento; el portal es material de apoyo.
 - El .docx entregado usa Calibri 12 e interlineado 1,5 y el .pdf lo exporta Word desde ese mismo .docx
   (`../fuente/construir.py`); el documento no pasa de 10 páginas.
-- El dominio definitivo es `pulsofv.iagentek.com.mx`; el registro DNS aún no existe y el despliegue lo
-  hace otro después.
+- El portal está en vivo en `pulsofv.iagentek.com.mx` desde el 6-dic-2026. La nueva base se verifica en local antes del siguiente despliegue.

@@ -144,13 +144,22 @@ página o componente), `fuente/`, `db/migraciones/`, `scripts/`, `deploy/`.
 ## Phase 9: Despliegue y pulido
 
 - [X] T064 `deploy/stack.yml`: servicios `web`, `api`, `worker`, `redis` (`pulsofv_redis`), routers `pulsofv-web`, `pulsofv-api`, `pulsofv-api-escritura`, middlewares `pulsofv-hsts`, `pulsofv-cabeceras-api`, `pulsofv-limite`, `pulsofv-limite-escritura`, `pulsofv-cuerpo`, secreto `pulsofv_db_dsn_v1` y volumen de paquetes
-- [X] T065 `deploy/deploy.sh` y `deploy/.env.deploy.ejemplo`: semilla y entregables, rsync, migraciones (seguridad al final), contraseña generada en el servidor, build `:<sha>`, secreto, stack deploy, imagen forzada y verificación (no se ejecuta hasta que exista el DNS)
+- [X] T065 `deploy/deploy.sh` y `deploy/.env.deploy.ejemplo`: semilla y entregables, rsync, migraciones (seguridad al final), contraseña generada en el servidor, build `:<sha>`, secreto, stack deploy, imagen forzada y verificación (portal en vivo desde el 6-dic-2026, con salud pública confirmada)
 - [X] T066 [P] `frontend/nginx.conf` y cabeceras de seguridad (CSP, `frame-ancestors`, COOP, `Permissions-Policy`)
-- [ ] T067 [P] (pendiente de comprobar en navegador; no se abrió ninguno) Revisión de teclado, foco, contraste y movimiento reducido en las 12 rutas; revisión a 360 px, 768 px y 1440 px (FR-029, SC-009)
+- [X] T067 [P] Teclado, foco de 3 px, contraste calculado, movimiento reducido y reflujo a 360, 640, 768 y 1440 px en las 12 rutas (FR-029, SC-009). [Evidencia del 6-dic-2026](checklists/accesibilidad-2026-12-06.md).
 - [X] T068 Ejecutar `quickstart.md` de punta a punta en local (pruebas, `ng build`, servidor local) y marcar `sprint-status.yaml`
 
-> Fuera de esta lista: dominio `pulsofv.iagentek.com.mx` (registro DNS pendiente), primer despliegue y
-> comprobación en vivo (SC-007, SC-008).
+> El portal previo a estos cambios responde 200 en `/api/health` con base y Redis sanos (6-dic-2026).
+> Quedan por comprobar la consulta REST con llave `anon` (SC-007), la carga sobre 4G (SC-006) y la base nueva tras su despliegue (SC-008).
+
+## Phase 10: Base de operación y calidad
+
+- [X] T069 Métodos reproducibles, archivos de entrada y guías de producto.
+- [X] T070 Maestro Forest, guardián, contraste y diagramas técnicos.
+- [X] T071 404, mantenimiento, estados de recursos y reintentos acotados.
+- [X] T072 Controles compartidos de PostgreSQL, Celery, Traefik y nginx.
+- [X] T073 Verificador local, recorrido, permisos en base desechable, CI, gancho y controles de seguridad.
+- [ ] T074 Confirmar la base desplegada y verificar permisos REST y carga 4G en el entorno real.
 
 ---
 

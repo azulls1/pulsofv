@@ -7,9 +7,8 @@ son propios del portal y viven solo en `dev/fuente/`.
 
 ## Requisitos
 
-Python 3.11 · Node 22+ (la imagen usa Node 24) + npm · para desplegar: Docker en el servidor, acceso SSH y
-`deploy/.env.deploy` (plantilla en `deploy/.env.deploy.ejemplo`, fuera del repositorio). En la máquina de
-desarrollo no hace falta Docker, Postgres ni Redis.
+Python 3.11 · Node 24 + npm · para desplegar: Docker en el servidor, acceso SSH y
+`deploy/.env.deploy` (plantilla en `deploy/.env.deploy.ejemplo`, fuera del repositorio). El verificador local usa un PostgreSQL embebido. CI ejecuta también el ensayo en PostgreSQL 15 con Docker.
 
 ## 1. Pruebas del backend (sin base de datos)
 
@@ -60,9 +59,8 @@ En el portal: *Probar el flujo* → elegir un caso (C01 a C12) o pegar un report
 ## 4. Comprobaciones antes de confirmar cambios
 
 ```bash
-cd frontend && npx ng build                      # sin errores
-python3 scripts/generar_semilla.py && python3 scripts/preparar_entregables.py
-cd ../backend && .venv/bin/python -m pytest -q   # todo en verde
+bash scripts/verificar.sh
+bash scripts/verificar.sh --e2e                 # con el navegador que indica docs/METODO.md
 # La página Cumplimiento (o GET /api/cumplimiento) debe mostrar 26 de 26
 ```
 
@@ -71,5 +69,5 @@ cd ../backend && .venv/bin/python -m pytest -q   # todo en verde
 `deploy/deploy.sh` es la única vía. Lee `deploy/.env.deploy` (fuera del repositorio): regenera semilla y
 entregables, sincroniza el código al servidor, aplica las migraciones (`002_seguridad.sql` al final), construye
 las imágenes con el sha del commit, crea el secreto `pulsofv_db_dsn_v1` si falta, despliega el stack
-`pulsofv` y verifica réplicas, imagen, contenedores, portada HTTPS y `/api/health`. **No se ejecuta hasta que
-exista el registro DNS de `pulsofv.iagentek.com.mx`.**
+`pulsofv` y verifica réplicas, imagen, contenedores, portada HTTPS y `/api/health`. Portal [en vivo](https://pulsofv.iagentek.com.mx) desde el 6-dic-2026.
+La [evidencia local](checklists/accesibilidad-2026-12-06.md) registra el alcance de la base antes de desplegarla.

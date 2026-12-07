@@ -14,7 +14,7 @@
 # Retrospective: optional | done
 
 generated: 12-06-2026 20:00
-last_updated: 12-06-2026 22:00
+last_updated: "2026-12-06"
 project: Pulso FV · farmacovigilancia asistida por IA
 project_key: NOKEY
 tracking_system: file-system
@@ -57,11 +57,18 @@ development_status:
   6-2-paginas-entregables-y-metodologia: done
   epic-6-retrospective: optional
 
-  # El primer despliegue en https://pulsofv.iagentek.com.mx queda pendiente del registro DNS;
-  # deploy/deploy.sh está escrito y no se ha ejecutado.
-  epic-7: in-progress
+  # Portal en vivo el 6-dic-2026. Salud pública 200, PostgreSQL y Redis disponibles.
+  epic-7: done
   7-1-stack-y-traefik: done
-  7-2-deploy-sh-reproducible: review
-  7-3-cabeceras-accesibilidad-y-responsive: review
+  7-2-deploy-sh-reproducible: done
+  7-3-cabeceras-accesibilidad-y-responsive: done
   7-4-verificacion-local-completa: done
   epic-7-retrospective: optional
+
+  # Verificador y evidencia T067 en specs/001-pulso-fv/checklists/accesibilidad-2026-12-06.md.
+  epic-8: in-progress
+  8-1-metodo-y-verificacion-local: done
+  8-2-estilo-accesibilidad-y-estados: done
+  8-3-base-compartida-celery-y-borde: done
+  8-4-integracion-y-verificacion-en-vivo: review
+  epic-8-retrospective: optional

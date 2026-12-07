@@ -30,7 +30,7 @@
 - [x] CHK017 La decisión del paso 5 es siempre `pendiente` y la IA no notifica, borra ni descarta [FR-017, constitución VIII]
 - [x] CHK018 Qué se guarda y qué no (agregado anónimo sí; texto, IP y entidades no) está definido y se puede comprobar [FR-019, SC-010]
 - [x] CHK019 Requisitos de seguridad (cabecera `portal-pulsofv`, límite por IP, RLS forzado, rol propio) y de salud presentes [FR-027, FR-030, SC-007]
-- [x] CHK020 Accesibilidad, movimiento reducido e idioma con norma medible (WCAG 2.1 AA, 360 px, español MX) [FR-026, FR-029, SC-009]
+- [x] CHK020 Accesibilidad, movimiento reducido e idioma con norma medible (WCAG 2.2 AA, foco de 3 px, 360 px, español MX) [FR-026, FR-029, SC-009]
 
 ## Claridad y medibilidad
 
